@@ -141,6 +141,12 @@ describe('the validator catches', () => {
     expect(validate(b).join('\n')).toMatch(/key_terms must be a list/)
   })
 
+  it('a book name that is not a real book', () => {
+    const b = copy()
+    ;(b.lessons[0].based_on[0] as unknown as { book: string }).book = 'toString'
+    expect(validate(b).join('\n')).toMatch(/unknown book "toString"/)
+  })
+
   it('a retired option', () => {
     const b = copy()
     ;(firstQuestion(b).options[1] as unknown as { retired: boolean }).retired = true

@@ -66,15 +66,20 @@ export function progressReport(progress: Progress, bundle: ContentBundle, now = 
 
   // Longer fence than any run of backticks inside, so written answers can't break it.
   const json = JSON.stringify(progress, null, 1)
-  const fence = '`'.repeat(Math.max(3, ...[...json.matchAll(/`+/g)].map((m) => m[0].length + 1)))
+  let longest = 0
+  for (const m of json.matchAll(/`+/g)) longest = Math.max(longest, m[0].length)
+  const fence = '`'.repeat(Math.max(3, longest + 1))
   out.push(BACKUP_HEADING, '', 'This part lets Reason Room load your progress back in. Please don’t edit it.', '', `${fence}json`, json, fence, '')
   return out.join('\n')
 }
 
 /** Reads the saved data back out of an exported report (for a later Import). */
 export function readBackup(markdown: string): Progress {
-  const start = markdown.lastIndexOf(BACKUP_HEADING)
-  if (start === -1) throw new Error('this file has no backup data')
+  // The last line that is exactly the heading. Inside the JSON block no line can
+  // be (line breaks in answers are escaped), and the backup comes last.
+  const headings = [...markdown.matchAll(new RegExp(`^${BACKUP_HEADING}$`, 'gm'))]
+  if (headings.length === 0) throw new Error('this file has no backup data')
+  const start = headings[headings.length - 1].index
   const m = /^(`{3,})json\n([\s\S]*?)\n\1$/m.exec(markdown.slice(start))
   if (!m) throw new Error('the backup data in this file is damaged')
   return parseProgress(JSON.parse(m[2]))

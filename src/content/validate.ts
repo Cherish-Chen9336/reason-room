@@ -129,8 +129,8 @@ export function validate(bundle: ContentBundle, opts: ValidateOptions = {}): str
     if (!Number.isInteger(lesson.minutes) || lesson.minutes < 1) errors.push(`${where}: minutes must be a whole number`)
     if (!Array.isArray(lesson.based_on) || lesson.based_on.length === 0) errors.push(`${where}: based_on is empty`)
     for (const ref of Array.isArray(lesson.based_on) ? lesson.based_on : []) {
-      const book = BOOKS[ref.book]
-      if (!book) errors.push(`${where}: unknown book "${ref.book}"`)
+      const book = Object.hasOwn(BOOKS, ref?.book) ? BOOKS[ref.book] : undefined
+      if (!book) errors.push(`${where}: unknown book "${ref?.book}"`)
       else {
         if (ref.edition !== book.edition) errors.push(`${where}: ${ref.book} must be edition ${book.edition}`)
         if (!Number.isInteger(ref.chapter) || ref.chapter < 1 || ref.chapter > book.chapters) {

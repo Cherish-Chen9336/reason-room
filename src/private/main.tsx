@@ -10,7 +10,7 @@ import { progressReport } from '../progress/report.ts'
 import { browserStore, type ProgressStore } from '../progress/store.ts'
 import { App, type Extras } from '../ui/App.tsx'
 import '../ui/base.css'
-import { claudeStore } from './claude-store.ts'
+import { claudeStore, withBrowserCatchUp } from './claude-store.ts'
 import { capability, describeError } from './claude.ts'
 import { feedbackPrompt, looksLikeFeedback } from './feedback.ts'
 
@@ -22,7 +22,7 @@ async function start() {
   const userId = user ? await user.id().catch(() => null) : null
 
   let store: ProgressStore
-  if (db && userId) store = claudeStore(db, userId)
+  if (db && userId) store = withBrowserCatchUp(claudeStore(db, userId), browserStore())
   else {
     // claude.ai storage didn't connect (outside claude.ai, signed out, or a
     // passing failure). Still usable, but say so plainly: answers saved now

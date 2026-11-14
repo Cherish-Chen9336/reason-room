@@ -5,7 +5,7 @@
 // open tabs, or an older and a newer version of the page, can't erase each
 // other's answers.
 
-import { emptyProgress, mergeProgress, readProgress, type Progress, type ReadResult, type SavedAnswer, type SavedWriting } from './model.ts'
+import { emptyProgress, isEmpty, mergeProgress, readProgress, type Progress, type ReadResult, type SavedAnswer, type SavedWriting } from './model.ts'
 
 export interface NewRecords {
   answers?: SavedAnswer[]
@@ -51,6 +51,7 @@ export function browserStore(storage: Pick<Storage, 'getItem' | 'setItem'> | nul
     return result
   }
 
+  /** Copies damaged text aside. If that fails, nothing may be written over it. */
   const keepAside = (text: string) => {
     const aside = `${KEY}:damaged`
     try {
@@ -58,9 +59,12 @@ export function browserStore(storage: Pick<Storage, 'getItem' | 'setItem'> | nul
       if (existing === text) return
       storage!.setItem(existing === null ? aside : `${aside}:${Date.now()}`, text)
     } catch {
-      /* storage full: nothing more we can do */
+      damagedNotKept = true
     }
   }
+  let damagedNotKept = false
+  /** Records whose save failed. Every later save includes them, so none are lost. */
+  let unsaved = emptyProgress()
 
   return {
     where: opts.where ?? 'this browser',
@@ -69,14 +73,19 @@ export function browserStore(storage: Pick<Storage, 'getItem' | 'setItem'> | nul
       return read()
     },
     async add(records) {
+      unsaved = mergeProgress(unsaved, toProgress(records))
       if (!storage) throw new Error('This browser is not saving data (storage is blocked).')
       // Read again just before writing, so another tab's new answers are kept.
-      const merged = mergeProgress(read().progress, toProgress(records))
+      // (Reading and writing happen in one step, with no waiting in between.)
+      const stored = read().progress
+      if (damagedNotKept) throw new Error('Saved data is damaged and could not be backed up, so nothing was saved over it.')
+      if (isEmpty(unsaved)) return
       try {
-        storage.setItem(KEY, JSON.stringify(merged))
+        storage.setItem(KEY, JSON.stringify(mergeProgress(stored, unsaved)))
       } catch {
         throw new Error('This browser refused to save (storage may be full or blocked).')
       }
+      unsaved = emptyProgress()
     },
   }
 }

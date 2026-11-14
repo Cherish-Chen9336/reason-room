@@ -9,19 +9,37 @@
 // written again. A visit starts a fresh document before reaching ~200 KB, well
 // under the 256 KB limit per document.
 
-import { mergeProgress, readProgress, type ReadResult } from '../progress/model.ts'
+import { emptyProgress, isEmpty, mergeProgress, readProgress, subtractProgress, type Progress, type ReadResult } from '../progress/model.ts'
 import { toProgress, type ProgressStore } from '../progress/store.ts'
 import { describeError, type Db } from './claude.ts'
 
 const DOC_LIMIT_BYTES = 200_000
 
 const newVisitId = () => `visit-${new Date().toISOString().replace(/[:.]/g, '-')}-${Math.random().toString(36).slice(2, 8)}`
+const bytes = (p: Progress) => new TextEncoder().encode(JSON.stringify(p)).length
 
 export function claudeStore(db: Db, userId: string): ProgressStore {
   const collection = `data/users/${userId}`
   let docId = newVisitId()
-  let mine = toProgress({})
-  let writing: Promise<void> = Promise.resolve()
+  /** What storage has confirmed for the current visit document. */
+  let confirmed = emptyProgress()
+  /** Records not yet confirmed. Every write includes all of them, so a failed write is retried by the next. */
+  let pending = emptyProgress()
+  let queue: Promise<void> = Promise.resolve()
+
+  const write = async () => {
+    if (isEmpty(pending)) return
+    let body = mergeProgress(confirmed, pending)
+    if (!isEmpty(confirmed) && bytes(body) > DOC_LIMIT_BYTES) {
+      // The current document is full: the pending records go to a new one.
+      docId = newVisitId()
+      confirmed = emptyProgress()
+      body = mergeProgress(pending)
+    }
+    await db.doc(`${collection}/${docId}`).set({ ...body })
+    confirmed = body
+    pending = subtractProgress(pending, body) // keeps anything added while this write was running
+  }
 
   return {
     where: 'your private claude.ai storage',
@@ -39,20 +57,30 @@ export function claudeStore(db: Db, userId: string): ProgressStore {
       return { progress: mergeProgress(...parts), rejected }
     },
     add(records) {
-      let next = mergeProgress(mine, toProgress(records))
-      if (new TextEncoder().encode(JSON.stringify(next)).length > DOC_LIMIT_BYTES) {
-        docId = newVisitId()
-        next = toProgress(records)
-      }
-      mine = next
-      const ref = db.doc(`${collection}/${docId}`)
-      const body = { ...next }
-      // One write at a time to the same document, each with everything this visit saved.
-      const done = writing.then(() => ref.set(body))
-      writing = done.catch(() => {})
+      pending = mergeProgress(pending, toProgress(records))
+      // One write at a time to the same document.
+      const done = queue.then(write)
+      queue = done.catch(() => {})
       return done.catch((e) => {
         throw new Error(describeError(e))
       })
+    },
+  }
+}
+
+/**
+ * Answers saved in this browser while claude.ai storage was not connected are
+ * copied into private storage the next time it connects, so they don't vanish.
+ */
+export function withBrowserCatchUp(main: ProgressStore, browser: ProgressStore): ProgressStore {
+  return {
+    ...main,
+    async load() {
+      const [ours, local] = await Promise.all([main.load(), browser.load().catch(() => ({ progress: emptyProgress(), rejected: 0 }))])
+      const missing = subtractProgress(local.progress, ours.progress)
+      // If this fails, the records stay pending and go with the next save.
+      if (!isEmpty(missing)) await main.add(missing).catch(() => {})
+      return { progress: mergeProgress(ours.progress, missing), rejected: ours.rejected }
     },
   }
 }

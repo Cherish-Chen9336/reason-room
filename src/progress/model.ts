@@ -127,6 +127,15 @@ export const parseProgress = (raw: unknown): Progress => readProgress(raw).progr
 const answerKey = (a: SavedAnswer) => `${a.item}|${a.item_version}|${a.chose}|${a.at}`
 const writingKey = (w: SavedWriting) => `${w.task}|${w.task_version}|${w.at}|${w.text}`
 
+/** The records in `a` that are not in `b`. */
+export function subtractProgress(a: Progress, b: Progress): Progress {
+  const answers = new Set(b.answers.map(answerKey))
+  const writing = new Set(b.writing.map(writingKey))
+  return { progress_format: PROGRESS_FORMAT, answers: a.answers.filter((x) => !answers.has(answerKey(x))), writing: a.writing.filter((x) => !writing.has(writingKey(x))) }
+}
+
+export const isEmpty = (p: Progress) => p.answers.length === 0 && p.writing.length === 0
+
 /** Combines progress from several places. Records are never dropped, only duplicates. Oldest first. */
 export function mergeProgress(...parts: Progress[]): Progress {
   const answers = new Map<string, SavedAnswer>()

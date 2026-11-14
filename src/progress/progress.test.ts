@@ -1,7 +1,7 @@
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { loadContent } from '../../scripts/content-lib.ts'
-import { claudeStore } from '../private/claude-store.ts'
+import { claudeStore, withBrowserCatchUp } from '../private/claude-store.ts'
 import type { Db } from '../private/claude.ts'
 import { feedbackPrompt, looksLikeFeedback } from '../private/feedback.ts'
 import { answerStatus, indexItems, latestCurrent, mergeProgress, parseProgress, PROGRESS_FORMAT, readProgress, recordAnswer, type Progress } from './model.ts'
@@ -147,6 +147,35 @@ describe('browser store', () => {
     expect(storage.data['reason-room:progress:damaged']).toBe(text)
   })
 
+  it('a failed save is not lost when a later one works', async () => {
+    const storage = fakeStorage()
+    let fail = true
+    const s = browserStore({
+      getItem: storage.getItem,
+      setItem: (k, v) => {
+        if (fail) throw new Error('QuotaExceededError')
+        storage.setItem(k, v)
+      },
+    })
+    await expect(s.add({ answers: [recordAnswer(q1, q1.options[0].id, 'r1')] })).rejects.toThrow(/refused to save/)
+    fail = false
+    await s.add({ answers: [recordAnswer(q1, q1.options[1].id, 'r1')] })
+    expect((await browserStore(storage).load()).progress.answers).toHaveLength(2)
+  })
+
+  it('does not write over damaged data it could not back up', async () => {
+    const storage = fakeStorage({ 'reason-room:progress': '{not json' })
+    const s = browserStore({
+      getItem: storage.getItem,
+      setItem: (k, v) => {
+        if (k !== 'reason-room:progress') throw new Error('QuotaExceededError')
+        storage.setItem(k, v)
+      },
+    })
+    await expect(s.add({ answers: [recordAnswer(q1, q1.options[0].id, 'r1')] })).rejects.toThrow(/could not be backed up/)
+    expect(storage.data['reason-room:progress']).toBe('{not json')
+  })
+
   it('refuses to write over progress from a newer app version', async () => {
     const storage = fakeStorage({ 'reason-room:progress': JSON.stringify({ progress_format: PROGRESS_FORMAT + 1 }) })
     await expect(browserStore(storage).add({})).rejects.toThrow(/newer version/)
@@ -200,6 +229,31 @@ describe('private claude.ai store', () => {
     expect((await s.load()).rejected).toBe(1)
     await s.add({ answers: [pick(0)] })
     expect(docs.get('data/users/u1/progress')).toEqual(bad)
+  })
+
+  it('a failed write is included in the next one, also across a new document', async () => {
+    const { db, docs } = fakeDb()
+    let fail = false
+    const flaky: Db = { ...db, doc: (path) => ({ ...db.doc(path), set: (d) => (fail ? Promise.reject(new Error('unavailable')) : db.doc(path).set(d)) }) }
+    const s = claudeStore(flaky, 'u1')
+    const task = bundle.lessons[0].writing[0]
+    const w = (i: number) => ({ task: task.id, task_version: task.version, text: `${i} ${'x'.repeat(3990)}`, ticked: [], at: new Date(Date.UTC(2026, 10, 14, 0, i)).toISOString(), release: 'r1' })
+    for (let i = 0; i < 48; i++) await s.add({ writing: [w(i)] })
+    fail = true
+    await expect(s.add({ writing: [w(48)] })).rejects.toThrow()
+    fail = false
+    for (let i = 49; i < 52; i++) await s.add({ writing: [w(i)] })
+    expect(docs.size).toBeGreaterThan(1)
+    expect((await claudeStore(db, 'u1').load()).progress.writing).toHaveLength(52)
+  })
+
+  it('copies answers saved in the browser while it was not connected', async () => {
+    const storage = fakeStorage()
+    await browserStore(storage).add({ answers: [recordAnswer(q1, q1.options[0].id, 'r1')] })
+    const { db } = fakeDb()
+    const s = withBrowserCatchUp(claudeStore(db, 'u1'), browserStore(storage))
+    expect((await s.load()).progress.answers).toHaveLength(1)
+    expect((await claudeStore(db, 'u1').load()).progress.answers).toHaveLength(1)
   })
 
   it('starts a new document before one gets too big', async () => {
@@ -259,6 +313,17 @@ describe('the exported report', () => {
 
   it('gives back exactly the saved data', () => {
     expect(readBackup(md)).toEqual(progress)
+  })
+
+  it('still reads back when an answer contains the backup heading', () => {
+    const tricky: Progress = { ...progress, writing: [{ ...progress.writing[0], text: 'a\n## Backup data\nb' }] }
+    expect(readBackup(progressReport(tricky, bundle))).toEqual(tricky)
+  })
+
+  it('handles a long history full of backticks', () => {
+    const w = progress.writing[0]
+    const many: Progress = { ...progress, writing: Array.from({ length: 100 }, (_, i) => ({ ...w, at: new Date(Date.UTC(2026, 10, 1, 0, i)).toISOString(), text: '` '.repeat(1999) })) }
+    expect(readBackup(progressReport(many, bundle))).toEqual(many)
   })
 
   it('refuses a file without backup data', () => {
