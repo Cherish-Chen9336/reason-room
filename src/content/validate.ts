@@ -125,6 +125,8 @@ export function validate(bundle: ContentBundle, opts: ValidateOptions = {}): str
       checkText(t.model_answer, `${w} model answer`)
       if (!Array.isArray(t.checklist) || t.checklist.length === 0) errors.push(`${w}: checklist is empty`)
       t.checklist?.forEach((c, i) => checkText(c, `${w} checklist ${i + 1}`))
+      if (t.hints !== undefined && (!Array.isArray(t.hints) || t.hints.length === 0)) errors.push(`${w}: hints must be a non-empty list, or left out`)
+      if (Array.isArray(t.hints)) t.hints.forEach((h, i) => checkText(h, `${w} hint ${i + 1}`))
     }
   }
 

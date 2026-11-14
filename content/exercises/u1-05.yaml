@@ -47,10 +47,13 @@ quiz:
         why: This sounds dismissive, and it doesn't help find the reasons.
 writing:
   - id: u1-05-w1
-    version: 1
+    version: 2
     task: |
-      Rewrite this opinion so it becomes a judgment that someone could check:
+      Your team changed the onboarding for new users last month. A colleague says:
       "Our new onboarding is much better."
+
+      Rewrite this opinion as a judgment that someone could check. You may invent
+      the numbers. This is practice.
     model_answer: |
       "Since the new onboarding started, new users finish setup in about half the
       time, based on last month's numbers."
@@ -58,3 +61,7 @@ writing:
       - Does it say better in what way (a standard such as time, errors, or cost)?
       - Could someone check it with information that exists?
       - Does it avoid words that only show feeling, like "much better" with no measure?
+    hints:
+      - 'First ask: better in what way? For example: faster, fewer mistakes, or fewer questions to the support team.'
+      - 'Then ask: what number or record would show it? For example: minutes to finish setup, or support tickets per week.'
+      - 'Try this start: "Since the new onboarding started, ___ has gone from ___ to ___."'

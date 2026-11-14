@@ -52,6 +52,15 @@ describe('the validator catches', () => {
     expect(validate(b).join('\n')).toMatch(/option 2 why: text is missing/)
   })
 
+  it('an empty hint list or an empty hint', () => {
+    const b = copy()
+    const task = b.lessons[0].writing[0]
+    task.hints = []
+    expect(validate(b).join('\n')).toMatch(/hints must be a non-empty list/)
+    task.hints = ['']
+    expect(validate(b).join('\n')).toMatch(/hint 1: text is missing/)
+  })
+
   it('a duplicate ID', () => {
     const b = copy()
     b.lessons[0].quiz.push(structuredClone(firstQuestion(b)))

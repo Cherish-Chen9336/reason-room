@@ -137,3 +137,20 @@ of failing. Damaged saved data is copied aside before anything overwrites it.
 
 **The sample lesson is real**: "Taste or judgment?" (`u1-05`), based on
 *Beyond Feelings* Ch. 5. Its wording and examples are original.
+
+## 2026-11-14: Writing tasks get help up front (owner's test of step 1b)
+
+The owner found the sample writing task hard: knowing *what to write* was the
+problem. Changes:
+
+- **The checklist shows before writing** ("A good answer:"), so the learner
+  knows the target. After comparing, it turns into tick boxes as before.
+- **Optional `hints`** in the content format, shown one at a time. The most
+  help comes last (a sentence starter). Later lessons can leave them out.
+- **Tasks give a setting and say when numbers may be invented.** `u1-05-w1`
+  went to version 2.
+- **"Save my answer" now says "Saved ✓"** and won't save the same answer twice.
+  The test showed one answer saved 5 times because the button gave no sign.
+
+The update was published as a content change, and the owner's saved answers
+were all still there afterwards (checked in the private storage).

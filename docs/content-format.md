@@ -106,8 +106,11 @@ writing:
     version: 1
     task: …                  # e.g. "Rewrite this claim so it can be checked."
     model_answer: …
-    checklist:               # the learner checks their own answer
+    checklist:               # shown before writing, then ticked after
       - Does it name something that could be observed or measured?
+    hints:                   # optional; shown one at a time, the most help last
+      - Ask yourself: what could be measured here?
+      - 'Try this start: "Since …, ___ has gone from ___ to ___."'
 ```
 
 ## Spot-the-flaw file

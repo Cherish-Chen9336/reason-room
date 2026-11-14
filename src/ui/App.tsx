@@ -157,10 +157,32 @@ function Writing({ task, onSave, release, aiFeedback }: { task: WritingTask; onS
   const [shown, setShown] = useState(false)
   const [ticked, setTicked] = useState<number[]>([])
   const [feedback, setFeedback] = useState<{ state: 'idle' | 'waiting' | 'done' | 'error'; text?: string }>({ state: 'idle' })
+  const [hintsShown, setHintsShown] = useState(0)
+  // What was last saved, so the button can say "Saved" and not save the same answer twice.
+  const [saved, setSaved] = useState<{ text: string; ticked: number[] } | null>(null)
+  const hints = task.hints ?? []
   return (
     <section className="writing">
       <h3>Writing task</h3>
       <Markdown skipHtml>{task.task}</Markdown>
+      {!shown && (
+        <>
+          <p className="note">A good answer:</p>
+          <ul className="note">
+            {task.checklist.map((c, i) => <li key={i}>{c}</li>)}
+          </ul>
+        </>
+      )}
+      {hints.slice(0, hintsShown).map((h, i) => (
+        <p key={i} className="hint">
+          <strong>Hint {i + 1}:</strong> {h}
+        </p>
+      ))}
+      {hintsShown < hints.length && (
+        <button type="button" onClick={() => setHintsShown(hintsShown + 1)}>
+          {hintsShown === 0 ? 'Show a hint' : 'Show another hint'} ({hintsShown + 1} of {hints.length})
+        </button>
+      )}
       <textarea value={text} onChange={(e) => setText(e.target.value)} rows={4} aria-label="Your answer" />
       <button type="button" disabled={text.trim() === ''} onClick={() => setShown(true)}>
         Compare with a model answer
@@ -175,8 +197,15 @@ function Writing({ task, onSave, release, aiFeedback }: { task: WritingTask; onS
               <input type="checkbox" checked={ticked.includes(i)} onChange={(e) => setTicked(e.target.checked ? [...ticked, i] : ticked.filter((x) => x !== i))} /> {c}
             </label>
           ))}
-          <button type="button" onClick={() => onSave({ task: task.id, task_version: task.version, text, ticked, at: new Date().toISOString(), release })}>
-            Save my answer
+          <button
+            type="button"
+            disabled={saved !== null && saved.text === text && saved.ticked === ticked}
+            onClick={() => {
+              onSave({ task: task.id, task_version: task.version, text, ticked, at: new Date().toISOString(), release })
+              setSaved({ text, ticked })
+            }}
+          >
+            {saved !== null && saved.text === text && saved.ticked === ticked ? 'Saved ✓' : 'Save my answer'}
           </button>
           {aiFeedback && (
             <button

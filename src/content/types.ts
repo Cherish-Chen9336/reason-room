@@ -45,6 +45,8 @@ export interface WritingTask {
   task: string
   model_answer: string
   checklist: string[]
+  /** Optional hints, shown one at a time on request (the most help comes last). */
+  hints?: string[]
   retired?: boolean
 }
 

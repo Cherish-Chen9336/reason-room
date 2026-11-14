@@ -57,6 +57,7 @@ button { font: inherit; margin: 0.5rem 0.5rem 0 0; padding: 0.4rem 0.9rem; borde
 button:disabled { opacity: 0.5; cursor: default; }
 button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px solid var(--right); outline-offset: 2px; }
 .check { display: block; margin: 0.25rem 0; }
+.hint { border-left: 3px solid var(--line); padding-left: 1rem; margin: 0.5rem 0; }
 .feedback { border-left: 3px solid var(--right); padding-left: 1rem; margin-top: 1rem; }
 dt { font-weight: 600; }
 dd { margin: 0 0 0.5rem; }
