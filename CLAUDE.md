@@ -19,8 +19,9 @@ and a private claude.ai page. See `PLAN.md` for the roadmap and
 ## Content rules
 
 - Teach the books' ideas in original words with invented examples. Never copy
-  passages, exercises, or diagrams. Short attributed quotes only if truly
-  needed.
+  or closely paraphrase passages, exercises, or diagrams. No quotes. Organize
+  lessons around skills, and name thinking errors with common logic terms
+  rather than copying the book's own list and grouping.
 - Source PDF/EPUB files stay outside the repo (`~/文档/books/`). Never commit
   them or long extracts.
 - Never put the owner's real cases, work messages, or practice answers in the

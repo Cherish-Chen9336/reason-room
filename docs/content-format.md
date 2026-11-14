@@ -1,36 +1,57 @@
 # Content format
 
-Status: proposal, 2026-11-14. Will be checked by Codex before Unit 1 is written.
+Status: revision 2, 2026-11-14, after the Codex plan review (thread
+`01a1d8db-94d8-7fd0-b982-3d35c73ea08e`). Not final until the validator and the
+first sample lesson (step 1b) prove it works in both apps.
 
 All teaching content lives in `content/` as plain-text files, separate from
-app code. Both apps (public site and private page) read the same content,
-converted to JSON by a build script.
-
-## Why Markdown with a data header
-
-- The owner reviews lessons on GitHub, where Markdown is easy to read.
-- Quizzes need exact structure (options, the right answer, an explanation per
-  option). That goes in a YAML header at the top of the file, called
-  *front matter*.
-- There is one source of truth, so lesson text and quiz files can't drift apart.
+app code. A build script checks the files and turns them into **one JSON file**
+(the *content bundle*). Both apps read only that bundle.
 
 ## Folders
 
 ```
 content/
-  units.yaml                 unit list: id, title, order
-  lessons/u1-01-truth.md     one file per lesson
-  flaws/u1.yaml              spot-the-flaw items for a unit
+  units.yaml                    unit list: id, title, order
+  lessons/u1-01-truth.md        lesson text, small header
+  exercises/u1-01.yaml          quiz + writing tasks for lesson u1-01
+  flaws/u1.yaml                 spot-the-flaw items for unit 1
+  worksheets/strategy.yaml      case worksheet steps
 ```
 
-## IDs
+**Why exercises sit in their own file:** lesson text is long prose, and
+exercises are exact data. Keeping them apart makes each easy to review and
+each change easy to see. They are linked by ID, and the validator checks the
+links. There is still one source for each thing.
 
-- Lessons: `u1-01`, `u1-02`, … Quiz items: `u1-01-q1`, … Flaw items: `f-u1-001`, …
-- **IDs never change and are never reused**, even if a lesson is renamed or
-  moved. Saved progress points at IDs.
-- Every file has a `version` number. Raise it when the meaning changes.
-  The private page can then tell that a saved answer was given to an older
-  version.
+## IDs and versions
+
+Every item that progress can point at has a **permanent ID**: lessons,
+questions, options, flaw items, writing tasks, and worksheet steps.
+
+| Item | Example ID |
+|---|---|
+| Lesson | `u1-01` |
+| Question | `u1-01-q1` |
+| Option | `u1-01-q1-a` |
+| Flaw item | `f-u1-001` |
+| Writing task | `u1-01-w1` |
+
+Rules:
+- **An ID never changes and is never reused.** Removing an item marks it
+  `retired: true`. It is not deleted, so old progress still makes sense.
+- **The display order is separate from identity.** Options are shuffled or
+  reordered freely, because answers are saved by option ID, never by position.
+- **Every question and flaw item has its own `version`.**
+  - Raise it for a change in meaning (a new correct answer, a changed
+    prompt). Saved answers to older versions are shown as "answered an
+    earlier version" and not counted as current mastery.
+  - Typo and wording fixes that keep the meaning don't raise it.
+  - If the question asks something different now, retire it and add a new ID
+    instead.
+- The bundle carries a `format_version` (shape of the files) and a
+  `content_release` (date + short content hash), so an app can tell which
+  content it has.
 
 ## Lesson file
 
@@ -41,30 +62,48 @@ version: 1
 unit: u1
 title: What makes something true
 minutes: 8
-based_on:                     # ideas only, never quotes
+skill: Tell a checkable fact from a preference   # what the learner can do after
+based_on:                    # private-to-reviewers source map, ideas only
   - book: beyond-feelings
+    edition: 9
     chapter: 3
+    pages: "32–46"
 key_terms:
   - term: fact
     meaning: Something that can be checked and is the case whether we like it or not.
-quiz:
-  - id: u1-01-q1
-    prompt: …
-    options:
-      - text: …
-        correct: true
-        why: …
-      - text: …
-        why: …
 ---
 
 ## The idea
+…short paragraphs, invented examples…
 
-Lesson text in Markdown. Short paragraphs, invented examples, no copied text.
+## Worked example
+…one example solved step by step…
+```
 
-## Try it
+## Exercise file
 
-…
+```yaml
+lesson: u1-01
+quiz:
+  - id: u1-01-q1
+    version: 1
+    difficulty: 1            # 1 easy, 2 medium, 3 hard
+    prompt: …
+    options:
+      - id: u1-01-q1-a
+        text: …
+        correct: true
+        why: …
+      - id: u1-01-q1-b
+        text: …
+        why: …
+writing:
+  - id: u1-01-w1
+    version: 1
+    task: …                  # e.g. "Rewrite this claim so it can be checked."
+    model_answer: …
+    checklist:               # the learner checks their own answer
+      - Does it name something that could be observed or measured?
 ```
 
 ## Spot-the-flaw file
@@ -72,23 +111,56 @@ Lesson text in Markdown. Short paragraphs, invented examples, no copied text.
 ```yaml
 - id: f-u1-001
   version: 1
-  lesson: u1-03              # where the idea is taught
+  lesson: u1-03
   setting: work              # work | interview | daily | news
-  argument: …                # the short argument to examine
+  difficulty: 2
+  argument: …
   options:
-    - text: Hasty conclusion
+    - id: f-u1-001-a
+      text: Hasty conclusion
       correct: true
       why: …
-    - text: …
+    - id: f-u1-001-b
+      text: No flaw: this reasoning is sound
       why: …
 ```
 
-## Rules checked by tests
+Some items are **sound arguments** whose correct option is "No flaw", so the
+learner learns to judge, not to hunt for a flaw every time.
 
-- Every ID is unique and matches the pattern.
-- Every quiz and flaw item has exactly one correct option, and every option
-  has a `why`.
-- Every `lesson` reference points to a real lesson.
-- `based_on` names only known books and real chapter numbers.
-- No private data: content files never quote work messages or the owner's
-  real cases.
+## Saved progress (both apps)
+
+```json
+{ "progress_format": 1,
+  "answers": [
+    { "item": "u1-01-q1", "item_version": 1, "chose": "u1-01-q1-a",
+      "correct": true, "at": "2026-11-20T09:12:00Z", "release": "2026-11-20-ab12cd" } ] }
+```
+
+- The public site keeps this in the browser. The private page keeps it in its
+  private storage.
+- An app never deletes saved answers when content changes. It interprets them
+  with the rules above.
+
+## Automatic checks (validator)
+
+- IDs are unique, match their pattern, and are never reused, including retired
+  ones. The validator compares against the previous release.
+- Each quiz and flaw item has exactly one correct option, and every option has
+  a `why`.
+- Every link (`lesson`, `unit`) points to a real item.
+- `based_on` names a known book, edition, and chapter.
+- Text is rendered as plain Markdown. No HTML or scripts are allowed in content.
+
+## Human review (per lesson, recorded in `docs/reviews/`)
+
+Automatic checks can't judge truth or teaching quality. Each lesson gets:
+
+1. **Accuracy**: Claude or Codex checks the ideas against the cited pages in
+   the right edition.
+2. **Originality**: no close paraphrase of the books, and examples are
+   invented (see "Copyright" in `DECISIONS.md`).
+3. **Defensible answers**: each correct answer is clearly right, and each
+   wrong one is clearly wrong for the stated reason.
+4. **Clarity**: the owner reads it as a non-native reader.
+5. **Privacy**: no work messages or real cases.

@@ -1,6 +1,8 @@
 # Plan: Reason Room
 
-Status: revision 1, 2026-11-14 (draft; not yet reviewed by Codex).
+Status: revision 2, 2026-11-14, after the Codex plan review (thread
+`01a1d8db-94d8-7fd0-b982-3d35c73ea08e`, verdict "needs revision"; changes
+listed in `DECISIONS.md`).
 
 ## Who and why
 
@@ -12,82 +14,99 @@ interviews in Japan, everyday decisions, and writing arguments.
 The course is based on the ideas in two books:
 
 - Vincent Ryan Ruggiero, *Beyond Feelings: A Guide to Critical Thinking*,
-  9th edition: clear thinking, common thinking errors, a step-by-step
-  strategy, and Chapter 19, "Persuading Others."
+  9th edition.
 - Wayne C. Booth, Gregory G. Colomb, Joseph M. Williams, Joseph Bizup, and
-  William T. FitzGerald, *The Craft of Research*, 4th edition: questions and
-  problems, and arguments built from a claim, reasons, evidence, responses to
-  objections, and warrants.
+  William T. FitzGerald, *The Craft of Research*, 4th edition.
 
 ## Owner's decisions (fixed)
 
-- **Two apps, one set of lessons.**
-  1. **Public site**: anyone can visit. Lessons, quizzes, spot-the-flaw
-     exercises, and a case worksheet that saves only on the visitor's device.
-     No AI and no server for now. The AI can be added later if needed.
-  2. **Private claude.ai page**: for the owner's own practice. The same
-     lessons, plus an AI practice partner and real cases from her life, saved
-     privately.
+- **Two apps, one set of lessons.** A **public site** that anyone can visit
+  (no AI, no server for now) and a **private claude.ai page** for the owner's
+  own practice (with an AI practice partner and real cases).
 - **Public site first.**
-- **Course order:** thinking (*Beyond Feelings*), then arguing (*The Craft of
-  Research*), then persuading.
-- **English only.**
-- **Time:** 30+ minutes a day on the private page.
+- **Course order:** thinking, then arguing, then persuading.
+- **English only.** **Time:** 30+ minutes a day on the private page.
+
+## What the learner can do at the end
+
+| Goal | Practiced by | Checked by |
+|---|---|---|
+| Tell facts, opinions, and judgments apart; weigh evidence | Units 1, 3 | Quizzes, flaw items |
+| Notice errors in her own and others' reasoning | Unit 2 | Flaw items incl. sound arguments |
+| Work a real issue through to a careful judgment | Unit 3 | Case worksheet |
+| Turn a vague topic into a clear question | Unit 4 | Writing tasks |
+| Build an argument and answer objections | Unit 4 | Writing tasks with checklists |
+| Persuade honestly at work and in interviews | Unit 5 | Writing tasks; AI partner (private) |
+| Use all of it on something new | Final review | Unseen mixed task |
 
 ## Course outline
 
-| Unit | Topic | Based on |
-|---|---|---|
-| 1 | Foundations: truth, knowing, opinions, evidence, what an argument is | BF Ch. 1–7 |
-| 2 | Thinking errors: "Mine is better" and errors of perspective, procedure, expression, and reaction | BF Ch. 8–13 |
-| 3 | Thinking strategy: know yourself, observe, select an issue, inquire, form a judgment | BF Ch. 14–18 |
-| 4 | Building arguments: readers, claims, reasons, evidence, responses to objections, warrants | CoR Ch. 2, 7–11 |
-| 5 | Persuading honestly | BF Ch. 19, CoR on credibility (ethos) |
+Lessons are organized around **skills the learner practices**, not as a
+chapter-by-chapter retelling of the books. `based_on` in each lesson records
+which chapters the ideas come from.
 
-The chapter-to-lesson split inside each unit is decided when the unit is
-written.
+| Unit | Skills | Ideas from |
+|---|---|---|
+| 1 | Foundations: truth, knowing, opinions, evidence, what an argument is, changing your mind when evidence changes | BF Ch. 1–7 |
+| 2 | Spotting thinking errors (taught under the common names used in logic) | BF Ch. 8–13 |
+| 3 | Thinking an issue through: observe, pick the real issue, inquire, judge | BF Ch. 14–18 |
+| 4 | From topic to question; building arguments: readers, claims, reasons, evidence, objections, warrants | CoR Ch. 2–4, 7–11 |
+| 5 | Persuading honestly | BF Ch. 19; CoR on credibility |
+| — | Final review: mixed, unseen tasks | all |
 
 ## Exercise types
 
-- **Quiz**: checks one lesson's idea. Multiple choice with an explanation for
-  every option.
-- **Spot the flaw**: a short argument from work, interviews, ads, or news. The
-  learner picks the error and sees why it is one.
-- **Case worksheet**: walks a real decision or disagreement through the
-  strategy steps. On the public site it is saved only in the browser.
-- **AI partner** (private page only): the learner argues a position, and the AI
-  pushes back like a skeptical manager or interviewer. Feedback comes in two
-  separate parts, logic and English wording.
+- **Worked example** in every lesson: one problem solved step by step.
+- **Quiz**: multiple choice with an explanation for every option, with
+  difficulty 1–3.
+- **Spot the flaw**: short arguments from work, interviews, daily life, and
+  news. Some are sound ("No flaw" is the right answer).
+- **Writing task**: write or rewrite something (a checkable claim, a reason
+  with evidence, an answer to an objection). Then compare with a model answer
+  and a self-check list. On the public site, the learner judges her own
+  answer; on the private page, the AI also gives feedback.
+- **Review**: earlier questions come back after 1, 3, 7, and 21 days
+  (*spaced review*, which helps memory), mixed across lessons.
+- **Case worksheet**: walks a real issue through the Unit 3 steps. On the
+  public site it is saved only in the browser.
+- **AI partner** (private page only): argues back like a skeptical manager or
+  interviewer. Feedback on **logic** and **English wording** is kept separate,
+  and judged against a written rubric.
 
 ## Build steps
 
-1. **Setup** (this step): repo, `PLAN.md`, `DECISIONS.md`, `CLAUDE.md`, and
-   the lesson format (`docs/content-format.md`).
-2. **Unit 1 content**: lessons, quizzes, and spot-the-flaw items in
-   `content/`. The owner reviews them for clarity. Codex checks them for
-   accuracy against the books and for wording that is too close to the books.
-3. **Public site, Unit 1**: React + TypeScript + Vite on GitHub Pages. A
-   content build step turns `content/` into JSON and checks it with tests.
-   Includes a lessons list, lesson pages, quizzes, spot the flaw, and progress
-   saved in the browser.
-4. **Private page, Unit 1**: a claude.ai Artifact using the same JSON, plus
-   the AI partner, real cases, and data export.
-5. **Units 2–5**: one unit at a time, added to both apps.
+1. ✅ **1a. Plan**: `PLAN.md`, `DECISIONS.md`, `CLAUDE.md`,
+   `docs/content-format.md`.
+2. **1b. Content contract**: project setup (React + TS + Vite + Vitest), the
+   validator, the converter that makes the content bundle, and **one sample
+   lesson** with a quiz, a writing task, and two flaw items. Proven in a
+   bare-bones public page **and** a tiny private claude.ai page (shows the
+   lesson, makes one AI call, saves an answer, survives a reload, exports
+   data, keeps saved data after a content update).
+3. **Unit 1 content**: lessons and exercises, each through the human review in
+   `docs/content-format.md`.
+4. **Public site, Unit 1**: design preview first, then lessons, quizzes, flaw
+   items, writing tasks, spaced review, the case worksheet, and progress saved
+   in the browser. Deployed to GitHub Pages.
+5. **Private page, Unit 1**: built from the same bundle. The build makes a
+   self-contained page with the lessons inside it. Adds the AI partner, real
+   cases, and export. Updating lessons republishes the page; saved practice
+   stays in its private storage.
+6. **Units 2–5 and the final review**, one unit at a time, in both apps.
 
 A Codex review comes after each step.
 
 ## Done means
 
-- Every lesson's ideas match the books, and its wording and examples are
-  original.
-- Every quiz answer and spot-the-flaw answer has a test checking that it
-  exists and is explained.
-- The public site works on a phone and a laptop.
+- Every lesson passed the five human review checks and the validator.
+- The public site works on a phone and a laptop, with keyboard only, and with
+  deep links on GitHub Pages. Nothing breaks if browser storage is blocked or
+  full.
+- Saved progress survives content updates in both apps.
 - No private data (real cases, practice answers) ever enters the repo.
 
 ## Open questions
 
 - **License** for code and lesson text. Poker Tutor uses MIT + CC BY 4.0.
   Decide before the first public release.
-- **Look and feel**: decided with a clickable preview in step 3.
-- **Diagrams**: which lessons need one. Decided per lesson in step 2.
+- **Look and feel**: decided with a design preview in step 4.
