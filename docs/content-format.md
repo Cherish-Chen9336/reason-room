@@ -38,6 +38,10 @@ questions, options, flaw items, writing tasks, and worksheet steps.
 | Writing task | `u1-01-w1` |
 
 Rules:
+- **IDs freeze at the first public release.** Until then they may change.
+  Publishing runs `npm run content -- --register`, which records every ID in
+  `content/id-registry.json`. From then on, the validator refuses to build if a
+  recorded ID is missing.
 - **An ID never changes and is never reused.** Removing an item marks it
   `retired: true`. It is not deleted, so old progress still makes sense.
 - **The display order is separate from identity.** Options are shuffled or
@@ -50,8 +54,8 @@ Rules:
   - If the question asks something different now, retire it and add a new ID
     instead.
 - The bundle carries a `format_version` (shape of the files) and a
-  `content_release` (date + short content hash), so an app can tell which
-  content it has.
+  `content_release` (a short hash of the content: same content, same value),
+  so an app can tell which content it has.
 
 ## Lesson file
 
@@ -134,11 +138,14 @@ learner learns to judge, not to hunt for a flaw every time.
 { "progress_format": 1,
   "answers": [
     { "item": "u1-01-q1", "item_version": 1, "chose": "u1-01-q1-a",
-      "correct": true, "at": "2026-11-20T09:12:00Z", "release": "2026-11-20-ab12cd" } ] }
+      "correct": true, "at": "2026-11-20T09:12:00Z", "release": "ab12cd34" } ] }
 ```
 
 - The public site keeps this in the browser. The private page keeps it in its
-  private storage.
+  private storage, as one document under `data/users/<id>/progress` that only
+  the owner's own account can read.
+- Known limit: one storage document holds at most 256 KB, about 1,500
+  answers. Split by month before that (a later step).
 - An app never deletes saved answers when content changes. It interprets them
   with the rules above.
 

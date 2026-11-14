@@ -1,0 +1,38 @@
+- id: f-u1-001
+  version: 1
+  lesson: u1-05
+  setting: work
+  difficulty: 1
+  argument: |
+    "I don't need to look at the test results. I've used this library for years,
+    and in my opinion it's fast enough. Everyone has their own view."
+  options:
+    - id: f-u1-001-a
+      text: It treats a judgment as if it were only taste.
+      correct: true
+      why: Whether a library is "fast enough" can be measured. Calling it a personal view avoids the check.
+    - id: f-u1-001-b
+      text: "No flaw: years of experience settle the question."
+      why: Experience is a reason worth hearing, but it doesn't replace results that are already available.
+    - id: f-u1-001-c
+      text: It attacks the person instead of the idea.
+      why: Nobody is attacked here. The problem is refusing to check a claim that can be checked.
+- id: f-u1-002
+  version: 1
+  lesson: u1-05
+  setting: daily
+  difficulty: 2
+  argument: |
+    "I prefer the window seat, so I'll book that one. You can choose the aisle
+    if you like it more."
+  options:
+    - id: f-u1-002-a
+      text: "No flaw: this is a matter of taste, and nobody claims more than that."
+      correct: true
+      why: The speaker only states a preference and lets the other person choose. Nothing needs proof.
+    - id: f-u1-002-b
+      text: It treats a judgment as if it were only taste.
+      why: There is no hidden judgment here, such as "window seats are safer." It is a simple preference.
+    - id: f-u1-002-c
+      text: It jumps to a conclusion without evidence.
+      why: No conclusion about the world is drawn, so no evidence is needed.

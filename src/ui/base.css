@@ -1,0 +1,62 @@
+/* Bare-bones styles for step 1b. The real design comes in step 4. */
+:root {
+  --bg: #fbfaf7;
+  --fg: #1d1b18;
+  --muted: #6b665e;
+  --line: #ddd8cf;
+  --right: #1f7a4d;
+  --wrong: #b3261e;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --bg: #171614;
+    --fg: #ece8e1;
+    --muted: #a39d93;
+    --line: #3a3732;
+    --right: #5cc690;
+    --wrong: #f2857d;
+    color-scheme: dark;
+  }
+}
+:root[data-theme='dark'] {
+  --bg: #171614;
+  --fg: #ece8e1;
+  --muted: #a39d93;
+  --line: #3a3732;
+  --right: #5cc690;
+  --wrong: #f2857d;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: 17px/1.6 system-ui, sans-serif;
+}
+main {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding-block: 1rem 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+article, section { border-top: 1px solid var(--line); margin-top: 2rem; padding-top: 1rem; }
+.note { color: var(--muted); font-size: 0.9rem; }
+.problem { color: var(--wrong); }
+.choice { border: 1px solid var(--line); border-radius: 8px; margin: 1rem 0; padding: 0.5rem 1rem 1rem; }
+.choice legend { padding: 0 0.25rem; }
+.choice legend p { margin: 0; }
+.opt { margin: 0.5rem 0; }
+.opt.right label { color: var(--right); font-weight: 600; }
+.opt.wrong label { color: var(--wrong); }
+.why { margin: 0.25rem 0 0 1.75rem; font-size: 0.95rem; color: var(--muted); }
+textarea { width: 100%; font: inherit; padding: 0.5rem; background: transparent; color: inherit; border: 1px solid var(--line); border-radius: 6px; }
+button { font: inherit; margin: 0.5rem 0.5rem 0 0; padding: 0.4rem 0.9rem; border: 1px solid var(--line); border-radius: 6px; background: transparent; color: inherit; cursor: pointer; }
+button:disabled { opacity: 0.5; cursor: default; }
+button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px solid var(--right); outline-offset: 2px; }
+.check { display: block; margin: 0.25rem 0; }
+.feedback { border-left: 3px solid var(--right); padding-left: 1rem; margin-top: 1rem; }
+dt { font-weight: 600; }
+dd { margin: 0 0 0.5rem; }

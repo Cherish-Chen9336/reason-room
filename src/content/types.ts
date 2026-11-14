@@ -1,0 +1,97 @@
+// The content bundle: the one JSON file both apps read.
+// Its shape is described in docs/content-format.md.
+
+export const FORMAT_VERSION = 1
+
+export type BookId = 'beyond-feelings' | 'craft-of-research'
+
+/** Editions the course is based on, and their chapter counts (for checking `based_on`). */
+export const BOOKS: Record<BookId, { title: string; edition: number; chapters: number }> = {
+  'beyond-feelings': { title: 'Beyond Feelings: A Guide to Critical Thinking', edition: 9, chapters: 19 },
+  'craft-of-research': { title: 'The Craft of Research', edition: 4, chapters: 17 },
+}
+
+export interface SourceRef {
+  book: BookId
+  edition: number
+  chapter: number
+  pages?: string
+}
+
+export interface KeyTerm {
+  term: string
+  meaning: string
+}
+
+export interface Option {
+  id: string
+  text: string
+  correct?: boolean
+  why: string
+}
+
+export interface QuizItem {
+  id: string
+  version: number
+  difficulty: 1 | 2 | 3
+  prompt: string
+  options: Option[]
+  retired?: boolean
+}
+
+export interface WritingTask {
+  id: string
+  version: number
+  task: string
+  model_answer: string
+  checklist: string[]
+  retired?: boolean
+}
+
+export type Setting = 'work' | 'interview' | 'daily' | 'news'
+
+export interface FlawItem {
+  id: string
+  version: number
+  lesson: string
+  setting: Setting
+  difficulty: 1 | 2 | 3
+  argument: string
+  options: Option[]
+  retired?: boolean
+}
+
+export interface Lesson {
+  id: string
+  version: number
+  unit: string
+  title: string
+  minutes: number
+  skill: string
+  based_on: SourceRef[]
+  key_terms: KeyTerm[]
+  /** Lesson text in Markdown (no HTML). */
+  body: string
+  quiz: QuizItem[]
+  writing: WritingTask[]
+  retired?: boolean
+}
+
+export interface Unit {
+  id: string
+  title: string
+  /** Lesson IDs in teaching order. */
+  lessons: string[]
+}
+
+export interface ContentBundle {
+  format_version: number
+  /** Short hash of the content, e.g. "ab12cd34". The same content always gives the same value. */
+  content_release: string
+  units: Unit[]
+  lessons: Lesson[]
+  flaws: FlawItem[]
+}
+
+/** Anything a saved answer can point at. */
+export type Answerable = QuizItem | FlawItem

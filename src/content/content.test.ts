@@ -1,0 +1,106 @@
+import { join } from 'node:path'
+import { describe, expect, it } from 'vitest'
+import { loadContent, loadRegistry } from '../../scripts/content-lib.ts'
+import type { ContentBundle } from './types.ts'
+import { allIds, validate } from './validate.ts'
+
+const root = join(import.meta.dirname, '..', '..', 'content')
+const real = loadContent(root)
+
+/** A fresh copy of the real content to break on purpose. */
+const copy = (): ContentBundle => structuredClone(real)
+
+describe('real content', () => {
+  it('passes every check, including the release registry', () => {
+    expect(validate(real, { registry: loadRegistry(root) })).toEqual([])
+  })
+
+  it('has the same release hash for the same content', () => {
+    expect(loadContent(root).content_release).toBe(real.content_release)
+    expect(real.content_release).toMatch(/^[0-9a-f]{8}$/)
+  })
+
+  it('lists every lesson in a unit', () => {
+    const listed = real.units.flatMap((u) => u.lessons)
+    expect(real.lessons.map((l) => l.id).sort()).toEqual([...listed].sort())
+  })
+
+  it('includes at least one sound argument among the flaw items', () => {
+    const sound = real.flaws.filter((f) => f.options.some((o) => o.correct && /^No flaw/.test(o.text)))
+    expect(sound.length).toBeGreaterThan(0)
+  })
+})
+
+describe('the validator catches', () => {
+  const firstQuestion = (b: ContentBundle) => b.lessons[0].quiz[0]
+
+  it('two correct options', () => {
+    const b = copy()
+    firstQuestion(b).options.forEach((o) => (o.correct = true))
+    expect(validate(b).join('\n')).toMatch(/exactly 1 correct option/)
+  })
+
+  it('no correct option', () => {
+    const b = copy()
+    firstQuestion(b).options.forEach((o) => delete o.correct)
+    expect(validate(b).join('\n')).toMatch(/exactly 1 correct option, has 0/)
+  })
+
+  it('an option without a "why"', () => {
+    const b = copy()
+    firstQuestion(b).options[1].why = ''
+    expect(validate(b).join('\n')).toMatch(/option 2 why: text is missing/)
+  })
+
+  it('a duplicate ID', () => {
+    const b = copy()
+    b.lessons[0].quiz.push(structuredClone(firstQuestion(b)))
+    expect(validate(b).join('\n')).toMatch(/duplicate ID/)
+  })
+
+  it('an option ID that does not belong to its question', () => {
+    const b = copy()
+    firstQuestion(b).options[0].id = 'u1-05-q9-a'
+    expect(validate(b).join('\n')).toMatch(/must be "u1-05-q1-" plus one letter/)
+  })
+
+  it('a bad ID pattern', () => {
+    const b = copy()
+    b.flaws[0].id = 'flaw-1'
+    expect(validate(b).join('\n')).toMatch(/flaw ID "flaw-1" does not match/)
+  })
+
+  it('a link to a lesson that does not exist', () => {
+    const b = copy()
+    b.flaws[0].lesson = 'u1-99'
+    expect(validate(b).join('\n')).toMatch(/lesson "u1-99" does not exist/)
+  })
+
+  it('a wrong edition or chapter', () => {
+    const b = copy()
+    b.lessons[0].based_on = [{ book: 'beyond-feelings', edition: 8, chapter: 25 }]
+    const text = validate(b).join('\n')
+    expect(text).toMatch(/must be edition 9/)
+    expect(text).toMatch(/has no chapter 25/)
+  })
+
+  it('HTML in content', () => {
+    const b = copy()
+    b.lessons[0].body += '\n<script>alert(1)</script>'
+    expect(validate(b).join('\n')).toMatch(/contains an HTML tag/)
+  })
+
+  it('a released ID that was deleted instead of retired', () => {
+    const b = copy()
+    const registry = allIds(b)
+    b.lessons[0].quiz.pop()
+    expect(validate(b, { registry }).join('\n')).toMatch(/released ID "u1-05-q3" is missing/)
+  })
+
+  it('accepts a retired item that is still present', () => {
+    const b = copy()
+    const registry = allIds(b)
+    b.lessons[0].quiz[2].retired = true
+    expect(validate(b, { registry })).toEqual([])
+  })
+})

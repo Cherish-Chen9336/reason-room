@@ -77,7 +77,7 @@ which chapters the ideas come from.
 
 1. ✅ **1a. Plan**: `PLAN.md`, `DECISIONS.md`, `CLAUDE.md`,
    `docs/content-format.md`.
-2. **1b. Content contract**: project setup (React + TS + Vite + Vitest), the
+2. 🔶 **1b. Content contract** (built 2026-11-14; waiting for the owner's test of the private page): project setup (React + TS + Vite + Vitest), the
    validator, the converter that makes the content bundle, and **one sample
    lesson** with a quiz, a writing task, and two flaw items. Proven in a
    bare-bones public page **and** a tiny private claude.ai page (shows the
