@@ -162,3 +162,44 @@ asked for a file she can read. The report lists each lesson's questions, the
 answer chosen, ✓ or ✗, and the written answers. The raw saved data stays at
 the end under "Backup data", inside a code block, so a later Import button
 can load it back exactly (`readBackup`, tested by a round trip).
+
+## 2026-11-14: Fixes from the Codex review of step 1b
+
+Codex review thread `01a1d98d-954b-73b0-b1b2-63d81bbd7466`: "needs fixes"
+(11 findings), then three rounds of checks, ending "ready".
+
+**Saved progress is only ever added, never rewritten.** claude.ai storage has
+no transactions, so two open tabs doing read-then-write could erase each
+other's answers. Each private-page visit now writes only its own document
+(`visit-…`), and loading merges all of them. Records whose save failed stay
+pending and go with every later save. Large saves are split so no document
+passes ~200 KB (the limit is 256 KB). Writing answers are capped at 4,000
+characters.
+
+**Unreadable saved data is reported and never overwritten.** The browser
+copies it aside first and refuses to save if it can't. The private page only
+writes its own visit document, so older documents are never touched.
+
+**"Saved ✓" only after storage confirms it.**
+
+**If claude.ai storage doesn't connect, the private page says so** and saves
+in the browser. On the next visit that connects, those answers are copied into
+private storage (only for the page's owner).
+
+**The content checker is stricter**: field types, a registry with versions and
+retired items (versions only go up; retired items stay retired), options can't
+be retired, and retired lessons can't be listed in a unit.
+
+**AI feedback**: the learner's answer is passed as one JSON string, a reply
+without both sections is not shown, and images in replies are blocked. No
+format check can prove the grading is right. That risk is accepted, because
+only the owner writes the answers.
+
+**Accepted limits**
+- The browser store's read-then-write has no lock between tabs. It runs in one
+  step with no waiting in between, so the gap is tiny.
+- About one document per visit, out of 25,000 allowed. Merging old visits can
+  wait.
+
+**Deferred to step 5**: Import, saved writing answers shown again after a
+reload, and "answered an earlier version" labels.

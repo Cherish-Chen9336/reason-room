@@ -77,12 +77,15 @@ which chapters the ideas come from.
 
 1. ✅ **1a. Plan**: `PLAN.md`, `DECISIONS.md`, `CLAUDE.md`,
    `docs/content-format.md`.
-2. 🔶 **1b. Content contract** (built 2026-11-14; waiting for the owner's test of the private page): project setup (React + TS + Vite + Vitest), the
-   validator, the converter that makes the content bundle, and **one sample
-   lesson** with a quiz, a writing task, and two flaw items. Proven in a
-   bare-bones public page **and** a tiny private claude.ai page (shows the
-   lesson, makes one AI call, saves an answer, survives a reload, exports
-   data, keeps saved data after a content update).
+2. ✅ **1b. Content contract** (done 2026-11-14; Codex verdict "ready" after
+   three rounds, thread `01a1d98d-954b-73b0-b1b2-63d81bbd7466`): project setup
+   (React + TS + Vite + Vitest), the validator, the converter that makes the
+   content bundle, and **one sample lesson** with a quiz, a writing task, and
+   two flaw items. Proven in a bare-bones public page **and** a tiny private
+   claude.ai page, tested by the owner: shows the lesson, makes one AI call,
+   saves answers, survives a reload, exports a readable report, keeps saved
+   data after a content update. One item left: the owner's clarity sign-off
+   in `docs/reviews/u1-05.md`.
 3. **Unit 1 content**: lessons and exercises, each through the human review in
    `docs/content-format.md`.
 4. **Public site, Unit 1**: design preview first, then lessons, quizzes, flaw
@@ -90,7 +93,8 @@ which chapters the ideas come from.
    in the browser. Deployed to GitHub Pages.
 5. **Private page, Unit 1**: built from the same bundle. The build makes a
    self-contained page with the lessons inside it. Adds the AI partner, real
-   cases, and export. Updating lessons republishes the page; saved practice
+   cases, Import (reads an exported report back), saved writing answers shown
+   again after a reload, and "answered an earlier version" labels. Updating lessons republishes the page; saved practice
    stays in its private storage.
 6. **Units 2–5 and the final review**, one unit at a time, in both apps.
 
