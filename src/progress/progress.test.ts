@@ -2,6 +2,7 @@ import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { loadContent } from '../../scripts/content-lib.ts'
 import { answerStatus, indexItems, latestCurrent, parseProgress, PROGRESS_FORMAT, recordAnswer, type Progress } from './model.ts'
+import { progressReport, readBackup } from './report.ts'
 import { browserStore } from './store.ts'
 
 const bundle = loadContent(join(import.meta.dirname, '..', '..', 'content'))
@@ -107,5 +108,32 @@ describe('browser store', () => {
     const s = browserStore(storage)
     expect((await s.load()).answers).toEqual([])
     expect(storage.data['reason-room:progress:damaged']).toBe('{not json')
+  })
+})
+
+describe('the exported report', () => {
+  const task = bundle.lessons[0].writing[0]
+  const progress: Progress = {
+    progress_format: PROGRESS_FORMAT,
+    answers: [recordAnswer(q1, q1.options.find((o) => o.correct)!.id, 'r1', new Date('2026-11-14T08:00:00Z'))],
+    // Backticks in a written answer must not break the backup block.
+    writing: [{ task: task.id, task_version: task.version, text: 'Line one\n```\nline ``` two', ticked: [0], at: '2026-11-14T09:00:00Z', release: 'r1' }],
+  }
+  const md = progressReport(progress, bundle, new Date('2026-11-14T10:00:00Z'))
+
+  it('is readable: lesson title, the question, the chosen option, the written answer', () => {
+    expect(md).toContain(`## ${bundle.lessons[0].title}`)
+    expect(md).toContain('✓ Which of these is a matter of taste?')
+    expect(md).toContain('You chose: I enjoy working with music on.')
+    expect(md).toContain('> Line one')
+    expect(md).toContain('Checklist ticked: 1 of 3.')
+  })
+
+  it('gives back exactly the saved data', () => {
+    expect(readBackup(md)).toEqual(progress)
+  })
+
+  it('refuses a file without backup data', () => {
+    expect(() => readBackup('# notes')).toThrow(/no backup data/)
   })
 })

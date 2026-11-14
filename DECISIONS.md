@@ -154,3 +154,11 @@ problem. Changes:
 
 The update was published as a content change, and the owner's saved answers
 were all still there afterwards (checked in the private storage).
+
+## 2026-11-14: Export is a Markdown report (owner's request)
+
+"Export my progress" now saves a `.md` file instead of `.json`. The owner
+asked for a file she can read. The report lists each lesson's questions, the
+answer chosen, ✓ or ✗, and the written answers. The raw saved data stays at
+the end under "Backup data", inside a code block, so a later Import button
+can load it back exactly (`readBackup`, tested by a round trip).

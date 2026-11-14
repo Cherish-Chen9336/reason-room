@@ -6,6 +6,7 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import type { ContentBundle } from '../content/types.ts'
 import content from '../generated/content.json'
+import { progressReport } from '../progress/report.ts'
 import { browserStore, type ProgressStore } from '../progress/store.ts'
 import { App, type Extras } from '../ui/App.tsx'
 import '../ui/base.css'
@@ -41,7 +42,7 @@ async function start() {
   if (downloads) {
     extras.exportProgress = async (p) => {
       try {
-        await downloads.save({ filename: `reason-room-progress-${new Date().toISOString().slice(0, 10)}.json`, data: JSON.stringify(p, null, 1) })
+        await downloads.save({ filename: `reason-room-progress-${new Date().toISOString().slice(0, 10)}.md`, data: progressReport(p, content as ContentBundle) })
       } catch (e) {
         throw new Error(describeError(e))
       }
