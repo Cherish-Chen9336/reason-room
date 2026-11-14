@@ -176,6 +176,23 @@ describe('browser store', () => {
     expect(storage.data['reason-room:progress']).toBe('{not json')
   })
 
+  it('saves again once the damaged data could be backed up', async () => {
+    const storage = fakeStorage({ 'reason-room:progress': '{not json' })
+    let full = true
+    const s = browserStore({
+      getItem: storage.getItem,
+      setItem: (k, v) => {
+        if (full && k !== 'reason-room:progress') throw new Error('QuotaExceededError')
+        storage.setItem(k, v)
+      },
+    })
+    await expect(s.add({ answers: [recordAnswer(q1, q1.options[0].id, 'r1')] })).rejects.toThrow(/could not be backed up/)
+    full = false
+    await s.add({})
+    expect(storage.data['reason-room:progress:damaged']).toBe('{not json')
+    expect((await browserStore(storage).load()).progress.answers).toHaveLength(1)
+  })
+
   it('refuses to write over progress from a newer app version', async () => {
     const storage = fakeStorage({ 'reason-room:progress': JSON.stringify({ progress_format: PROGRESS_FORMAT + 1 }) })
     await expect(browserStore(storage).add({})).rejects.toThrow(/newer version/)
@@ -251,9 +268,28 @@ describe('private claude.ai store', () => {
     const storage = fakeStorage()
     await browserStore(storage).add({ answers: [recordAnswer(q1, q1.options[0].id, 'r1')] })
     const { db } = fakeDb()
-    const s = withBrowserCatchUp(claudeStore(db, 'u1'), browserStore(storage))
+    const s = withBrowserCatchUp(claudeStore(db, 'u1'), browserStore(storage), async () => true)
     expect((await s.load()).progress.answers).toHaveLength(1)
     expect((await claudeStore(db, 'u1').load()).progress.answers).toHaveLength(1)
+  })
+
+  it('copies nothing for a viewer who is not the owner', async () => {
+    const storage = fakeStorage()
+    await browserStore(storage).add({ answers: [recordAnswer(q1, q1.options[0].id, 'r1')] })
+    const { db } = fakeDb()
+    expect((await withBrowserCatchUp(claudeStore(db, 'u2'), browserStore(storage), async () => false).load()).progress.answers).toHaveLength(0)
+  })
+
+  it('splits a large catch-up into documents that each fit', async () => {
+    const storage = fakeStorage()
+    const task = bundle.lessons[0].writing[0]
+    const big = Array.from({ length: 70 }, (_, i) => ({ task: task.id, task_version: task.version, text: `${i} ${'x'.repeat(3990)}`, ticked: [], at: new Date(Date.UTC(2026, 10, 14, 0, i)).toISOString(), release: 'r1' }))
+    await browserStore(storage).add({ writing: big })
+    const { db, docs } = fakeDb()
+    const r = await withBrowserCatchUp(claudeStore(db, 'u1'), browserStore(storage), async () => true).load()
+    expect(r.problem).toBeUndefined()
+    for (const d of docs.values()) expect(JSON.stringify(d).length).toBeLessThan(256 * 1024)
+    expect((await claudeStore(db, 'u1').load()).progress.writing).toHaveLength(70)
   })
 
   it('starts a new document before one gets too big', async () => {

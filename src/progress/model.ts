@@ -91,6 +91,8 @@ export interface ReadResult {
   progress: Progress
   /** Saved records that could not be read. They are left out here, and the stores never overwrite them. */
   rejected: number
+  /** A problem found while loading that the learner should know about. */
+  problem?: string
 }
 
 /**

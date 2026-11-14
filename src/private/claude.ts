@@ -19,6 +19,7 @@ export interface Db {
 }
 export interface User {
   id(): Promise<string | null>
+  isOwner(): Promise<boolean>
 }
 export type Sample = (input: string, opts?: { modelTier?: 'quick' | 'default' | 'complex'; cache?: boolean }) => Promise<{ text: string; truncated?: boolean }>
 export interface Downloads {

@@ -22,7 +22,7 @@ async function start() {
   const userId = user ? await user.id().catch(() => null) : null
 
   let store: ProgressStore
-  if (db && userId) store = withBrowserCatchUp(claudeStore(db, userId), browserStore())
+  if (db && user && userId) store = withBrowserCatchUp(claudeStore(db, userId), browserStore(), () => user.isOwner())
   else {
     // claude.ai storage didn't connect (outside claude.ai, signed out, or a
     // passing failure). Still usable, but say so plainly: answers saved now

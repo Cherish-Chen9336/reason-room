@@ -28,6 +28,7 @@ export function App({ bundle, store, extras = {} }: { bundle: ContentBundle; sto
       (r) => {
         setProgress(r.progress)
         setUnreadable(r.rejected)
+        if (r.problem) setSaveProblem(r.problem)
         setStatus({ kind: 'ready' })
       },
       (e: Error) => setStatus({ kind: 'error', message: e.message }),

@@ -33,6 +33,7 @@ const KEY = 'reason-room:progress'
 export function browserStore(storage: Pick<Storage, 'getItem' | 'setItem'> | null = safeLocalStorage(), opts: { where?: string; warning?: string } = {}): ProgressStore {
   /** Reads what is stored. Anything it can't fully read is copied aside first, so a later write can't destroy it. */
   const read = (): ReadResult => {
+    damagedNotKept = false
     let text: string | null
     try {
       text = storage?.getItem(KEY) ?? null

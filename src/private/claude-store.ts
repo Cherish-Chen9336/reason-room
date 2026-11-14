@@ -16,7 +16,7 @@ import { describeError, type Db } from './claude.ts'
 const DOC_LIMIT_BYTES = 200_000
 
 const newVisitId = () => `visit-${new Date().toISOString().replace(/[:.]/g, '-')}-${Math.random().toString(36).slice(2, 8)}`
-const bytes = (p: Progress) => new TextEncoder().encode(JSON.stringify(p)).length
+const bytes = (x: unknown) => new TextEncoder().encode(JSON.stringify(x)).length
 
 export function claudeStore(db: Db, userId: string): ProgressStore {
   const collection = `data/users/${userId}`
@@ -27,18 +27,37 @@ export function claudeStore(db: Db, userId: string): ProgressStore {
   let pending = emptyProgress()
   let queue: Promise<void> = Promise.resolve()
 
-  const write = async () => {
-    if (isEmpty(pending)) return
-    let body = mergeProgress(confirmed, pending)
-    if (!isEmpty(confirmed) && bytes(body) > DOC_LIMIT_BYTES) {
-      // The current document is full: the pending records go to a new one.
-      docId = newVisitId()
-      confirmed = emptyProgress()
-      body = mergeProgress(pending)
+  /** The pending records that still fit in the current document (by size), oldest first. */
+  const nextChunk = (): Progress => {
+    let room = DOC_LIMIT_BYTES - bytes(confirmed)
+    const chunk = emptyProgress()
+    const records = [...pending.answers.map((r) => ['a', r] as const), ...pending.writing.map((r) => ['w', r] as const)]
+    for (const [kind, r] of records) {
+      const size = bytes(r) + 1
+      if (size > room) break
+      room -= size
+      if (kind === 'a') chunk.answers.push(r)
+      else chunk.writing.push(r)
     }
-    await db.doc(`${collection}/${docId}`).set({ ...body })
-    confirmed = body
-    pending = subtractProgress(pending, body) // keeps anything added while this write was running
+    return chunk
+  }
+
+  /** Writes all pending records, starting new documents as each one fills up. */
+  const write = async () => {
+    while (!isEmpty(pending)) {
+      let chunk = nextChunk()
+      if (isEmpty(chunk)) {
+        // The current document is full: continue in a new one.
+        docId = newVisitId()
+        confirmed = emptyProgress()
+        chunk = nextChunk()
+        if (isEmpty(chunk)) throw new Error('A saved record is too large to store.') // can't happen: answers are capped
+      }
+      const body = mergeProgress(confirmed, chunk)
+      await db.doc(`${collection}/${docId}`).set({ ...body })
+      confirmed = body
+      pending = subtractProgress(pending, chunk) // keeps anything added while this write was running
+    }
   }
 
   return {
@@ -72,15 +91,23 @@ export function claudeStore(db: Db, userId: string): ProgressStore {
  * Answers saved in this browser while claude.ai storage was not connected are
  * copied into private storage the next time it connects, so they don't vanish.
  */
-export function withBrowserCatchUp(main: ProgressStore, browser: ProgressStore): ProgressStore {
+export function withBrowserCatchUp(main: ProgressStore, browser: ProgressStore, isOwner: () => Promise<boolean>): ProgressStore {
   return {
     ...main,
     async load() {
-      const [ours, local] = await Promise.all([main.load(), browser.load().catch(() => ({ progress: emptyProgress(), rejected: 0 }))])
+      const ours = await main.load()
+      // Only the page's owner: browser storage is shared by everyone using this
+      // browser, so another account's fallback answers must not be copied in.
+      if (!(await isOwner().catch(() => false))) return ours
+      const local = await browser.load().catch(() => ({ progress: emptyProgress(), rejected: 0 }))
       const missing = subtractProgress(local.progress, ours.progress)
-      // If this fails, the records stay pending and go with the next save.
-      if (!isEmpty(missing)) await main.add(missing).catch(() => {})
-      return { progress: mergeProgress(ours.progress, missing), rejected: ours.rejected }
+      if (isEmpty(missing)) return ours
+      const problem = await main.add(missing).then(
+        () => undefined,
+        // The records stay pending and go with the next save.
+        (e: Error) => `Answers saved in this browser earlier could not be copied to private storage yet: ${e.message}`,
+      )
+      return { progress: mergeProgress(ours.progress, missing), rejected: ours.rejected, problem }
     },
   }
 }
