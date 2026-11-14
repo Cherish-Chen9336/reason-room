@@ -39,17 +39,25 @@ questions, options, flaw items, writing tasks, and worksheet steps.
 
 Rules:
 - **IDs freeze at the first public release.** Until then they may change.
-  Publishing runs `npm run content -- --register`, which records every ID in
-  `content/id-registry.json`. From then on, the validator refuses to build if a
-  recorded ID is missing.
+  Publishing runs `npm run content -- --register`, which records in
+  `content/id-registry.json` every ID, the highest version of each lesson,
+  question, writing task, and flaw item, and which ones are retired. From then
+  on, the validator refuses to build if a recorded ID is missing, a version
+  goes down, or a retired item comes back.
 - **An ID never changes and is never reused.** Removing an item marks it
-  `retired: true`. It is not deleted, so old progress still makes sense.
+  `retired: true`. It is not deleted, so old progress still makes sense. A
+  retired item stays retired: to bring it back, write a new item with a new ID.
+- **What can be retired:** lessons, questions, writing tasks, and flaw items.
+  Retiring a lesson also retires its questions, writing tasks, and flaw items,
+  and a retired lesson must be removed from its unit's list. **Options can't be
+  retired or removed on their own**: to change a question's options, retire the
+  question and write a new one. New options may be added (raise the version).
 - **The display order is separate from identity.** Options are shuffled or
   reordered freely, because answers are saved by option ID, never by position.
 - **Every question and flaw item has its own `version`.**
   - Raise it for a change in meaning (a new correct answer, a changed
-    prompt). Saved answers to older versions are shown as "answered an
-    earlier version" and not counted as current mastery.
+    prompt). Saved answers to older versions are not counted as current
+    mastery. (Showing them as "answered an earlier version" comes in step 5.)
   - Typo and wording fixes that keep the meaning don't raise it.
   - If the question asks something different now, retire it and add a new ID
     instead.
@@ -144,18 +152,32 @@ learner learns to judge, not to hunt for a flaw every time.
       "correct": true, "at": "2026-11-20T09:12:00Z", "release": "ab12cd34" } ] }
 ```
 
-- The public site keeps this in the browser. The private page keeps it in its
-  private storage, as one document under `data/users/<id>/progress` that only
-  the owner's own account can read.
-- Known limit: one storage document holds at most 256 KB, about 1,500
-  answers. Split by month before that (a later step).
+- Saved records are **only ever added**, never rewritten or removed, so two
+  open tabs can't erase each other's answers.
+- The public site keeps this in the browser, read again just before each save.
+  Anything it can't fully read is first copied to
+  `reason-room:progress:damaged`.
+- The private page keeps it in its private storage under `data/users/<id>/`,
+  which only the owner's own account can read. claude.ai storage has no
+  transactions, so **each visit writes only its own document** (`visit-…`), and
+  loading merges all of them. A visit starts a new document before ~200 KB (the
+  limit is 256 KB). The first test version's single `progress` document is
+  still read, never written. Documents with unreadable records are reported on
+  screen and left untouched.
+- A writing answer is at most 4,000 characters.
+- Known limit: about one document per visit. claude.ai allows 25,000
+  documents per page, so merging old visits together can wait (step 5).
 - An app never deletes saved answers when content changes. It interprets them
   with the rules above.
 
 ## Automatic checks (validator)
 
 - IDs are unique, match their pattern, and are never reused, including retired
-  ones. The validator compares against the previous release.
+  ones. The validator compares against the registry: no released ID missing,
+  no version going down, no retired item coming back.
+- Fields have the right type: lists are lists, and `correct` and `retired` are
+  true/false values, not text.
+- Options are never retired, and retired lessons are not listed in a unit.
 - Each quiz and flaw item has exactly one correct option, and every option has
   a `why`.
 - Every link (`lesson`, `unit`) points to a real item.

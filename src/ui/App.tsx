@@ -4,8 +4,8 @@
 import { useEffect, useMemo, useState } from 'react'
 import Markdown from 'react-markdown'
 import type { Answerable, ContentBundle, Lesson, WritingTask } from '../content/types.ts'
-import { emptyProgress, indexItems, latestCurrent, recordAnswer, type Progress, type SavedWriting } from '../progress/model.ts'
-import type { ProgressStore } from '../progress/store.ts'
+import { emptyProgress, indexItems, latestCurrent, MAX_WRITING_CHARS, mergeProgress, recordAnswer, type Progress, type SavedWriting } from '../progress/model.ts'
+import { toProgress, type NewRecords, type ProgressStore } from '../progress/store.ts'
 
 export interface Extras {
   /** Private page only: AI feedback on a writing answer. */
@@ -20,36 +20,44 @@ export function App({ bundle, store, extras = {} }: { bundle: ContentBundle; sto
   const [progress, setProgress] = useState<Progress>(emptyProgress)
   const [status, setStatus] = useState<Status>({ kind: 'loading' })
   const [saveProblem, setSaveProblem] = useState<string | null>(null)
+  const [unreadable, setUnreadable] = useState(0)
   const items = useMemo(() => indexItems(bundle), [bundle])
 
   useEffect(() => {
     store.load().then(
-      (p) => {
-        setProgress(p)
+      (r) => {
+        setProgress(r.progress)
+        setUnreadable(r.rejected)
         setStatus({ kind: 'ready' })
       },
       (e: Error) => setStatus({ kind: 'error', message: e.message }),
     )
   }, [store])
 
-  const update = (next: Progress) => {
-    setProgress(next)
-    store.save(next).then(
+  /** Shows new records at once, and resolves only when the store confirms they are saved. */
+  const add = (records: NewRecords): Promise<void> => {
+    setProgress((p) => mergeProgress(p, toProgress(records)))
+    return store.add(records).then(
       () => setSaveProblem(null),
-      (e: Error) => setSaveProblem(e.message),
+      (e: Error) => {
+        setSaveProblem(e.message)
+        throw e
+      },
     )
   }
 
-  const answer = (item: Answerable, optionId: string) =>
-    update({ ...progress, answers: [...progress.answers, recordAnswer(item, optionId, bundle.content_release)] })
+  const answer = (item: Answerable, optionId: string) => {
+    add({ answers: [recordAnswer(item, optionId, bundle.content_release)] }).catch(() => {}) // shown in the header
+  }
 
-  const saveWriting = (w: SavedWriting) => update({ ...progress, writing: [...progress.writing, w] })
+  const saveWriting = (w: SavedWriting) => add({ writing: [w] })
 
   if (status.kind === 'loading') return <p className="note">Loading your progress…</p>
   if (status.kind === 'error') return <p className="problem">Couldn't load your progress: {status.message}</p>
 
   const latest = latestCurrent(progress, items)
-  const lessons = bundle.units.flatMap((u) => u.lessons.map((id) => bundle.lessons.find((l) => l.id === id)!))
+  const lessons = bundle.units.flatMap((u) => u.lessons.map((id) => bundle.lessons.find((l) => l.id === id)!)).filter((l) => !l.retired)
+  const liveLessons = new Set(lessons.map((l) => l.id))
 
   return (
     <main>
@@ -58,6 +66,12 @@ export function App({ bundle, store, extras = {} }: { bundle: ContentBundle; sto
         <p className="note">
           Progress is saved in {store.where}. Content release {bundle.content_release}.
         </p>
+        {store.warning && <p className="problem" role="alert">{store.warning}</p>}
+        {unreadable > 0 && (
+          <p className="problem" role="alert">
+            {unreadable} saved record(s) could not be read. They are kept untouched. Please tell Claude.
+          </p>
+        )}
         {saveProblem && <p className="problem" role="alert">Not saved: {saveProblem}</p>}
         {extras.exportProgress && (
           <button type="button" onClick={() => extras.exportProgress!(progress).catch((e: Error) => setSaveProblem(e.message))}>
@@ -70,7 +84,7 @@ export function App({ bundle, store, extras = {} }: { bundle: ContentBundle; sto
       ))}
       <section>
         <h2>Spot the flaw</h2>
-        {bundle.flaws.filter((f) => !f.retired).map((f) => (
+        {bundle.flaws.filter((f) => !f.retired && liveLessons.has(f.lesson)).map((f) => (
           <Choice key={f.id} item={f} prompt={f.argument} chosen={latest.get(f.id)?.chose} onAnswer={answer} />
         ))}
       </section>
@@ -82,7 +96,7 @@ function LessonView(props: {
   lesson: Lesson
   latest: Map<string, { chose: string }>
   onAnswer: (item: Answerable, optionId: string) => void
-  onWriting: (w: SavedWriting) => void
+  onWriting: (w: SavedWriting) => Promise<void>
   release: string
   extras: Extras
 }) {
@@ -152,14 +166,19 @@ function Choice({ item, prompt, chosen, onAnswer }: { item: Answerable; prompt: 
   )
 }
 
-function Writing({ task, onSave, release, aiFeedback }: { task: WritingTask; onSave: (w: SavedWriting) => void; release: string; aiFeedback?: Extras['aiFeedback'] }) {
+/** The same text and the same ticks count as the same answer. */
+const answerKey = (text: string, ticked: number[]) => JSON.stringify([text, [...ticked].sort((a, b) => a - b)])
+
+function Writing({ task, onSave, release, aiFeedback }: { task: WritingTask; onSave: (w: SavedWriting) => Promise<void>; release: string; aiFeedback?: Extras['aiFeedback'] }) {
   const [text, setText] = useState('')
   const [shown, setShown] = useState(false)
   const [ticked, setTicked] = useState<number[]>([])
   const [feedback, setFeedback] = useState<{ state: 'idle' | 'waiting' | 'done' | 'error'; text?: string }>({ state: 'idle' })
   const [hintsShown, setHintsShown] = useState(0)
-  // What was last saved, so the button can say "Saved" and not save the same answer twice.
-  const [saved, setSaved] = useState<{ text: string; ticked: number[] } | null>(null)
+  // The answer last confirmed as saved, so the button can say "Saved" and not save it twice.
+  const [save, setSave] = useState<{ state: 'idle' | 'saving' | 'saved' | 'error'; key?: string }>({ state: 'idle' })
+  const key = answerKey(text, ticked)
+  const isSaved = save.state === 'saved' && save.key === key
   const hints = task.hints ?? []
   return (
     <section className="writing">
@@ -183,7 +202,7 @@ function Writing({ task, onSave, release, aiFeedback }: { task: WritingTask; onS
           {hintsShown === 0 ? 'Show a hint' : 'Show another hint'} ({hintsShown + 1} of {hints.length})
         </button>
       )}
-      <textarea value={text} onChange={(e) => setText(e.target.value)} rows={4} aria-label="Your answer" />
+      <textarea value={text} onChange={(e) => setText(e.target.value)} rows={4} maxLength={MAX_WRITING_CHARS} aria-label="Your answer" />
       <button type="button" disabled={text.trim() === ''} onClick={() => setShown(true)}>
         Compare with a model answer
       </button>
@@ -199,13 +218,16 @@ function Writing({ task, onSave, release, aiFeedback }: { task: WritingTask; onS
           ))}
           <button
             type="button"
-            disabled={saved !== null && saved.text === text && saved.ticked === ticked}
+            disabled={isSaved || save.state === 'saving'}
             onClick={() => {
-              onSave({ task: task.id, task_version: task.version, text, ticked, at: new Date().toISOString(), release })
-              setSaved({ text, ticked })
+              setSave({ state: 'saving' })
+              onSave({ task: task.id, task_version: task.version, text, ticked: [...ticked].sort((a, b) => a - b), at: new Date().toISOString(), release }).then(
+                () => setSave({ state: 'saved', key }),
+                () => setSave({ state: 'error' }),
+              )
             }}
           >
-            {saved !== null && saved.text === text && saved.ticked === ticked ? 'Saved ✓' : 'Save my answer'}
+            {save.state === 'saving' ? 'Saving…' : isSaved ? 'Saved ✓' : save.state === 'error' ? 'Not saved. Try again' : 'Save my answer'}
           </button>
           {aiFeedback && (
             <button
@@ -222,7 +244,12 @@ function Writing({ task, onSave, release, aiFeedback }: { task: WritingTask; onS
               {feedback.state === 'waiting' ? 'Asking…' : 'Get AI feedback'}
             </button>
           )}
-          {feedback.state === 'done' && <div className="feedback"><Markdown skipHtml>{feedback.text}</Markdown></div>}
+          {feedback.state === 'done' && (
+            <div className="feedback">
+              {/* No images: an AI reply must not be able to load anything from another website. */}
+              <Markdown skipHtml disallowedElements={['img']}>{feedback.text}</Markdown>
+            </div>
+          )}
           {feedback.state === 'error' && <p className="problem">AI feedback failed: {feedback.text}</p>}
         </>
       )}

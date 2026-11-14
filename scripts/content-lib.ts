@@ -5,6 +5,7 @@ import { createHash } from 'node:crypto'
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { parse } from 'yaml'
+import type { Registry } from '../src/content/validate.ts'
 import { FORMAT_VERSION, type ContentBundle, type FlawItem, type Lesson, type Unit } from '../src/content/types.ts'
 
 const FRONT_MATTER = /^---\n([\s\S]*?)\n---\n([\s\S]*)$/
@@ -60,7 +61,8 @@ export function loadContent(root: string): ContentBundle {
   return { format_version: FORMAT_VERSION, content_release: hash, units, lessons, flaws }
 }
 
-export function loadRegistry(root: string): string[] {
+export function loadRegistry(root: string): Registry {
   const path = join(root, 'id-registry.json')
-  return existsSync(path) ? (JSON.parse(readFileSync(path, 'utf8')) as { ids: string[] }).ids : []
+  const raw = existsSync(path) ? (JSON.parse(readFileSync(path, 'utf8')) as Partial<Registry>) : {}
+  return { ids: raw.ids ?? [], versions: raw.versions ?? {}, retired: raw.retired ?? [] }
 }

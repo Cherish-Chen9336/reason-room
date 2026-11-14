@@ -2,7 +2,7 @@ import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { loadContent, loadRegistry } from '../../scripts/content-lib.ts'
 import type { ContentBundle } from './types.ts'
-import { allIds, validate } from './validate.ts'
+import { registerRelease, validate } from './validate.ts'
 
 const root = join(import.meta.dirname, '..', '..', 'content')
 const real = loadContent(root)
@@ -101,15 +101,55 @@ describe('the validator catches', () => {
 
   it('a released ID that was deleted instead of retired', () => {
     const b = copy()
-    const registry = allIds(b)
+    const registry = registerRelease(b)
     b.lessons[0].quiz.pop()
     expect(validate(b, { registry }).join('\n')).toMatch(/released ID "u1-05-q3" is missing/)
   })
 
   it('accepts a retired item that is still present', () => {
     const b = copy()
-    const registry = allIds(b)
+    const registry = registerRelease(b)
     b.lessons[0].quiz[2].retired = true
     expect(validate(b, { registry })).toEqual([])
+  })
+
+  it('a version that goes down after release', () => {
+    const b = copy()
+    b.lessons[0].quiz[0].version = 2
+    const registry = registerRelease(b)
+    b.lessons[0].quiz[0].version = 1
+    expect(validate(b, { registry }).join('\n')).toMatch(/versions only go up/)
+  })
+
+  it('a retired item brought back', () => {
+    const b = copy()
+    b.lessons[0].quiz[0].retired = true
+    const registry = registerRelease(b)
+    delete b.lessons[0].quiz[0].retired
+    expect(validate(b, { registry }).join('\n')).toMatch(/can't come back/)
+  })
+
+  it('"correct" written as text instead of true/false', () => {
+    const b = copy()
+    ;(firstQuestion(b).options[1] as unknown as { correct: string }).correct = 'false'
+    expect(validate(b).join('\n')).toMatch(/"correct" must be true or false/)
+  })
+
+  it('a list field that is not a list', () => {
+    const b = copy()
+    ;(b.lessons[0] as unknown as { key_terms: null }).key_terms = null
+    expect(validate(b).join('\n')).toMatch(/key_terms must be a list/)
+  })
+
+  it('a retired option', () => {
+    const b = copy()
+    ;(firstQuestion(b).options[1] as unknown as { retired: boolean }).retired = true
+    expect(validate(b).join('\n')).toMatch(/options can't be retired/)
+  })
+
+  it('a retired lesson still listed in a unit', () => {
+    const b = copy()
+    b.lessons[0].retired = true
+    expect(validate(b).join('\n')).toMatch(/which is retired/)
   })
 })

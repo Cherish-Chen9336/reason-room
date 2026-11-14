@@ -16,9 +16,20 @@ const HTML_TAG = /<\/?[a-z][^>]*>/i
 
 const SETTINGS = new Set(['work', 'interview', 'daily', 'news'])
 
+/**
+ * What has been released (content/id-registry.json). Released IDs must still
+ * exist; versions may only go up; retired items stay retired.
+ */
+export interface Registry {
+  ids: string[]
+  /** Highest released version of each versioned item. */
+  versions: Record<string, number>
+  /** Items released as retired. */
+  retired: string[]
+}
+
 export interface ValidateOptions {
-  /** Every ID ever released. Each must still exist (it may be retired, never deleted). */
-  registry?: string[]
+  registry?: Registry
 }
 
 export function validate(bundle: ContentBundle, opts: ValidateOptions = {}): string[] {
@@ -45,11 +56,26 @@ export function validate(bundle: ContentBundle, opts: ValidateOptions = {}): str
     if (!Number.isInteger(v) || (v as number) < 1) errors.push(`${where}: version must be a whole number of at least 1`)
   }
 
+  const checkFlag = (v: unknown, name: string, where: string) => {
+    if (v !== undefined && typeof v !== 'boolean') errors.push(`${where}: "${name}" must be true or false (without quotes), or left out`)
+  }
+
+  /** True if `v` is a list; otherwise records the problem. */
+  const isList = (v: unknown, where: string, optional = false): v is unknown[] => {
+    if (Array.isArray(v)) return true
+    if (!(optional && v === undefined)) errors.push(`${where} must be a list`)
+    return false
+  }
+
   const checkOptions = (itemId: string, options: Option[], where: string) => {
     if (!Array.isArray(options) || options.length < 2) {
       errors.push(`${where}: needs at least 2 options`)
       return
     }
+    options.forEach((o, i) => {
+      checkFlag(o.correct, 'correct', `${where} option ${i + 1}`)
+      if ('retired' in o) errors.push(`${where} option ${i + 1}: options can't be retired; retire the whole question and write a new one`)
+    })
     const correct = options.filter((o) => o.correct === true).length
     if (correct !== 1) errors.push(`${where}: needs exactly 1 correct option, has ${correct}`)
     options.forEach((o, i) => {
@@ -69,14 +95,21 @@ export function validate(bundle: ContentBundle, opts: ValidateOptions = {}): str
 
   if (bundle.format_version !== 1) errors.push(`format_version must be 1`)
 
+  if (!isList(bundle.units, 'units') || !isList(bundle.lessons, 'lessons') || !isList(bundle.flaws, 'flaw items')) return errors
+
   const lessonIds = new Set(bundle.lessons.map((l) => l.id))
+  const retiredLessons = new Set(bundle.lessons.filter((l) => l.retired === true).map((l) => l.id))
   const unitIds = new Set(bundle.units.map((u) => u.id))
+  /** Versioned items seen, for the registry checks: id → [version, retired]. */
+  const versioned = new Map<string, [unknown, boolean]>()
 
   for (const unit of bundle.units) {
     claim(unit.id, 'unit', `unit ${unit.id}`)
     checkText(unit.title, `unit ${unit.id} title`)
+    if (!isList(unit.lessons, `unit ${unit.id} lessons`)) continue
     for (const id of unit.lessons) {
       if (!lessonIds.has(id)) errors.push(`unit ${unit.id}: lists lesson "${id}", which does not exist`)
+      else if (retiredLessons.has(id)) errors.push(`unit ${unit.id}: lists lesson "${id}", which is retired`)
     }
   }
 
@@ -84,6 +117,8 @@ export function validate(bundle: ContentBundle, opts: ValidateOptions = {}): str
     const where = `lesson ${lesson.id}`
     claim(lesson.id, 'lesson', where)
     checkVersion(lesson.version, where)
+    checkFlag(lesson.retired, 'retired', where)
+    versioned.set(lesson.id, [lesson.version, lesson.retired === true])
     if (!unitIds.has(lesson.unit)) errors.push(`${where}: unit "${lesson.unit}" does not exist`)
     else if (!lesson.id.startsWith(`${lesson.unit}-`)) errors.push(`${where}: ID must start with its unit "${lesson.unit}-"`)
     const listed = bundle.units.some((u) => u.lessons.includes(lesson.id))
@@ -93,7 +128,7 @@ export function validate(bundle: ContentBundle, opts: ValidateOptions = {}): str
     checkText(lesson.body, `${where} body`)
     if (!Number.isInteger(lesson.minutes) || lesson.minutes < 1) errors.push(`${where}: minutes must be a whole number`)
     if (!Array.isArray(lesson.based_on) || lesson.based_on.length === 0) errors.push(`${where}: based_on is empty`)
-    for (const ref of lesson.based_on ?? []) {
+    for (const ref of Array.isArray(lesson.based_on) ? lesson.based_on : []) {
       const book = BOOKS[ref.book]
       if (!book) errors.push(`${where}: unknown book "${ref.book}"`)
       else {
@@ -103,24 +138,30 @@ export function validate(bundle: ContentBundle, opts: ValidateOptions = {}): str
         }
       }
     }
-    for (const t of lesson.key_terms ?? []) {
-      checkText(t.term, `${where} key term`)
-      checkText(t.meaning, `${where} key term "${t.term}"`)
+    if (isList(lesson.key_terms, `${where} key_terms`)) {
+      for (const t of lesson.key_terms) {
+        checkText(t?.term, `${where} key term`)
+        checkText(t?.meaning, `${where} key term "${t?.term}"`)
+      }
     }
-    for (const q of lesson.quiz) {
+    for (const q of isList(lesson.quiz, `${where} quiz`) ? lesson.quiz : []) {
       const w = `question ${q.id}`
       claim(q.id, 'question', w)
       if (!q.id.startsWith(`${lesson.id}-`)) errors.push(`${w}: must start with its lesson "${lesson.id}-"`)
       checkVersion(q.version, w)
+      checkFlag(q.retired, 'retired', w)
+      versioned.set(q.id, [q.version, q.retired === true])
       checkDifficulty(q.difficulty, w)
       checkText(q.prompt, `${w} prompt`)
       checkOptions(q.id, q.options, w)
     }
-    for (const t of lesson.writing) {
+    for (const t of isList(lesson.writing, `${where} writing`) ? lesson.writing : []) {
       const w = `writing task ${t.id}`
       claim(t.id, 'writing', w)
       if (!t.id.startsWith(`${lesson.id}-`)) errors.push(`${w}: must start with its lesson "${lesson.id}-"`)
       checkVersion(t.version, w)
+      checkFlag(t.retired, 'retired', w)
+      versioned.set(t.id, [t.version, t.retired === true])
       checkText(t.task, `${w} task`)
       checkText(t.model_answer, `${w} model answer`)
       if (!Array.isArray(t.checklist) || t.checklist.length === 0) errors.push(`${w}: checklist is empty`)
@@ -134,6 +175,8 @@ export function validate(bundle: ContentBundle, opts: ValidateOptions = {}): str
     const w = `flaw item ${f.id}`
     claim(f.id, 'flaw', w)
     checkVersion(f.version, w)
+    checkFlag(f.retired, 'retired', w)
+    versioned.set(f.id, [f.version, f.retired === true])
     checkDifficulty(f.difficulty, w)
     if (!lessonIds.has(f.lesson)) errors.push(`${w}: lesson "${f.lesson}" does not exist`)
     if (!SETTINGS.has(f.setting)) errors.push(`${w}: setting "${f.setting}" is not one of work, interview, daily, news`)
@@ -141,11 +184,40 @@ export function validate(bundle: ContentBundle, opts: ValidateOptions = {}): str
     checkOptions(f.id, f.options, w)
   }
 
-  for (const id of opts.registry ?? []) {
-    if (!seen.has(id)) errors.push(`released ID "${id}" is missing: retire it instead of deleting it`)
+  const reg = opts.registry
+  if (reg) {
+    for (const id of reg.ids) {
+      if (!seen.has(id)) errors.push(`released ID "${id}" is missing: retire it instead of deleting it`)
+    }
+    for (const [id, released] of Object.entries(reg.versions)) {
+      const now = versioned.get(id)?.[0]
+      if (typeof now === 'number' && now < released) {
+        errors.push(`"${id}" is version ${now}, but version ${released} was released: versions only go up (old answers would count again)`)
+      }
+    }
+    for (const id of reg.retired) {
+      if (versioned.has(id) && !versioned.get(id)![1]) errors.push(`"${id}" was released as retired and can't come back: write a new item with a new ID`)
+    }
   }
 
   return errors
+}
+
+/** The registry after releasing `bundle` on top of `prev`. */
+export function registerRelease(bundle: ContentBundle, prev: Registry = { ids: [], versions: {}, retired: [] }): Registry {
+  const versions = { ...prev.versions }
+  const retired = new Set(prev.retired)
+  const items = [
+    ...bundle.lessons,
+    ...bundle.lessons.flatMap((l) => [...l.quiz, ...l.writing]),
+    ...bundle.flaws,
+  ]
+  for (const it of items) {
+    versions[it.id] = Math.max(versions[it.id] ?? 0, it.version)
+    if (it.retired) retired.add(it.id)
+  }
+  const sortedVersions = Object.fromEntries(Object.entries(versions).sort(([a], [b]) => (a < b ? -1 : 1)))
+  return { ids: [...new Set([...prev.ids, ...allIds(bundle)])].sort(), versions: sortedVersions, retired: [...retired].sort() }
 }
 
 /** Every ID in the bundle, for the release registry. */

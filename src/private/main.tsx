@@ -12,7 +12,7 @@ import { App, type Extras } from '../ui/App.tsx'
 import '../ui/base.css'
 import { claudeStore } from './claude-store.ts'
 import { capability, describeError } from './claude.ts'
-import { feedbackPrompt } from './feedback.ts'
+import { feedbackPrompt, looksLikeFeedback } from './feedback.ts'
 
 const root = createRoot(document.getElementById('root')!)
 root.render(<p className="note">Connecting to claude.ai…</p>)
@@ -24,8 +24,13 @@ async function start() {
   let store: ProgressStore
   if (db && userId) store = claudeStore(db, userId)
   else {
-    // Outside claude.ai (or signed out): still usable, saved only in this browser.
-    store = browserStore()
+    // claude.ai storage didn't connect (outside claude.ai, signed out, or a
+    // passing failure). Still usable, but say so plainly: answers saved now
+    // stay in this browser and won't appear in the private storage later.
+    store = browserStore(undefined, {
+      where: 'this browser only',
+      warning: 'Private claude.ai storage did not connect, so answers are saved only in this browser for now. Reload the page to try again.',
+    })
   }
 
   const extras: Extras = {}
@@ -33,6 +38,7 @@ async function start() {
     extras.aiFeedback = async (task, answer) => {
       try {
         const r = await sample(feedbackPrompt(task, answer), { modelTier: 'default', cache: false })
+        if (!looksLikeFeedback(r.text)) throw new Error('The AI reply was not in the expected form. Please try again.')
         return r.text
       } catch (e) {
         throw new Error(describeError(e))

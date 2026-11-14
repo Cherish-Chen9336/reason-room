@@ -10,8 +10,12 @@ export interface DocRef {
   get(): Promise<DocSnap>
   set(data: Record<string, unknown>): Promise<void>
 }
+export interface QuerySnap {
+  docs: (DocSnap & { id: string })[]
+}
 export interface Db {
   doc(path: string): DocRef
+  collection(path: string): { get(): Promise<QuerySnap> }
 }
 export interface User {
   id(): Promise<string | null>

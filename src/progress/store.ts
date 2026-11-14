@@ -1,49 +1,82 @@
 // Where progress is kept. The public site uses the browser; the private page
 // uses its private claude.ai storage (src/private/claude-store.ts).
+//
+// Stores only ever ADD records. Nothing saved is rewritten or removed, so two
+// open tabs, or an older and a newer version of the page, can't erase each
+// other's answers.
 
-import { emptyProgress, parseProgress, type Progress } from './model.ts'
+import { emptyProgress, mergeProgress, readProgress, type Progress, type ReadResult, type SavedAnswer, type SavedWriting } from './model.ts'
+
+export interface NewRecords {
+  answers?: SavedAnswer[]
+  writing?: SavedWriting[]
+}
 
 export interface ProgressStore {
   /** Human-readable place, shown to the learner. */
   readonly where: string
-  load(): Promise<Progress>
-  save(p: Progress): Promise<void>
+  /** Shown as a warning when saving is not where the learner would expect. */
+  readonly warning?: string
+  load(): Promise<ReadResult>
+  /** Resolves once the records are stored; rejects with a readable message. */
+  add(records: NewRecords): Promise<void>
 }
+
+export const toProgress = (r: NewRecords): Progress => ({ ...emptyProgress(), answers: r.answers ?? [], writing: r.writing ?? [] })
 
 const KEY = 'reason-room:progress'
 
 /**
  * Browser storage. Storage can be blocked (private windows, strict settings) or
- * full; then the app still works, and `save` rejects so the UI can say so.
+ * full; then the app still works, and `add` rejects so the UI can say so.
  */
-export function browserStore(storage: Pick<Storage, 'getItem' | 'setItem'> | null = safeLocalStorage()): ProgressStore {
+export function browserStore(storage: Pick<Storage, 'getItem' | 'setItem'> | null = safeLocalStorage(), opts: { where?: string; warning?: string } = {}): ProgressStore {
+  /** Reads what is stored. Anything it can't fully read is copied aside first, so a later write can't destroy it. */
+  const read = (): ReadResult => {
+    let text: string | null
+    try {
+      text = storage?.getItem(KEY) ?? null
+    } catch {
+      return { progress: emptyProgress(), rejected: 0 }
+    }
+    if (!text) return { progress: emptyProgress(), rejected: 0 }
+    let result: ReadResult
+    try {
+      result = readProgress(JSON.parse(text))
+    } catch (e) {
+      if (!(e instanceof SyntaxError)) throw e // a newer format: refuse, never overwrite
+      result = { progress: emptyProgress(), rejected: 1 }
+    }
+    if (result.rejected > 0) keepAside(text)
+    return result
+  }
+
+  const keepAside = (text: string) => {
+    const aside = `${KEY}:damaged`
+    try {
+      const existing = storage!.getItem(aside)
+      if (existing === text) return
+      storage!.setItem(existing === null ? aside : `${aside}:${Date.now()}`, text)
+    } catch {
+      /* storage full: nothing more we can do */
+    }
+  }
+
   return {
-    where: 'this browser',
+    where: opts.where ?? 'this browser',
+    warning: opts.warning,
     async load() {
-      if (!storage) return emptyProgress()
-      let text: string | null
-      try {
-        text = storage.getItem(KEY)
-      } catch {
-        return emptyProgress()
-      }
-      if (!text) return emptyProgress()
-      try {
-        return parseProgress(JSON.parse(text))
-      } catch (e) {
-        if (!(e instanceof SyntaxError)) throw e
-        // Keep the damaged text, so the next save can't destroy it for good.
-        try {
-          storage.setItem(`${KEY}:damaged`, text)
-        } catch {
-          /* storage full: nothing more we can do */
-        }
-        return emptyProgress()
-      }
+      return read()
     },
-    async save(p) {
+    async add(records) {
       if (!storage) throw new Error('This browser is not saving data (storage is blocked).')
-      storage.setItem(KEY, JSON.stringify(p))
+      // Read again just before writing, so another tab's new answers are kept.
+      const merged = mergeProgress(read().progress, toProgress(records))
+      try {
+        storage.setItem(KEY, JSON.stringify(merged))
+      } catch {
+        throw new Error('This browser refused to save (storage may be full or blocked).')
+      }
     },
   }
 }

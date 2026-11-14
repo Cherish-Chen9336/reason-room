@@ -43,10 +43,12 @@ export const emptyProgress = (): Progress => ({ progress_format: PROGRESS_FORMAT
  */
 export type AnswerStatus = 'current' | 'outdated' | 'retired' | 'unknown'
 
+/** Every answerable item by ID. Items in a retired lesson count as retired too. */
 export function indexItems(bundle: ContentBundle): Map<string, Answerable> {
   const map = new Map<string, Answerable>()
-  for (const l of bundle.lessons) for (const q of l.quiz) map.set(q.id, q)
-  for (const f of bundle.flaws) map.set(f.id, f)
+  const retiredLessons = new Set(bundle.lessons.filter((l) => l.retired).map((l) => l.id))
+  for (const l of bundle.lessons) for (const q of l.quiz) map.set(q.id, l.retired ? { ...q, retired: true } : q)
+  for (const f of bundle.flaws) map.set(f.id, retiredLessons.has(f.lesson) ? { ...f, retired: true } : f)
   return map
 }
 
@@ -82,29 +84,79 @@ export function latestCurrent(progress: Progress, items: Map<string, Answerable>
   return latest
 }
 
+/** Longest writing answer accepted, so one answer can never fill a storage document. */
+export const MAX_WRITING_CHARS = 4000
+
+export interface ReadResult {
+  progress: Progress
+  /** Saved records that could not be read. They are left out here, and the stores never overwrite them. */
+  rejected: number
+}
+
 /**
- * Reads progress saved by any version of the app. Anything unreadable becomes
- * empty progress, but a newer format is refused, so an old app can't overwrite it.
+ * Reads progress saved by any version of the app. Unreadable records are
+ * counted, not silently lost. A newer format is refused, so an old app can't
+ * overwrite it.
  */
-export function parseProgress(raw: unknown): Progress {
-  if (!raw || typeof raw !== 'object') return emptyProgress()
+export function readProgress(raw: unknown): ReadResult {
+  if (raw === null || raw === undefined) return { progress: emptyProgress(), rejected: 0 }
+  if (typeof raw !== 'object' || Array.isArray(raw)) return { progress: emptyProgress(), rejected: 1 }
   const p = raw as Partial<Progress>
   if (typeof p.progress_format === 'number' && p.progress_format > PROGRESS_FORMAT) {
     throw new Error(`progress was saved by a newer version of the app (format ${p.progress_format})`)
   }
+  let rejected = 0
+  const keep = <T>(list: unknown, ok: (x: unknown) => x is T): T[] => {
+    if (list === undefined) return []
+    if (!Array.isArray(list)) {
+      rejected++
+      return []
+    }
+    const good = list.filter(ok)
+    rejected += list.length - good.length
+    return good
+  }
   return {
-    progress_format: PROGRESS_FORMAT,
-    answers: Array.isArray(p.answers) ? p.answers.filter(isAnswer) : [],
-    writing: Array.isArray(p.writing) ? p.writing.filter(isWriting) : [],
+    progress: { progress_format: PROGRESS_FORMAT, answers: keep(p.answers, isAnswer), writing: keep(p.writing, isWriting) },
+    rejected,
   }
 }
 
+export const parseProgress = (raw: unknown): Progress => readProgress(raw).progress
+
+const answerKey = (a: SavedAnswer) => `${a.item}|${a.item_version}|${a.chose}|${a.at}`
+const writingKey = (w: SavedWriting) => `${w.task}|${w.task_version}|${w.at}|${w.text}`
+
+/** Combines progress from several places. Records are never dropped, only duplicates. Oldest first. */
+export function mergeProgress(...parts: Progress[]): Progress {
+  const answers = new Map<string, SavedAnswer>()
+  const writing = new Map<string, SavedWriting>()
+  for (const p of parts) {
+    for (const a of p.answers) answers.set(answerKey(a), a)
+    for (const w of p.writing) writing.set(writingKey(w), w)
+  }
+  const byTime = <T extends { at: string }>(x: T, y: T) => (x.at < y.at ? -1 : x.at > y.at ? 1 : 0)
+  return { progress_format: PROGRESS_FORMAT, answers: [...answers.values()].sort(byTime), writing: [...writing.values()].sort(byTime) }
+}
+
+const isVersion = (v: unknown) => Number.isInteger(v) && (v as number) >= 1
+const isTime = (t: unknown) => typeof t === 'string' && !Number.isNaN(Date.parse(t))
+
 function isAnswer(a: unknown): a is SavedAnswer {
   const x = a as SavedAnswer
-  return !!x && typeof x.item === 'string' && typeof x.chose === 'string' && typeof x.item_version === 'number' && typeof x.at === 'string'
+  return (
+    !!x && typeof x === 'object' &&
+    typeof x.item === 'string' && typeof x.chose === 'string' && isVersion(x.item_version) &&
+    typeof x.correct === 'boolean' && isTime(x.at) && typeof x.release === 'string'
+  )
 }
 
 function isWriting(w: unknown): w is SavedWriting {
   const x = w as SavedWriting
-  return !!x && typeof x.task === 'string' && typeof x.text === 'string' && typeof x.task_version === 'number' && Array.isArray(x.ticked)
+  return (
+    !!x && typeof x === 'object' &&
+    typeof x.task === 'string' && typeof x.text === 'string' && isVersion(x.task_version) &&
+    Array.isArray(x.ticked) && x.ticked.every((i) => Number.isInteger(i) && i >= 0) &&
+    isTime(x.at) && typeof x.release === 'string'
+  )
 }

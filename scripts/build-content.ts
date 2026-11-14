@@ -5,7 +5,7 @@
 
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { allIds, validate } from '../src/content/validate.ts'
+import { registerRelease, validate } from '../src/content/validate.ts'
 import { loadContent, loadRegistry } from './content-lib.ts'
 
 const root = join(import.meta.dirname, '..', 'content')
@@ -31,9 +31,9 @@ mkdirSync(out, { recursive: true })
 writeFileSync(join(out, 'content.json'), JSON.stringify(bundle, null, 1) + '\n')
 
 if (process.argv.includes('--register')) {
-  const ids = [...new Set([...registry, ...allIds(bundle)])].sort()
-  writeFileSync(join(root, 'id-registry.json'), JSON.stringify({ ids }, null, 1) + '\n')
-  console.log(`registered ${ids.length} IDs`)
+  const next = registerRelease(bundle, registry)
+  writeFileSync(join(root, 'id-registry.json'), JSON.stringify(next, null, 1) + '\n')
+  console.log(`registered ${next.ids.length} IDs`)
 }
 
 console.log(`content OK: ${bundle.lessons.length} lesson(s), ${bundle.flaws.length} flaw item(s), release ${bundle.content_release}`)

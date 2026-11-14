@@ -21,7 +21,7 @@ quiz:
     prompt: A colleague says, "Everyone is entitled to their opinion, so my estimate is as good as yours." What is the problem?
     options:
       - id: u1-05-q2-a
-        text: Being free to hold an opinion does not make it as well supported as another one.
+        text: Having the right to an opinion does not make it as well supported as another one.
         correct: true
         why: An estimate is a judgment. Its quality depends on its reasons, not on the right to hold it.
       - id: u1-05-q2-b
