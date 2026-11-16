@@ -176,7 +176,11 @@ function Writing({ task, saved, onSave, release, aiFeedback }: { task: WritingTa
   const [text, setText] = useState(saved?.text ?? '')
   const [shown, setShown] = useState(saved !== undefined)
   const [ticked, setTicked] = useState<number[]>(saved?.ticked ?? [])
-  const [feedback, setFeedback] = useState<{ state: 'idle' | 'waiting' | 'done' | 'error'; text?: string }>({ state: 'idle' })
+  // `answer` is the text the feedback was asked for, so feedback on an older draft is labelled.
+  const [feedback, setFeedback] = useState<{ state: 'idle' | 'waiting' | 'done' | 'error'; text?: string; answer?: string }>({ state: 'idle' })
+  // The answer loaded from storage when the page opened. Only this one is known to be saved;
+  // a newer record in `saved` may still be waiting for storage to confirm it.
+  const [loaded] = useState(saved)
   const [hintsShown, setHintsShown] = useState(0)
   // The answer last confirmed as saved, so the button can say "Saved" and not save it twice.
   const [save, setSave] = useState<{ state: 'idle' | 'saving' | 'saved' | 'error'; key?: string }>(
@@ -189,8 +193,8 @@ function Writing({ task, saved, onSave, release, aiFeedback }: { task: WritingTa
     <section className="writing">
       <h3>Writing task</h3>
       <Markdown skipHtml>{task.task}</Markdown>
-      {saved && (
-        <p className="note">Your saved answer from {new Date(saved.at).toLocaleString()}. Edit it and save again if you like.</p>
+      {loaded && key === answerKey(loaded.text, loaded.ticked) && (
+        <p className="note">Your saved answer from {new Date(loaded.at).toLocaleString()}. Edit it and save again if you like.</p>
       )}
       {!shown && (
         <>
@@ -248,9 +252,10 @@ function Writing({ task, saved, onSave, release, aiFeedback }: { task: WritingTa
               type="button"
               disabled={feedback.state === 'waiting'}
               onClick={() => {
-                setFeedback({ state: 'waiting' })
-                aiFeedback(task, text).then(
-                  (t) => setFeedback({ state: 'done', text: t }),
+                const asked = text
+                setFeedback({ state: 'waiting', answer: asked })
+                aiFeedback(task, asked).then(
+                  (t) => setFeedback({ state: 'done', text: t, answer: asked }),
                   (e: Error) => setFeedback({ state: 'error', text: e.message }),
                 )
               }}
@@ -260,6 +265,7 @@ function Writing({ task, saved, onSave, release, aiFeedback }: { task: WritingTa
           )}
           {feedback.state === 'done' && (
             <div className="feedback">
+              {feedback.answer !== text && <p className="note">This feedback is for an earlier version of your answer. Ask again to check the new one.</p>}
               {/* No images: an AI reply must not be able to load anything from another website. */}
               <Markdown skipHtml disallowedElements={['img']}>{feedback.text}</Markdown>
             </div>

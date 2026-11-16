@@ -221,3 +221,26 @@ This was deferred to step 5, but it confused the owner, so it is done now.
   owner's request during the clarity review).
 
 The owner's clarity sign-off for u1-05 is recorded; step 1b is fully done.
+
+## 2026-11-16: Codex mini audit of the saved-writing change
+
+Codex mini audit (thread `01a1e3e4-0e07-71c2-b296-1c489ced46fb`), verdict
+"needs attention", 6 findings, listed in `.cc-suite/audits/audit-20261116-findings.md`.
+
+**Fixed**
+- The "Your saved answer from …" note only shows for the answer loaded from
+  storage, and only while it is unchanged. Before, a save that failed could
+  still show the note, because new records are shown before storage confirms
+  them.
+- AI feedback remembers which text it was for. If the answer has changed
+  since, it says "This feedback is for an earlier version of your answer."
+
+**Accepted for now**
+- A failed save that later succeeds (failed records go with the next save)
+  still shows "Not saved. Try again" until the learner saves again. Saving
+  again is harmless.
+- Newest answer is found by comparing time strings. The app only writes one
+  time format, and quiz answers already work this way.
+- Another open tab's newer answer isn't loaded live (the known two-tab limit).
+- The writing component is getting long; split it when the real design is
+  built in step 4.
