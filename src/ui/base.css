@@ -44,7 +44,8 @@ main {
 }
 /* Contents: a list above the lesson on a phone, a fixed column on the left on a wide screen. */
 [hidden] { display: none !important; }
-[tabindex='-1']:focus { outline: none; }
+[tabindex='-1']:focus:not(:focus-visible) { outline: none; }
+[tabindex='-1']:focus-visible { outline: 2px solid var(--right); outline-offset: 4px; }
 .toc {
   padding: 1rem max(16px, env(safe-area-inset-left, 0px)) 0;
   font-size: 0.95rem;

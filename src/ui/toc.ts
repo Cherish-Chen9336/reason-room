@@ -31,24 +31,26 @@ export function slug(text: string): string {
     .replace(/^-+|-+$/g, '')
 }
 
-const FENCE = /^ {0,3}(`{3,}|~{3,})/
+const FENCE = /^ {0,3}(`{3,}|~{3,})(.*)$/
 
 /**
  * Splits a lesson body at its "## " headings, ignoring "## " lines inside
- * fenced code blocks. Text before the first heading joins the first section;
- * a body with no headings is one section, "Lesson".
+ * fenced code blocks. A block closes only on a fence of the same character, at
+ * least as long as the opening one, with nothing after it. Text before the
+ * first heading joins the first section; a body with no headings is one
+ * section, "Lesson".
  */
 export function splitBody(lessonId: string, body: string): Section[] {
   const chunks: string[][] = [[]]
-  let fence: string | null = null
+  let open: string | null = null // the opening fence, e.g. "````"
   for (const line of body.split('\n')) {
     const f = FENCE.exec(line)
-    if (f) {
-      const mark = f[1][0]
-      if (fence === null) fence = mark
-      else if (fence === mark) fence = null
+    if (open === null) {
+      if (f) open = f[1]
+      else if (/^## /.test(line)) chunks.push([])
+    } else if (f && f[1][0] === open[0] && f[1].length >= open.length && f[2].trim() === '') {
+      open = null
     }
-    if (fence === null && !f && /^## /.test(line)) chunks.push([])
     chunks.at(-1)!.push(line)
   }
   const texts = chunks.map((c) => c.join('\n'))

@@ -48,6 +48,13 @@ describe('sections', () => {
     expect(parts[0].markdown).toContain('## nor this')
   })
 
+  it('closes a code block only on a matching fence at least as long', () => {
+    const body = '## Example\n\n````\n```\n## inside\n```js\n## still inside\n````\n\n## Next\n\nText.'
+    const parts = splitBody('x', body)
+    expect(parts.map((p) => p.label)).toEqual(['Example', 'Next'])
+    expect(parts[0].markdown).toContain('## still inside')
+  })
+
   it('makes ids unique when headings repeat or match Quiz and Writing task', () => {
     const lesson = structuredClone(real.lessons[0])
     lesson.body = '## Quiz\n\nA.\n\n## Note\n\nB.\n\n## Note\n\nC.\n\n## Writing\n\nD.'

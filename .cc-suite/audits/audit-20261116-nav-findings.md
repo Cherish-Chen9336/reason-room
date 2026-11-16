@@ -11,3 +11,7 @@ Thread 01a1e48d-7041-7783-bee8-a3b69bb77fdd, gpt-6.1-terra / medium. Verdict: NE
 | 5 | App.tsx | Low | No lessons showed "1 / 0" | fixed: "No lessons yet." |
 | 6 | toc.ts | Low | Unused lessonId fields | removed |
 | 7 | App.tsx | Low | Sections re-parsed on every render | fixed: computed once (useMemo) |
+
+Verify round 1: 2 new findings, both fixed. A code block now closes only on a
+matching fence at least as long as the opening one, with nothing after it
+(new test). Jump targets show a focus outline when reached by keyboard.
