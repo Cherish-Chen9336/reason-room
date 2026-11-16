@@ -171,3 +171,17 @@ function isWriting(w: unknown): w is SavedWriting {
     isTime(x.at) && typeof x.release === 'string'
   )
 }
+
+/**
+ * The newest saved answer to this version of a writing task, so it can be
+ * shown again after a reload. Answers to an earlier version are kept in
+ * storage but not shown here (the task may have changed).
+ */
+export function latestWriting(progress: Progress, task: { id: string; version: number }): SavedWriting | undefined {
+  let latest: SavedWriting | undefined
+  for (const w of progress.writing) {
+    if (w.task !== task.id || w.task_version !== task.version) continue
+    if (!latest || latest.at <= w.at) latest = w
+  }
+  return latest
+}

@@ -4,7 +4,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import Markdown from 'react-markdown'
 import type { Answerable, ContentBundle, Lesson, WritingTask } from '../content/types.ts'
-import { emptyProgress, indexItems, latestCurrent, MAX_WRITING_CHARS, mergeProgress, recordAnswer, type Progress, type SavedWriting } from '../progress/model.ts'
+import { emptyProgress, indexItems, latestCurrent, latestWriting, MAX_WRITING_CHARS, mergeProgress, recordAnswer, type Progress, type SavedWriting } from '../progress/model.ts'
 import { toProgress, type NewRecords, type ProgressStore } from '../progress/store.ts'
 
 export interface Extras {
@@ -81,7 +81,7 @@ export function App({ bundle, store, extras = {} }: { bundle: ContentBundle; sto
         )}
       </header>
       {lessons.map((lesson) => (
-        <LessonView key={lesson.id} lesson={lesson} latest={latest} onAnswer={answer} onWriting={saveWriting} release={bundle.content_release} extras={extras} />
+        <LessonView key={lesson.id} lesson={lesson} latest={latest} progress={progress} onAnswer={answer} onWriting={saveWriting} release={bundle.content_release} extras={extras} />
       ))}
       <section>
         <h2>Spot the flaw</h2>
@@ -96,6 +96,7 @@ export function App({ bundle, store, extras = {} }: { bundle: ContentBundle; sto
 function LessonView(props: {
   lesson: Lesson
   latest: Map<string, { chose: string }>
+  progress: Progress
   onAnswer: (item: Answerable, optionId: string) => void
   onWriting: (w: SavedWriting) => Promise<void>
   release: string
@@ -108,7 +109,6 @@ function LessonView(props: {
       <p className="note">
         {lesson.minutes} min · You will practice: {lesson.skill}
       </p>
-      <Markdown skipHtml>{lesson.body}</Markdown>
       {lesson.key_terms.length > 0 && (
         <dl>
           {lesson.key_terms.map((t) => (
@@ -119,12 +119,13 @@ function LessonView(props: {
           ))}
         </dl>
       )}
+      <Markdown skipHtml>{lesson.body}</Markdown>
       <h3>Quiz</h3>
       {lesson.quiz.filter((q) => !q.retired).map((q) => (
         <Choice key={q.id} item={q} prompt={q.prompt} chosen={props.latest.get(q.id)?.chose} onAnswer={props.onAnswer} />
       ))}
       {lesson.writing.filter((t) => !t.retired).map((t) => (
-        <Writing key={t.id} task={t} onSave={props.onWriting} release={props.release} aiFeedback={props.extras.aiFeedback} />
+        <Writing key={t.id} task={t} saved={latestWriting(props.progress, t)} onSave={props.onWriting} release={props.release} aiFeedback={props.extras.aiFeedback} />
       ))}
     </article>
   )
@@ -170,14 +171,17 @@ function Choice({ item, prompt, chosen, onAnswer }: { item: Answerable; prompt: 
 /** The same text and the same ticks count as the same answer. */
 const answerKey = (text: string, ticked: number[]) => JSON.stringify([text, [...ticked].sort((a, b) => a - b)])
 
-function Writing({ task, onSave, release, aiFeedback }: { task: WritingTask; onSave: (w: SavedWriting) => Promise<void>; release: string; aiFeedback?: Extras['aiFeedback'] }) {
-  const [text, setText] = useState('')
-  const [shown, setShown] = useState(false)
-  const [ticked, setTicked] = useState<number[]>([])
+function Writing({ task, saved, onSave, release, aiFeedback }: { task: WritingTask; saved?: SavedWriting; onSave: (w: SavedWriting) => Promise<void>; release: string; aiFeedback?: Extras['aiFeedback'] }) {
+  // A saved answer is shown again after a reload, with its ticks and the model answer.
+  const [text, setText] = useState(saved?.text ?? '')
+  const [shown, setShown] = useState(saved !== undefined)
+  const [ticked, setTicked] = useState<number[]>(saved?.ticked ?? [])
   const [feedback, setFeedback] = useState<{ state: 'idle' | 'waiting' | 'done' | 'error'; text?: string }>({ state: 'idle' })
   const [hintsShown, setHintsShown] = useState(0)
   // The answer last confirmed as saved, so the button can say "Saved" and not save it twice.
-  const [save, setSave] = useState<{ state: 'idle' | 'saving' | 'saved' | 'error'; key?: string }>({ state: 'idle' })
+  const [save, setSave] = useState<{ state: 'idle' | 'saving' | 'saved' | 'error'; key?: string }>(
+    saved ? { state: 'saved', key: answerKey(saved.text, saved.ticked) } : { state: 'idle' },
+  )
   const key = answerKey(text, ticked)
   const isSaved = save.state === 'saved' && save.key === key
   const hints = task.hints ?? []
@@ -185,6 +189,9 @@ function Writing({ task, onSave, release, aiFeedback }: { task: WritingTask; onS
     <section className="writing">
       <h3>Writing task</h3>
       <Markdown skipHtml>{task.task}</Markdown>
+      {saved && (
+        <p className="note">Your saved answer from {new Date(saved.at).toLocaleString()}. Edit it and save again if you like.</p>
+      )}
       {!shown && (
         <>
           <p className="note">A good answer:</p>
@@ -204,9 +211,11 @@ function Writing({ task, onSave, release, aiFeedback }: { task: WritingTask; onS
         </button>
       )}
       <textarea value={text} onChange={(e) => setText(e.target.value)} rows={4} maxLength={MAX_WRITING_CHARS} aria-label="Your answer" />
-      <button type="button" disabled={text.trim() === ''} onClick={() => setShown(true)}>
-        Compare with a model answer
-      </button>
+      {!shown && (
+        <button type="button" disabled={text.trim() === ''} onClick={() => setShown(true)}>
+          Compare with a model answer
+        </button>
+      )}
       {shown && (
         <>
           <h4>Model answer</h4>
@@ -217,19 +226,23 @@ function Writing({ task, onSave, release, aiFeedback }: { task: WritingTask; onS
               <input type="checkbox" checked={ticked.includes(i)} onChange={(e) => setTicked(e.target.checked ? [...ticked, i] : ticked.filter((x) => x !== i))} /> {c}
             </label>
           ))}
-          <button
-            type="button"
-            disabled={isSaved || save.state === 'saving'}
-            onClick={() => {
-              setSave({ state: 'saving' })
-              onSave({ task: task.id, task_version: task.version, text, ticked: [...ticked].sort((a, b) => a - b), at: new Date().toISOString(), release }).then(
-                () => setSave({ state: 'saved', key }),
-                () => setSave({ state: 'error' }),
-              )
-            }}
-          >
-            {save.state === 'saving' ? 'Saving…' : isSaved ? 'Saved ✓' : save.state === 'error' ? 'Not saved. Try again' : 'Save my answer'}
-          </button>
+        </>
+      )}
+      <button
+        type="button"
+        disabled={isSaved || save.state === 'saving' || text.trim() === ''}
+        onClick={() => {
+          setSave({ state: 'saving' })
+          onSave({ task: task.id, task_version: task.version, text, ticked: [...ticked].sort((a, b) => a - b), at: new Date().toISOString(), release }).then(
+            () => setSave({ state: 'saved', key }),
+            () => setSave({ state: 'error' }),
+          )
+        }}
+      >
+        {save.state === 'saving' ? 'Saving…' : isSaved ? 'Saved ✓' : save.state === 'error' ? 'Not saved. Try again' : 'Save my answer'}
+      </button>
+      {shown && (
+        <>
           {aiFeedback && (
             <button
               type="button"

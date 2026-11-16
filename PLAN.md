@@ -84,8 +84,8 @@ which chapters the ideas come from.
    two flaw items. Proven in a bare-bones public page **and** a tiny private
    claude.ai page, tested by the owner: shows the lesson, makes one AI call,
    saves answers, survives a reload, exports a readable report, keeps saved
-   data after a content update. One item left: the owner's clarity sign-off
-   in `docs/reviews/u1-05.md`.
+   data after a content update. The owner signed off on clarity on
+   2026-11-16.
 3. **Unit 1 content**: lessons and exercises, each through the human review in
    `docs/content-format.md`.
 4. **Public site, Unit 1**: design preview first, then lessons, quizzes, flaw
@@ -93,8 +93,9 @@ which chapters the ideas come from.
    in the browser. Deployed to GitHub Pages.
 5. **Private page, Unit 1**: built from the same bundle. The build makes a
    self-contained page with the lessons inside it. Adds the AI partner, real
-   cases, Import (reads an exported report back), saved writing answers shown
-   again after a reload, and "answered an earlier version" labels. Updating lessons republishes the page; saved practice
+   cases, Import (reads an exported report back), and "answered an earlier
+   version" labels. (Saved writing answers shown again after a reload was
+   moved forward; done 2026-11-16.) Updating lessons republishes the page; saved practice
    stays in its private storage.
 6. **Units 2–5 and the final review**, one unit at a time, in both apps.
 

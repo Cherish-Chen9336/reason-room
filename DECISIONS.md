@@ -203,3 +203,21 @@ only the owner writes the answers.
 
 **Deferred to step 5**: Import, saved writing answers shown again after a
 reload, and "answered an earlier version" labels.
+
+## 2026-11-16: Saved writing answers come back after a reload; key terms first
+
+The owner reported that the writing task "did not save" her answer. Storage
+showed her answers *were* saved on 2026-11-14; the page just never showed a
+saved answer again, so the empty box after a reload looked like a lost answer.
+This was deferred to step 5, but it confused the owner, so it is done now.
+
+- Each writing task shows its newest saved answer for the task's **current
+  version**, with its ticks, the model answer, and "Saved ✓". Answers to an
+  earlier version stay in storage but are not shown, because the task may
+  have changed (`latestWriting` in `src/progress/model.ts`).
+- "Save my answer" is now always visible under the checklist, not only after
+  "Compare with a model answer", so the answer can be saved at any point.
+- Key terms are shown at the top of every lesson, before the lesson text (the
+  owner's request during the clarity review).
+
+The owner's clarity sign-off for u1-05 is recorded; step 1b is fully done.

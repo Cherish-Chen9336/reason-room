@@ -4,7 +4,7 @@ import { loadContent } from '../../scripts/content-lib.ts'
 import { claudeStore, withBrowserCatchUp } from '../private/claude-store.ts'
 import type { Db } from '../private/claude.ts'
 import { feedbackPrompt, looksLikeFeedback } from '../private/feedback.ts'
-import { answerStatus, indexItems, latestCurrent, mergeProgress, parseProgress, PROGRESS_FORMAT, readProgress, recordAnswer, type Progress } from './model.ts'
+import { answerStatus, indexItems, latestCurrent, latestWriting, mergeProgress, parseProgress, PROGRESS_FORMAT, readProgress, recordAnswer, type Progress } from './model.ts'
 import { progressReport, readBackup } from './report.ts'
 import { browserStore } from './store.ts'
 
@@ -364,5 +364,20 @@ describe('the exported report', () => {
 
   it('refuses a file without backup data', () => {
     expect(() => readBackup('# notes')).toThrow(/no backup data/)
+  })
+})
+
+describe('showing a saved writing answer again', () => {
+  const task = bundle.lessons[0].writing[0]
+  const w = (text: string, at: string, version = task.version) => ({ task: task.id, task_version: version, text, ticked: [0], at, release: 'r1' })
+
+  it('returns the newest saved answer for the current version of the task', () => {
+    const p: Progress = { progress_format: PROGRESS_FORMAT, answers: [], writing: [w('newer', '2026-11-14T10:00:00Z'), w('older', '2026-11-14T09:00:00Z')] }
+    expect(latestWriting(p, task)?.text).toBe('newer')
+  })
+
+  it('ignores answers to an earlier version of the task and to other tasks', () => {
+    const p: Progress = { progress_format: PROGRESS_FORMAT, answers: [], writing: [w('old version', '2026-11-14T11:00:00Z', task.version - 1), { ...w('other', '2026-11-14T12:00:00Z'), task: 'x-w9' }] }
+    expect(latestWriting(p, task)).toBeUndefined()
   })
 })
