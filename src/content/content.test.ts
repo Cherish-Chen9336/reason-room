@@ -69,8 +69,9 @@ describe('the validator catches', () => {
 
   it('an option ID that does not belong to its question', () => {
     const b = copy()
-    firstQuestion(b).options[0].id = 'u1-05-q9-a'
-    expect(validate(b).join('\n')).toMatch(/must be "u1-05-q1-" plus one letter/)
+    const q = firstQuestion(b)
+    q.options[0].id = `${b.lessons[0].id}-q9-a`
+    expect(validate(b).join('\n')).toContain(`must be "${q.id}-" plus one letter`)
   })
 
   it('a bad ID pattern', () => {
@@ -102,8 +103,8 @@ describe('the validator catches', () => {
   it('a released ID that was deleted instead of retired', () => {
     const b = copy()
     const registry = registerRelease(b)
-    b.lessons[0].quiz.pop()
-    expect(validate(b, { registry }).join('\n')).toMatch(/released ID "u1-05-q3" is missing/)
+    const removed = b.lessons[0].quiz.pop()!
+    expect(validate(b, { registry }).join('\n')).toContain(`released ID "${removed.id}" is missing`)
   })
 
   it('accepts a retired item that is still present', () => {

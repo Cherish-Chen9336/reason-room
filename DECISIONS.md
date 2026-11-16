@@ -244,3 +244,16 @@ Codex mini audit (thread `01a1e3e4-0e07-71c2-b296-1c489ced46fb`), verdict
 - Another open tab's newer answer isn't loaded live (the known two-tab limit).
 - The writing component is getting long; split it when the real design is
   built in step 4.
+
+## 2026-11-16: Lessons don't reuse the book's procedures
+
+While checking u1-01, Codex found that the lesson taught the book's
+four-step guideline in the same order, even after the steps were renamed.
+The rule from now on: a lesson may teach a book's **idea**, but not its
+**procedure or list** (the same steps in the same order with the same
+purpose). Build a different tool for the same idea instead. For u1-01, that
+tool is the "swap test" (would I believe this if I came from somewhere
+else?), followed by a search for a reason someone else could check.
+
+Codex thread `01a1e3ec-dc18-7743-a9f4-8480a6a16984`: three rounds, ending
+"ready".

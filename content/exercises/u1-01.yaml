@@ -1,0 +1,72 @@
+lesson: u1-01
+quiz:
+  - id: u1-01-q1
+    version: 1
+    difficulty: 1
+    prompt: You feel very sure that your view is "obviously right". What does that feeling show?
+    options:
+      - id: u1-01-q1-a
+        text: Not much by itself. It may only show what you are used to.
+        correct: true
+        why: A strong feeling can come from your culture or habits. It is a reason to check, not proof.
+      - id: u1-01-q1-b
+        text: That the view is probably correct.
+        why: People from other places or times feel just as sure about opposite views. Being sure doesn't make a view true.
+      - id: u1-01-q1-c
+        text: That you thought about it carefully.
+        why: Many views feel certain because we never questioned them, not because we did.
+  - id: u1-01-q2
+    version: 1
+    difficulty: 2
+    prompt: 'Your team often says, "Users never read anything." What is the best first step before you repeat it?'
+    options:
+      - id: u1-01-q2-a
+        text: Ask whether anyone has checked it, for example with data on what users click or read.
+        correct: true
+        why: A sentence heard many times can feel like a fact. Asking for a check shows whether it is one.
+      - id: u1-01-q2-b
+        text: Accept it, because the whole team agrees.
+        why: Many people repeating something is not the same as many people checking it.
+      - id: u1-01-q2-c
+        text: Reject it, because team sayings are always wrong.
+        why: A saying can be true. The point is to check it, not to reject it without reasons.
+  - id: u1-01-q3
+    version: 1
+    difficulty: 2
+    prompt: '"If you really want the job, you will never feel nervous in an interview." What hidden idea does this sentence carry?'
+    options:
+      - id: u1-01-q3-a
+        text: That feeling nervous means you don't really want the job.
+        correct: true
+        why: If wanting the job removes all nerves, then anyone who feels nervous must not want it. That second idea is false, and it comes with the first.
+      - id: u1-01-q3-b
+        text: That interviews are easy for everyone.
+        why: The sentence doesn't say this. It links nerves to how much you want the job.
+      - id: u1-01-q3-c
+        text: It carries no hidden idea. It only gives advice.
+        why: It sounds like advice, but accepting it also means accepting that feeling nervous shows you don't really want the job.
+writing:
+  - id: u1-01-w1
+    version: 1
+    task: |
+      Your new team has a rule: "Cameras on in every online meeting."
+      Your first reaction is: "That's a bad rule."
+
+      Use the swap test from the lesson. Then give a clear reason, for or
+      against the rule, that someone else could check or weigh. Write two to
+      four sentences. Invent the past details. You don't need to
+      use your real past. This is practice.
+    model_answer: |
+      "If I had worked at a company where cameras were always on, I might not
+      mind this rule. My view may come from my last job, where cameras were
+      off. A reason to check: seeing faces may help a new team build trust. So
+      I'd try cameras on for the first two months, then ask the team whether
+      it helped."
+    checklist:
+      - Does it answer the swap test (would I think this if I came from somewhere else)?
+      - Does it give a clear reason someone else could check or weigh, such as a result or a benefit?
+      - Does it end with a next step based on that reason?
+    hints:
+      - 'First ask: would I think this if my last job had used cameras all the time?'
+      - 'Then look for a reason you could check. For example: trust, seeing reactions, or tiredness from long video calls.'
+      - 'Try this start: "If I had worked at ___, I might ___. A reason to check is ___. So I would ___."'

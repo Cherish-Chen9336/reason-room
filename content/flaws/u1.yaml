@@ -36,3 +36,43 @@
     - id: f-u1-002-c
       text: It jumps to a conclusion without evidence.
       why: No conclusion about the world is drawn, so no evidence is needed.
+- id: f-u1-003
+  version: 1
+  lesson: u1-01
+  setting: work
+  difficulty: 1
+  argument: |
+    "Of course we should launch on Friday. We always launch on Fridays here,
+    and everyone says it's the best day. I've heard it a hundred times."
+  options:
+    - id: f-u1-003-a
+      text: It treats something heard often as if it had been checked.
+      correct: true
+      why: Hearing a claim many times makes it feel true, but no reason is given for why Friday is best.
+    - id: f-u1-003-b
+      text: "No flaw: the team has a lot of experience with launches."
+      why: Experience could be a reason, but the speaker doesn't use it. Only habit and repetition are given.
+    - id: f-u1-003-c
+      text: It attacks the person instead of the idea.
+      why: Nobody is attacked. The problem is that repetition replaces reasons.
+- id: f-u1-004
+  version: 1
+  lesson: u1-01
+  setting: interview
+  difficulty: 2
+  argument: |
+    "Where I grew up, I learned to say what I think directly in meetings. I've
+    read that many teams in Japan prefer to raise concerns before the meeting,
+    but every team is different. So in my new team, I'll ask my manager how
+    people here usually share disagreement."
+  options:
+    - id: f-u1-004-a
+      text: "No flaw: the speaker notices a learned habit and checks before acting."
+      correct: true
+      why: The speaker sees that their own style was learned, treats the general claim about Japan as something that may not fit this team, and checks how this team works.
+    - id: f-u1-004-b
+      text: It treats something heard often as if it had been checked.
+      why: The speaker doesn't act on what they have read. They check how this team actually works first.
+    - id: f-u1-004-c
+      text: It judges a whole culture from one example.
+      why: The speaker says "many teams", not "all", and then checks what this one team does.

@@ -31,7 +31,7 @@ describe('recording answers', () => {
   })
 
   it('refuses an option from another question', () => {
-    expect(() => recordAnswer(q1, 'u1-05-q2-a', 'r1')).toThrow(/not part of/)
+    expect(() => recordAnswer(q1, bundle.lessons[0].quiz[1].options[0].id, 'r1')).toThrow(/not part of/)
   })
 })
 
@@ -341,10 +341,10 @@ describe('the exported report', () => {
 
   it('is readable: lesson title, the question, the chosen option, the written answer', () => {
     expect(md).toContain(`## ${bundle.lessons[0].title}`)
-    expect(md).toContain('✓ Which of these is a matter of taste?')
-    expect(md).toContain('You chose: I enjoy working with music on.')
+    expect(md).toContain(`✓ ${bundle.lessons[0].quiz[0].prompt}`)
+    expect(md).toContain(`You chose: ${q1.options.find((o) => o.correct)!.text}`)
     expect(md).toContain('> Line one')
-    expect(md).toContain('Checklist ticked: 1 of 3.')
+    expect(md).toContain(`Checklist ticked: 1 of ${task.checklist.length}.`)
   })
 
   it('gives back exactly the saved data', () => {
