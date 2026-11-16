@@ -1,11 +1,12 @@
 // The bare-bones screens shared by both apps (step 1b: proves the content
 // contract works; the real design comes in step 4).
 
-import { useEffect, useMemo, useState } from 'react'
+import { Children, useEffect, useMemo, useState, type MouseEvent, type ReactNode } from 'react'
 import Markdown from 'react-markdown'
 import type { Answerable, ContentBundle, Lesson, WritingTask } from '../content/types.ts'
 import { emptyProgress, indexItems, latestCurrent, latestWriting, MAX_WRITING_CHARS, mergeProgress, recordAnswer, type Progress, type SavedWriting } from '../progress/model.ts'
 import { toProgress, type NewRecords, type ProgressStore } from '../progress/store.ts'
+import { headingId, lessonSections } from './toc.ts'
 
 export interface Extras {
   /** Private page only: AI feedback on a writing answer. */
@@ -61,6 +62,8 @@ export function App({ bundle, store, extras = {} }: { bundle: ContentBundle; sto
   const liveLessons = new Set(lessons.map((l) => l.id))
 
   return (
+    <div className="layout">
+    <Contents lessons={lessons} />
     <main>
       <header>
         <h1>Reason Room</h1>
@@ -83,14 +86,56 @@ export function App({ bundle, store, extras = {} }: { bundle: ContentBundle; sto
       {lessons.map((lesson) => (
         <LessonView key={lesson.id} lesson={lesson} latest={latest} progress={progress} onAnswer={answer} onWriting={saveWriting} release={bundle.content_release} extras={extras} />
       ))}
-      <section>
+      <section id="spot-the-flaw" tabIndex={-1}>
         <h2>Spot the flaw</h2>
         {bundle.flaws.filter((f) => !f.retired && liveLessons.has(f.lesson)).map((f) => (
           <Choice key={f.id} item={f} prompt={f.argument} chosen={latest.get(f.id)?.chose} onAnswer={answer} />
         ))}
       </section>
     </main>
+    </div>
   )
+}
+
+/** Jumps to a part of the page. A script scroll also works inside the claude.ai frame. */
+function jump(e: MouseEvent, id: string) {
+  const target = document.getElementById(id)
+  if (!target) return
+  e.preventDefault()
+  target.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  target.focus({ preventScroll: true })
+}
+
+function Contents({ lessons }: { lessons: Lesson[] }) {
+  return (
+    <nav className="toc" aria-label="Contents">
+      <p className="toc-title">Contents</p>
+      <ol>
+        {lessons.map((l) => (
+          <li key={l.id}>
+            <a href={`#${l.id}`} onClick={(e) => jump(e, l.id)}>{l.title}</a>
+            <ul>
+              {lessonSections(l).map((s) => (
+                <li key={s.id}>
+                  <a href={`#${s.id}`} onClick={(e) => jump(e, s.id)}>{s.label}</a>
+                </li>
+              ))}
+            </ul>
+          </li>
+        ))}
+        <li>
+          <a href="#spot-the-flaw" onClick={(e) => jump(e, 'spot-the-flaw')}>Spot the flaw</a>
+        </li>
+      </ol>
+    </nav>
+  )
+}
+
+/** The plain text inside a heading, so its id matches the one in the contents. */
+function textOf(children: ReactNode): string {
+  return Children.toArray(children)
+    .map((c) => (typeof c === 'string' || typeof c === 'number' ? String(c) : typeof c === 'object' && 'props' in c ? textOf((c.props as { children?: ReactNode }).children) : ''))
+    .join('')
 }
 
 function LessonView(props: {
@@ -104,7 +149,7 @@ function LessonView(props: {
 }) {
   const { lesson } = props
   return (
-    <article>
+    <article id={lesson.id} tabIndex={-1}>
       <h2>{lesson.title}</h2>
       <p className="note">
         {lesson.minutes} min · You will practice: {lesson.skill}
@@ -119,11 +164,14 @@ function LessonView(props: {
           ))}
         </dl>
       )}
-      <Markdown skipHtml>{lesson.body}</Markdown>
-      <h3>Quiz</h3>
+      <Markdown skipHtml components={{ h2: ({ children }) => <h2 id={headingId(lesson.id, textOf(children))} tabIndex={-1}>{children}</h2> }}>
+        {lesson.body}
+      </Markdown>
+      <h3 id={`${lesson.id}-quiz`} tabIndex={-1}>Quiz</h3>
       {lesson.quiz.filter((q) => !q.retired).map((q) => (
         <Choice key={q.id} item={q} prompt={q.prompt} chosen={props.latest.get(q.id)?.chose} onAnswer={props.onAnswer} />
       ))}
+      <div id={`${lesson.id}-writing`} tabIndex={-1} />
       {lesson.writing.filter((t) => !t.retired).map((t) => (
         <Writing key={t.id} task={t} saved={latestWriting(props.progress, t)} onSave={props.onWriting} release={props.release} aiFeedback={props.extras.aiFeedback} />
       ))}

@@ -257,3 +257,13 @@ else?), followed by a search for a reason someone else could check.
 
 Codex thread `01a1e3ec-dc18-7743-a9f4-8480a6a16984`: three rounds, ending
 "ready".
+
+## 2026-11-16: Contents list on the left
+
+The owner asked for a table of contents on the left. On wide screens (62rem
+and up) it is a sticky column listing each lesson and its sections (the
+lesson's "## " headings, Quiz, Writing task), plus "Spot the flaw". On a phone
+it sits above the lessons and lists lesson titles only, so it stays short.
+Links scroll with a script instead of relying on "#" navigation, because the
+private page runs inside a claude.ai frame. No highlight of the section in
+view yet; that can come with the step 4 design.
