@@ -59,8 +59,7 @@ main {
 .toc ul .toc-link { color: var(--muted); }
 .toc-link:hover { text-decoration: underline; }
 .toc-link:focus-visible { outline: 2px solid var(--right); outline-offset: 2px; }
-.toc .toc-link[aria-current='page'] { color: var(--fg); font-weight: 600; border-left: 3px solid var(--right); padding-left: 0.4rem; margin-left: calc(-0.4rem - 3px); }
-.lesson-title { color: var(--muted); font-size: 0.9rem; margin: 0; }
+.toc .toc-link[aria-current='page'] { color: var(--right); font-weight: 700; }
 .prev-next { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; border-top: 1px solid var(--line); margin-top: 2rem; padding-top: 0.5rem; }
 .prev-next button { margin: 0.5rem 0 0; }
 @media (min-width: 62rem) {

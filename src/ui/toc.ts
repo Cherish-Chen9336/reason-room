@@ -1,9 +1,9 @@
-// The page shows one section at a time. This file splits lessons into those
-// sections and lists them in reading order.
+// The page shows one lesson at a time. This file lists the screens in order
+// and splits each lesson into the sections the contents list links to.
 
 import type { Lesson } from '../content/types.ts'
 
-export type SectionKind = 'text' | 'quiz' | 'writing' | 'flaws'
+export type SectionKind = 'text' | 'quiz' | 'writing'
 
 export interface Section {
   /** Unique across the page, e.g. "u1-01-the-swap-test". */
@@ -50,9 +50,16 @@ export function lessonSections(lesson: Lesson): Section[] {
   return out
 }
 
-/** Every section on the page in reading order, ending with "Spot the flaw" when there are flaw items. */
-export function pageSections(lessons: Lesson[], hasFlaws: boolean): Section[] {
-  const out = lessons.flatMap(lessonSections)
-  if (hasFlaws) out.push({ id: FLAWS_ID, label: 'Spot the flaw', kind: 'flaws' })
+/** One screen: a whole lesson, or "Spot the flaw". */
+export interface Page {
+  id: string
+  label: string
+  lessonId?: string
+}
+
+/** The screens in reading order, ending with "Spot the flaw" when there are flaw items. */
+export function pages(lessons: Lesson[], hasFlaws: boolean): Page[] {
+  const out: Page[] = lessons.map((l) => ({ id: l.id, label: l.title, lessonId: l.id }))
+  if (hasFlaws) out.push({ id: FLAWS_ID, label: 'Spot the flaw' })
   return out
 }

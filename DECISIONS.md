@@ -279,3 +279,9 @@ half-written answer or AI feedback is not lost when moving around. The last
 section opened is remembered in this browser (a convenience only; if storage
 is blocked, the page starts at the first section). On a phone the contents
 list shows the sections of the current lesson only.
+
+**Changed the same day:** the owner meant one *lesson* per screen, from its
+title to its writing task, not one part. Now each screen is a whole lesson
+(or "Spot the flaw"). Previous/Next move between lessons. The contents list
+still names each lesson's parts; clicking one opens that lesson and scrolls
+to the part. Hidden lessons stay loaded, so unsaved writing is kept.

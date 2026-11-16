@@ -1,7 +1,7 @@
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { loadContent } from '../../scripts/content-lib.ts'
-import { FLAWS_ID, lessonSections, pageSections, slug, splitBody } from './toc.ts'
+import { FLAWS_ID, lessonSections, pages, slug, splitBody } from './toc.ts'
 
 const real = loadContent(join(import.meta.dirname, '..', '..', 'content'))
 
@@ -40,11 +40,14 @@ describe('sections', () => {
     }
   })
 
-  it('lists every section once, with "Spot the flaw" last', () => {
-    const all = pageSections(real.lessons, true)
-    const ids = all.map((s) => s.id)
+  it('gives no two sections the same id', () => {
+    const ids = real.lessons.flatMap((l) => lessonSections(l).map((s) => s.id))
     expect(new Set(ids).size).toBe(ids.length)
-    expect(ids.at(-1)).toBe(FLAWS_ID)
-    expect(pageSections(real.lessons, false).some((s) => s.id === FLAWS_ID)).toBe(false)
+  })
+
+  it('makes one screen per lesson, with "Spot the flaw" last', () => {
+    const all = pages(real.lessons, true)
+    expect(all.map((p) => p.id)).toEqual([...real.lessons.map((l) => l.id), FLAWS_ID])
+    expect(pages(real.lessons, false).some((p) => p.id === FLAWS_ID)).toBe(false)
   })
 })
