@@ -46,7 +46,8 @@ export function splitBody(lessonId: string, body: string): Section[] {
   for (const line of body.split('\n')) {
     const f = FENCE.exec(line)
     if (open === null) {
-      if (f) open = f[1]
+      // A backtick fence whose info text has a backtick is not a fence in Markdown.
+      if (f && !(f[1][0] === '`' && f[2].includes('`'))) open = f[1]
       else if (/^## /.test(line)) chunks.push([])
     } else if (f && f[1][0] === open[0] && f[1].length >= open.length && f[2].trim() === '') {
       open = null

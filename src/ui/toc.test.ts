@@ -55,6 +55,11 @@ describe('sections', () => {
     expect(parts[0].markdown).toContain('## still inside')
   })
 
+  it('does not treat a backtick line with a backtick in its info text as a fence', () => {
+    const parts = splitBody('x', '## One\n\n```a`b\n\n## Two\n\nText.')
+    expect(parts.map((p) => p.label)).toEqual(['One', 'Two'])
+  })
+
   it('makes ids unique when headings repeat or match Quiz and Writing task', () => {
     const lesson = structuredClone(real.lessons[0])
     lesson.body = '## Quiz\n\nA.\n\n## Note\n\nB.\n\n## Note\n\nC.\n\n## Writing\n\nD.'

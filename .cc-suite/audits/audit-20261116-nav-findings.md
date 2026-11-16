@@ -15,3 +15,5 @@ Thread 01a1e48d-7041-7783-bee8-a3b69bb77fdd, gpt-6.1-terra / medium. Verdict: NE
 Verify round 1: 2 new findings, both fixed. A code block now closes only on a
 matching fence at least as long as the opening one, with nothing after it
 (new test). Jump targets show a focus outline when reached by keyboard.
+
+Verify round 2: 1 Low finding (backtick in a fence info string), fixed with a test. Stopped here.
