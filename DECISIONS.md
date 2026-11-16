@@ -285,3 +285,11 @@ title to its writing task, not one part. Now each screen is a whole lesson
 (or "Spot the flaw"). Previous/Next move between lessons. The contents list
 still names each lesson's parts; clicking one opens that lesson and scrolls
 to the part. Hidden lessons stay loaded, so unsaved writing is kept.
+
+**Codex audit of the navigation (same day):** 7 findings, all accepted and
+fixed: focus now moves to the lesson or section you open, a new screen scrolls
+to the lesson (not the page top, which on phones showed only the contents),
+"## " inside code blocks no longer splits a lesson, section ids are always
+unique, an empty course shows "No lessons yet.", unused fields are removed, and
+sections are worked out once. Details in
+`.cc-suite/audits/audit-20261116-nav-findings.md`.

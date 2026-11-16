@@ -23,7 +23,7 @@ describe('sections', () => {
   })
 
   it('keeps a body with no headings as one section', () => {
-    expect(splitBody('x', 'Just text.\n')).toEqual([{ id: 'x-lesson', label: 'Lesson', kind: 'text', lessonId: 'x', markdown: 'Just text.' }])
+    expect(splitBody('x', 'Just text.\n')).toEqual([{ id: 'x-lesson', label: 'Lesson', kind: 'text', markdown: 'Just text.' }])
   })
 
   it('puts Quiz and Writing task after the text sections', () => {
@@ -38,6 +38,22 @@ describe('sections', () => {
       const joined = splitBody(lesson.id, lesson.body).map((s) => s.markdown).join('\n\n')
       expect(joined.replace(/\s+/g, ' ')).toBe(lesson.body.trim().replace(/\s+/g, ' '))
     }
+  })
+
+  it('does not split at "## " lines inside a fenced code block', () => {
+    const body = '## Example\n\n```\n## not a heading\n```\n\n~~~md\n## nor this\n~~~\n\n## Next\n\nText.'
+    const parts = splitBody('x', body)
+    expect(parts.map((p) => p.label)).toEqual(['Example', 'Next'])
+    expect(parts[0].markdown).toContain('## not a heading')
+    expect(parts[0].markdown).toContain('## nor this')
+  })
+
+  it('makes ids unique when headings repeat or match Quiz and Writing task', () => {
+    const lesson = structuredClone(real.lessons[0])
+    lesson.body = '## Quiz\n\nA.\n\n## Note\n\nB.\n\n## Note\n\nC.\n\n## Writing\n\nD.'
+    const ids = lessonSections(lesson).map((s) => s.id)
+    expect(new Set(ids).size).toBe(ids.length)
+    expect(ids).toContain(`${lesson.id}-note-2`)
   })
 
   it('gives no two sections the same id', () => {

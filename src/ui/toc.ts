@@ -10,10 +10,14 @@ export interface Section {
   id: string
   label: string
   kind: SectionKind
-  /** The lesson this section belongs to; absent for "Spot the flaw". */
-  lessonId?: string
   /** Text sections only: the Markdown, starting with its own "## " heading. */
   markdown?: string
+}
+
+/** One screen: a whole lesson, or "Spot the flaw". */
+export interface Page {
+  id: string
+  label: string
 }
 
 export const FLAWS_ID = 'spot-the-flaw'
@@ -27,39 +31,58 @@ export function slug(text: string): string {
     .replace(/^-+|-+$/g, '')
 }
 
+const FENCE = /^ {0,3}(`{3,}|~{3,})/
+
 /**
- * Splits a lesson body at its "## " headings. Text before the first heading
- * joins the first section; a body with no headings is one section, "Lesson".
+ * Splits a lesson body at its "## " headings, ignoring "## " lines inside
+ * fenced code blocks. Text before the first heading joins the first section;
+ * a body with no headings is one section, "Lesson".
  */
 export function splitBody(lessonId: string, body: string): Section[] {
-  const parts = body.split(/^(?=## )/m)
-  const intro = parts[0].startsWith('## ') ? '' : parts.shift()!
-  if (parts.length === 0) return [{ id: `${lessonId}-lesson`, label: 'Lesson', kind: 'text', lessonId, markdown: intro.trim() }]
+  const chunks: string[][] = [[]]
+  let fence: string | null = null
+  for (const line of body.split('\n')) {
+    const f = FENCE.exec(line)
+    if (f) {
+      const mark = f[1][0]
+      if (fence === null) fence = mark
+      else if (fence === mark) fence = null
+    }
+    if (fence === null && !f && /^## /.test(line)) chunks.push([])
+    chunks.at(-1)!.push(line)
+  }
+  const texts = chunks.map((c) => c.join('\n'))
+  const intro = texts[0].trim()
+  const parts = texts.slice(1)
+  if (parts.length === 0) return [{ id: `${lessonId}-lesson`, label: 'Lesson', kind: 'text', markdown: intro }]
   return parts.map((part, i) => {
-    const label = part.slice(3, part.indexOf('\n') === -1 ? undefined : part.indexOf('\n')).trim().replace(/[*_`]/g, '')
-    const markdown = (i === 0 && intro.trim() ? `${intro.trim()}\n\n${part}` : part).trim()
-    return { id: `${lessonId}-${slug(label)}`, label, kind: 'text' as const, lessonId, markdown }
+    const label = part.split('\n', 1)[0].slice(3).trim().replace(/[*_`]/g, '')
+    const markdown = (i === 0 && intro ? `${intro}\n\n${part}` : part).trim()
+    return { id: `${lessonId}-${slug(label) || 'section'}`, label, kind: 'text' as const, markdown }
   })
 }
 
-/** One lesson's sections in reading order: its text sections, then Quiz and Writing task. */
+/**
+ * One lesson's sections in reading order: its text sections, then Quiz and
+ * Writing task. Ids are made unique, so two headings with the same words, or a
+ * heading called "Quiz", never share an id.
+ */
 export function lessonSections(lesson: Lesson): Section[] {
   const out = splitBody(lesson.id, lesson.body)
-  if (lesson.quiz.some((q) => !q.retired)) out.push({ id: `${lesson.id}-quiz`, label: 'Quiz', kind: 'quiz', lessonId: lesson.id })
-  if (lesson.writing.some((w) => !w.retired)) out.push({ id: `${lesson.id}-writing`, label: 'Writing task', kind: 'writing', lessonId: lesson.id })
-  return out
-}
-
-/** One screen: a whole lesson, or "Spot the flaw". */
-export interface Page {
-  id: string
-  label: string
-  lessonId?: string
+  if (lesson.quiz.some((q) => !q.retired)) out.push({ id: `${lesson.id}-quiz`, label: 'Quiz', kind: 'quiz' })
+  if (lesson.writing.some((w) => !w.retired)) out.push({ id: `${lesson.id}-writing`, label: 'Writing task', kind: 'writing' })
+  const seen = new Set<string>()
+  return out.map((s) => {
+    let id = s.id
+    for (let n = 2; seen.has(id); n++) id = `${s.id}-${n}`
+    seen.add(id)
+    return id === s.id ? s : { ...s, id }
+  })
 }
 
 /** The screens in reading order, ending with "Spot the flaw" when there are flaw items. */
 export function pages(lessons: Lesson[], hasFlaws: boolean): Page[] {
-  const out: Page[] = lessons.map((l) => ({ id: l.id, label: l.title, lessonId: l.id }))
+  const out: Page[] = lessons.map((l) => ({ id: l.id, label: l.title }))
   if (hasFlaws) out.push({ id: FLAWS_ID, label: 'Spot the flaw' })
   return out
 }
