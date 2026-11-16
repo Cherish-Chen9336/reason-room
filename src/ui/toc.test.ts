@@ -1,29 +1,50 @@
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { loadContent } from '../../scripts/content-lib.ts'
-import { headingId, lessonSections, slug } from './toc.ts'
+import { FLAWS_ID, lessonSections, pageSections, slug, splitBody } from './toc.ts'
 
 const real = loadContent(join(import.meta.dirname, '..', '..', 'content'))
 
-describe('table of contents', () => {
+describe('sections', () => {
   it('turns heading text into a safe id part', () => {
     expect(slug('The swap test')).toBe('the-swap-test')
     expect(slug('**Worked** example!')).toBe('worked-example')
   })
 
-  it('lists each lesson heading, then Quiz and Writing task, with page-unique ids', () => {
-    const lesson = structuredClone(real.lessons[0])
-    lesson.body = '## The idea\n\ntext\n\n## Worked *example*\n\n### Not listed\n'
-    expect(lessonSections(lesson)).toEqual([
-      { id: headingId(lesson.id, 'The idea'), label: 'The idea' },
-      { id: headingId(lesson.id, 'Worked example'), label: 'Worked example' },
-      { id: `${lesson.id}-quiz`, label: 'Quiz' },
-      { id: `${lesson.id}-writing`, label: 'Writing task' },
+  it('splits a lesson body at its "## " headings and keeps all the text', () => {
+    const body = 'Intro line.\n\n## The idea\n\nA.\n\n### Small heading\n\nB.\n\n## Worked *example*\n\nC.\n'
+    const parts = splitBody('x', body)
+    expect(parts.map((p) => [p.id, p.label])).toEqual([
+      ['x-the-idea', 'The idea'],
+      ['x-worked-example', 'Worked example'],
     ])
+    expect(parts[0].markdown).toBe('Intro line.\n\n## The idea\n\nA.\n\n### Small heading\n\nB.')
+    expect(parts[1].markdown).toBe('## Worked *example*\n\nC.')
   })
 
-  it('gives no two sections on the page the same id', () => {
-    const ids = real.lessons.flatMap((l) => [l.id, ...lessonSections(l).map((s) => s.id)])
+  it('keeps a body with no headings as one section', () => {
+    expect(splitBody('x', 'Just text.\n')).toEqual([{ id: 'x-lesson', label: 'Lesson', kind: 'text', lessonId: 'x', markdown: 'Just text.' }])
+  })
+
+  it('puts Quiz and Writing task after the text sections', () => {
+    const lesson = real.lessons[0]
+    const kinds = lessonSections(lesson).map((s) => s.kind)
+    expect(kinds.slice(-2)).toEqual(['quiz', 'writing'])
+    expect(kinds.slice(0, -2).every((k) => k === 'text')).toBe(true)
+  })
+
+  it('loses no lesson text when splitting', () => {
+    for (const lesson of real.lessons) {
+      const joined = splitBody(lesson.id, lesson.body).map((s) => s.markdown).join('\n\n')
+      expect(joined.replace(/\s+/g, ' ')).toBe(lesson.body.trim().replace(/\s+/g, ' '))
+    }
+  })
+
+  it('lists every section once, with "Spot the flaw" last', () => {
+    const all = pageSections(real.lessons, true)
+    const ids = all.map((s) => s.id)
     expect(new Set(ids).size).toBe(ids.length)
+    expect(ids.at(-1)).toBe(FLAWS_ID)
+    expect(pageSections(real.lessons, false).some((s) => s.id === FLAWS_ID)).toBe(false)
   })
 })

@@ -267,3 +267,15 @@ it sits above the lessons and lists lesson titles only, so it stays short.
 Links scroll with a script instead of relying on "#" navigation, because the
 private page runs inside a claude.ai frame. No highlight of the section in
 view yet; that can come with the step 4 design.
+
+## 2026-11-16: One section at a time
+
+The owner asked to see one section at a time instead of everything on one
+long page. A section is one "## " part of a lesson, the Quiz, the Writing
+task, or "Spot the flaw". The contents list chooses a section; Previous/Next
+buttons sit under it with "n / total". The key terms show on a lesson's first
+section only. Every section stays loaded and the others are hidden, so a
+half-written answer or AI feedback is not lost when moving around. The last
+section opened is remembered in this browser (a convenience only; if storage
+is blocked, the page starts at the first section). On a phone the contents
+list shows the sections of the current lesson only.

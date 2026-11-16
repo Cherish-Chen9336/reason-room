@@ -1,12 +1,12 @@
 // The bare-bones screens shared by both apps (step 1b: proves the content
 // contract works; the real design comes in step 4).
 
-import { Children, useEffect, useMemo, useState, type MouseEvent, type ReactNode } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import Markdown from 'react-markdown'
 import type { Answerable, ContentBundle, Lesson, WritingTask } from '../content/types.ts'
 import { emptyProgress, indexItems, latestCurrent, latestWriting, MAX_WRITING_CHARS, mergeProgress, recordAnswer, type Progress, type SavedWriting } from '../progress/model.ts'
 import { toProgress, type NewRecords, type ProgressStore } from '../progress/store.ts'
-import { headingId, lessonSections } from './toc.ts'
+import { FLAWS_ID, lessonSections, pageSections, type Section } from './toc.ts'
 
 export interface Extras {
   /** Private page only: AI feedback on a writing answer. */
@@ -22,6 +22,7 @@ export function App({ bundle, store, extras = {} }: { bundle: ContentBundle; sto
   const [status, setStatus] = useState<Status>({ kind: 'loading' })
   const [saveProblem, setSaveProblem] = useState<string | null>(null)
   const [unreadable, setUnreadable] = useState(0)
+  const [place, setPlace] = useState(readPlace)
   const items = useMemo(() => indexItems(bundle), [bundle])
 
   useEffect(() => {
@@ -60,10 +61,19 @@ export function App({ bundle, store, extras = {} }: { bundle: ContentBundle; sto
   const latest = latestCurrent(progress, items)
   const lessons = bundle.units.flatMap((u) => u.lessons.map((id) => bundle.lessons.find((l) => l.id === id)!)).filter((l) => !l.retired)
   const liveLessons = new Set(lessons.map((l) => l.id))
+  const flaws = bundle.flaws.filter((f) => !f.retired && liveLessons.has(f.lesson))
+  const sections = pageSections(lessons, flaws.length > 0)
+  const index = Math.max(0, sections.findIndex((s) => s.id === place))
+  const current = sections[index]
+  const go = (id: string) => {
+    setPlace(id)
+    rememberPlace(id)
+    window.scrollTo({ top: 0 })
+  }
 
   return (
     <div className="layout">
-    <Contents lessons={lessons} />
+    <Contents lessons={lessons} hasFlaws={flaws.length > 0} current={current} onGo={go} />
     <main>
       <header>
         <h1>Reason Room</h1>
@@ -83,63 +93,103 @@ export function App({ bundle, store, extras = {} }: { bundle: ContentBundle; sto
           </button>
         )}
       </header>
+      {/* Every section stays mounted and only the current one is shown, so a
+          half-written answer or open feedback survives moving around. */}
       {lessons.map((lesson) => (
-        <LessonView key={lesson.id} lesson={lesson} latest={latest} progress={progress} onAnswer={answer} onWriting={saveWriting} release={bundle.content_release} extras={extras} />
+        <LessonView key={lesson.id} lesson={lesson} current={current} latest={latest} progress={progress} onAnswer={answer} onWriting={saveWriting} release={bundle.content_release} extras={extras} />
       ))}
-      <section id="spot-the-flaw" tabIndex={-1}>
-        <h2>Spot the flaw</h2>
-        {bundle.flaws.filter((f) => !f.retired && liveLessons.has(f.lesson)).map((f) => (
-          <Choice key={f.id} item={f} prompt={f.argument} chosen={latest.get(f.id)?.chose} onAnswer={answer} />
-        ))}
-      </section>
+      {flaws.length > 0 && (
+        <section hidden={current.id !== FLAWS_ID}>
+          <h2>Spot the flaw</h2>
+          {flaws.map((f) => (
+            <Choice key={f.id} item={f} prompt={f.argument} chosen={latest.get(f.id)?.chose} onAnswer={answer} />
+          ))}
+        </section>
+      )}
+      <PrevNext sections={sections} index={index} onGo={go} />
     </main>
     </div>
   )
 }
 
-/** Jumps to a part of the page. A script scroll also works inside the claude.ai frame. */
-function jump(e: MouseEvent, id: string) {
-  const target = document.getElementById(id)
-  if (!target) return
-  e.preventDefault()
-  target.scrollIntoView({ behavior: 'smooth', block: 'start' })
-  target.focus({ preventScroll: true })
+const PLACE_KEY = 'reason-room:place'
+
+/** The section the viewer last had open, in this browser only. Storage can be blocked, so failures are ignored. */
+function readPlace(): string | null {
+  try {
+    return localStorage.getItem(PLACE_KEY)
+  } catch {
+    return null
+  }
 }
 
-function Contents({ lessons }: { lessons: Lesson[] }) {
+function rememberPlace(id: string) {
+  try {
+    localStorage.setItem(PLACE_KEY, id)
+  } catch {
+    // Not remembered; the page still works.
+  }
+}
+
+function Contents({ lessons, hasFlaws, current, onGo }: { lessons: Lesson[]; hasFlaws: boolean; current: Section; onGo: (id: string) => void }) {
+  const link = (s: Section, text: string, isCurrent: boolean) => (
+    <button type="button" className="toc-link" aria-current={isCurrent ? 'page' : undefined} onClick={() => onGo(s.id)}>
+      {text}
+    </button>
+  )
   return (
     <nav className="toc" aria-label="Contents">
       <p className="toc-title">Contents</p>
       <ol>
-        {lessons.map((l) => (
-          <li key={l.id}>
-            <a href={`#${l.id}`} onClick={(e) => jump(e, l.id)}>{l.title}</a>
-            <ul>
-              {lessonSections(l).map((s) => (
-                <li key={s.id}>
-                  <a href={`#${s.id}`} onClick={(e) => jump(e, s.id)}>{s.label}</a>
-                </li>
-              ))}
-            </ul>
+        {lessons.map((l) => {
+          const parts = lessonSections(l)
+          const open = current.lessonId === l.id
+          return (
+            <li key={l.id} className={open ? 'open' : undefined}>
+              {link(parts[0], l.title, false)}
+              <ul>
+                {parts.map((s) => (
+                  <li key={s.id}>{link(s, s.label, s.id === current.id)}</li>
+                ))}
+              </ul>
+            </li>
+          )
+        })}
+        {hasFlaws && (
+          <li className={current.id === FLAWS_ID ? 'open' : undefined}>
+            {link({ id: FLAWS_ID, label: 'Spot the flaw', kind: 'flaws' }, 'Spot the flaw', current.id === FLAWS_ID)}
           </li>
-        ))}
-        <li>
-          <a href="#spot-the-flaw" onClick={(e) => jump(e, 'spot-the-flaw')}>Spot the flaw</a>
-        </li>
+        )}
       </ol>
     </nav>
   )
 }
 
-/** The plain text inside a heading, so its id matches the one in the contents. */
-function textOf(children: ReactNode): string {
-  return Children.toArray(children)
-    .map((c) => (typeof c === 'string' || typeof c === 'number' ? String(c) : typeof c === 'object' && 'props' in c ? textOf((c.props as { children?: ReactNode }).children) : ''))
-    .join('')
+function PrevNext({ sections, index, onGo }: { sections: Section[]; index: number; onGo: (id: string) => void }) {
+  const prev = sections[index - 1]
+  const next = sections[index + 1]
+  return (
+    <nav className="prev-next" aria-label="Previous and next section">
+      {prev ? (
+        <button type="button" onClick={() => onGo(prev.id)}>
+          ← {prev.label}
+        </button>
+      ) : <span />}
+      <span className="note">
+        {index + 1} / {sections.length}
+      </span>
+      {next ? (
+        <button type="button" onClick={() => onGo(next.id)}>
+          {next.label} →
+        </button>
+      ) : <span />}
+    </nav>
+  )
 }
 
 function LessonView(props: {
   lesson: Lesson
+  current: Section
   latest: Map<string, { chose: string }>
   progress: Progress
   onAnswer: (item: Answerable, optionId: string) => void
@@ -147,33 +197,45 @@ function LessonView(props: {
   release: string
   extras: Extras
 }) {
-  const { lesson } = props
+  const { lesson, current } = props
+  const parts = lessonSections(lesson)
+  const isFirst = current.id === parts[0].id
   return (
-    <article id={lesson.id} tabIndex={-1}>
-      <h2>{lesson.title}</h2>
-      <p className="note">
-        {lesson.minutes} min · You will practice: {lesson.skill}
-      </p>
-      {lesson.key_terms.length > 0 && (
-        <dl>
-          {lesson.key_terms.map((t) => (
-            <div key={t.term}>
-              <dt>{t.term}</dt>
-              <dd>{t.meaning}</dd>
-            </div>
-          ))}
-        </dl>
+    <article hidden={current.lessonId !== lesson.id}>
+      <p className="lesson-title">{lesson.title}</p>
+      {isFirst && (
+        <>
+          <p className="note">
+            {lesson.minutes} min · You will practice: {lesson.skill}
+          </p>
+          {lesson.key_terms.length > 0 && (
+            <dl>
+              {lesson.key_terms.map((t) => (
+                <div key={t.term}>
+                  <dt>{t.term}</dt>
+                  <dd>{t.meaning}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
+        </>
       )}
-      <Markdown skipHtml components={{ h2: ({ children }) => <h2 id={headingId(lesson.id, textOf(children))} tabIndex={-1}>{children}</h2> }}>
-        {lesson.body}
-      </Markdown>
-      <h3 id={`${lesson.id}-quiz`} tabIndex={-1}>Quiz</h3>
-      {lesson.quiz.filter((q) => !q.retired).map((q) => (
-        <Choice key={q.id} item={q} prompt={q.prompt} chosen={props.latest.get(q.id)?.chose} onAnswer={props.onAnswer} />
-      ))}
-      <div id={`${lesson.id}-writing`} tabIndex={-1} />
-      {lesson.writing.filter((t) => !t.retired).map((t) => (
-        <Writing key={t.id} task={t} saved={latestWriting(props.progress, t)} onSave={props.onWriting} release={props.release} aiFeedback={props.extras.aiFeedback} />
+      {parts.map((s) => (
+        <div key={s.id} hidden={s.id !== current.id}>
+          {s.kind === 'text' && <Markdown skipHtml>{s.markdown}</Markdown>}
+          {s.kind === 'quiz' && (
+            <>
+              <h2>Quiz</h2>
+              {lesson.quiz.filter((q) => !q.retired).map((q) => (
+                <Choice key={q.id} item={q} prompt={q.prompt} chosen={props.latest.get(q.id)?.chose} onAnswer={props.onAnswer} />
+              ))}
+            </>
+          )}
+          {s.kind === 'writing' &&
+            lesson.writing.filter((t) => !t.retired).map((t) => (
+              <Writing key={t.id} task={t} saved={latestWriting(props.progress, t)} onSave={props.onWriting} release={props.release} aiFeedback={props.extras.aiFeedback} />
+            ))}
+        </div>
       ))}
     </article>
   )
@@ -239,7 +301,7 @@ function Writing({ task, saved, onSave, release, aiFeedback }: { task: WritingTa
   const hints = task.hints ?? []
   return (
     <section className="writing">
-      <h3>Writing task</h3>
+      <h2>Writing task</h2>
       <Markdown skipHtml>{task.task}</Markdown>
       {loaded && key === answerKey(loaded.text, loaded.ticked) && (
         <p className="note">Your saved answer from {new Date(loaded.at).toLocaleString()}. Edit it and save again if you like.</p>
