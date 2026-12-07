@@ -67,10 +67,15 @@ describe('the validator catches', () => {
     it('single quotation marks in a note', () => {
       expect(check((r) => (r.note = "Look for 'the idea'."))).toMatch(/quotation marks/)
       expect(check((r) => (r.note = 'Look for \u2018the idea\u2019.'))).toMatch(/quotation marks/)
+      expect(check((r) => (r.note = "Look for 'don't skip this'."))).toMatch(/quotation marks/)
+      expect(check((r) => (r.note = 'Look for \u2018don\u2019t skip this\u2019.'))).toMatch(/quotation marks/)
+      expect(check((r) => (r.note = "Look for 'don't skip this'"))).toMatch(/quotation marks/)
     })
     it('apostrophes in a note are allowed', () => {
       expect(check((r) => (r.note = "Don't skip the author's idea or the dogs' bowls."))).toBe('')
       expect(check((r) => (r.note = 'Don\u2019t skip the author\u2019s idea.'))).toBe('')
+      expect(check((r) => (r.note = "Read the author's claim."))).toBe('')
+      expect(check((r) => (r.note = "Don't stop here."))).toBe('')
     })
     it('HTML in pages', () => {
       expect(check((r) => (r.pages = '<script>alert(1)</script>'))).toMatch(/pages contains an HTML tag/)

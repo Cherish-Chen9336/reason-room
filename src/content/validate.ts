@@ -21,8 +21,10 @@ const QUOTE_MARK = /["\u201C\u201D\u201E\u201F\u00AB\u00BB]/
  * Paired single quotation marks: straight ('like this') or curly (\u2018like this\u2019).
  * A straight quote only counts as an opening mark when it is not inside a word,
  * so apostrophes (author's, don't, the dogs' bowls) are still allowed.
+ * A closing quote must not be followed by a letter, so an apostrophe inside the
+ * quoted words (like 'don't skip this') does not end the quote early.
  */
-const SINGLE_QUOTED = /(?<![\p{L}\p{N}])'[^']+'(?![\p{L}\p{N}])|\u2018[^\u2018\u2019]+\u2019/u
+const SINGLE_QUOTED = /(?<![\p{L}\p{N}])'.+?'(?![\p{L}\p{N}])|\u2018.+?\u2019(?![\p{L}\p{N}])/u
 
 /** The longest `read_in_book` note, in words. */
 export const MAX_NOTE_WORDS = 30
