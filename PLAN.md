@@ -52,7 +52,7 @@ which chapters the ideas come from.
 | 3 | Thinking an issue through: observe, pick the real issue, inquire, judge | BF Ch. 14–18 |
 | 4 | From topic to question; building arguments: readers, claims, reasons, evidence, objections, warrants | CoR Ch. 2–4, 7–11 |
 | 5 | Persuading honestly | BF Ch. 19; CoR on credibility |
-| — | Final review: mixed, unseen tasks | all |
+| — | Final review: mixed, unseen tasks (mixed Spot the flaw items come back here) | all |
 
 ## Exercise types
 
@@ -60,7 +60,9 @@ which chapters the ideas come from.
 - **Quiz**: multiple choice with an explanation for every option, with
   difficulty 1–3.
 - **Spot the flaw**: short arguments from work, interviews, daily life, and
-  news. Some are sound ("No flaw" is the right answer).
+  news. Some are sound ("No flaw" is the right answer). Each lesson shows its
+  own items at its end. Mixed items from many lessons come back in the final
+  review.
 - **Writing task**: write or rewrite something (a checkable claim, a reason
   with evidence, an answer to an objection). Then compare with a model answer
   and a self-check list. On the public site, the learner judges her own

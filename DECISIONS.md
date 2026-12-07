@@ -324,3 +324,14 @@ guard.
 Codex reviews of this work (local files, not committed):
 `.cc-suite/audits/review-a15c47c.md`, `.cc-suite/audits/review-1b56c75.md`,
 `.cc-suite/audits/review-745af29.md`, `.cc-suite/audits/review-a231734.md`.
+
+## 2026-12-07: Spot the flaw moves into each lesson
+
+The separate "Spot the flaw" screen is removed. Each lesson now shows its own
+flaw items at the end, after its writing task, and the contents list shows
+"Spot the flaw" as one part of that lesson.
+
+Why: the separate screen looked like a test and mixed items from different
+lessons. Mixed practice across lessons returns in the final review unit. The
+lesson index added under the old screen is removed too. Content files, IDs,
+and saved answers are unchanged.

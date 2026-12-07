@@ -105,7 +105,3 @@ dd { margin: 0 0 0.5rem; }
 
 .read-in-book ul { padding-left: 1.25rem; }
 
-.flaw-index { list-style: none; margin: 0.5rem 0 0; padding: 0; text-align: left; font-size: 0.9rem; color: var(--muted); }
-.flaw-index > li { margin: 0.5rem 0; font-weight: 600; }
-.flaw-index ul { list-style: disc; margin: 0.25rem 0 0; padding-left: 1.25rem; font-weight: 400; }
-.flaw-index li { overflow-wrap: anywhere; }

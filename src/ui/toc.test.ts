@@ -1,7 +1,7 @@
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { loadContent } from '../../scripts/content-lib.ts'
-import { FLAWS_ID, lessonSections, pages, slug, splitBody } from './toc.ts'
+import { lessonSections, pages, slug, splitBody } from './toc.ts'
 
 const real = loadContent(join(import.meta.dirname, '..', '..', 'content'))
 
@@ -73,9 +73,16 @@ describe('sections', () => {
     expect(new Set(ids).size).toBe(ids.length)
   })
 
-  it('makes one screen per lesson, with "Spot the flaw" last', () => {
-    const all = pages(real.lessons, true)
-    expect(all.map((p) => p.id)).toEqual([...real.lessons.map((l) => l.id), FLAWS_ID])
-    expect(pages(real.lessons, false).some((p) => p.id === FLAWS_ID)).toBe(false)
+  it('adds Spot the flaw last, only when the lesson has live flaw items', () => {
+    const lesson = real.lessons.find((l) => real.flaws.some((f) => f.lesson === l.id && !f.retired))!
+    const withFlaws = lessonSections(lesson, real.flaws)
+    expect(withFlaws.at(-1)).toMatchObject({ kind: 'flaws', label: 'Spot the flaw' })
+    expect(lessonSections(lesson, []).some((s) => s.kind === 'flaws')).toBe(false)
+    const retired = real.flaws.map((f) => ({ ...f, retired: true }))
+    expect(lessonSections(lesson, retired).some((s) => s.kind === 'flaws')).toBe(false)
+  })
+
+  it('makes one screen per lesson', () => {
+    expect(pages(real.lessons).map((p) => p.id)).toEqual(real.lessons.map((l) => l.id))
   })
 })

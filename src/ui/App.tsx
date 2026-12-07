@@ -4,11 +4,10 @@
 import { useEffect, useMemo, useState } from 'react'
 import Markdown from 'react-markdown'
 import { ReadInBookBox } from './ReadInBook.tsx'
-import type { Answerable, ContentBundle, Lesson, WritingTask } from '../content/types.ts'
+import type { Answerable, ContentBundle, FlawItem, Lesson, WritingTask } from '../content/types.ts'
 import { emptyProgress, indexItems, latestCurrent, latestWriting, MAX_WRITING_CHARS, mergeProgress, recordAnswer, type Progress, type SavedWriting } from '../progress/model.ts'
 import { toProgress, type NewRecords, type ProgressStore } from '../progress/store.ts'
-import { flawIndex } from './flawIndex.ts'
-import { FLAWS_ID, lessonSections, pages, type Page, type Section } from './toc.ts'
+import { lessonSections, pages, type Page, type Section } from './toc.ts'
 
 export interface Extras {
   /** Private page only: AI feedback on a writing answer. */
@@ -31,7 +30,7 @@ export function App({ bundle, store, extras = {} }: { bundle: ContentBundle; sto
     () => bundle.units.flatMap((u) => u.lessons.map((id) => bundle.lessons.find((l) => l.id === id)!)).filter((l) => !l.retired),
     [bundle],
   )
-  const sectionsOf = useMemo(() => new Map(lessons.map((l) => [l.id, lessonSections(l)])), [lessons])
+  const sectionsOf = useMemo(() => new Map(lessons.map((l) => [l.id, lessonSections(l, bundle.flaws)])), [lessons, bundle])
 
   useEffect(() => {
     store.load().then(
@@ -77,9 +76,7 @@ export function App({ bundle, store, extras = {} }: { bundle: ContentBundle; sto
   if (status.kind === 'error') return <p className="problem">Couldn't load your progress: {status.message}</p>
 
   const latest = latestCurrent(progress, items)
-  const liveLessons = new Set(lessons.map((l) => l.id))
-  const flaws = bundle.flaws.filter((f) => !f.retired && liveLessons.has(f.lesson))
-  const screens = pages(lessons, flaws.length > 0)
+  const screens = pages(lessons)
   const index = Math.max(0, screens.findIndex((p) => p.id === place))
   const current: Page | undefined = screens[index]
   /** Shows a screen, then brings it (or one of its sections) into view. */
@@ -91,7 +88,7 @@ export function App({ bundle, store, extras = {} }: { bundle: ContentBundle; sto
 
   return (
     <div className="layout">
-    <Contents lessons={lessons} sectionsOf={sectionsOf} hasFlaws={flaws.length > 0} current={current} onGo={go} />
+    <Contents lessons={lessons} sectionsOf={sectionsOf} current={current} onGo={go} />
     <main>
       <header>
         <h1>Reason Room</h1>
@@ -114,28 +111,8 @@ export function App({ bundle, store, extras = {} }: { bundle: ContentBundle; sto
       {/* Every lesson stays mounted and only the current one is shown, so a
           half-written answer or open feedback survives moving around. */}
       {lessons.map((lesson) => (
-        <LessonView key={lesson.id} lesson={lesson} sections={sectionsOf.get(lesson.id)!} shown={current?.id === lesson.id} latest={latest} progress={progress} onAnswer={answer} onWriting={saveWriting} release={bundle.content_release} extras={extras} />
+        <LessonView key={lesson.id} lesson={lesson} sections={sectionsOf.get(lesson.id)!} shown={current?.id === lesson.id} latest={latest} flaws={bundle.flaws} progress={progress} onAnswer={answer} onWriting={saveWriting} release={bundle.content_release} extras={extras} />
       ))}
-      {flaws.length > 0 && (
-        <section id={FLAWS_ID} tabIndex={-1} hidden={current?.id !== FLAWS_ID}>
-          <h2>Spot the flaw</h2>
-          <ul className="flaw-index">
-            {flawIndex(lessons, flaws).map((g) => (
-              <li key={g.lessonId}>
-                {g.title}
-                <ul>
-                  {g.items.map((i) => (
-                    <li key={i.id}>{i.label}</li>
-                  ))}
-                </ul>
-              </li>
-            ))}
-          </ul>
-          {flaws.map((f) => (
-            <Choice key={f.id} item={f} prompt={f.argument} chosen={latest.get(f.id)?.chose} onAnswer={answer} />
-          ))}
-        </section>
-      )}
       {screens.length === 0 ? <p className="note">No lessons yet.</p> : <PrevNext screens={screens} index={index} onGo={go} />}
     </main>
     </div>
@@ -164,11 +141,10 @@ function rememberPlace(id: string) {
 function Contents(props: {
   lessons: Lesson[]
   sectionsOf: Map<string, Section[]>
-  hasFlaws: boolean
   current?: Page
   onGo: (pageId: string, sectionId?: string) => void
 }) {
-  const { lessons, sectionsOf, hasFlaws, current, onGo } = props
+  const { lessons, sectionsOf, current, onGo } = props
   return (
     <nav className="toc" aria-label="Contents">
       <p className="toc-title">Contents</p>
@@ -192,13 +168,6 @@ function Contents(props: {
             </li>
           )
         })}
-        {hasFlaws && (
-          <li>
-            <button type="button" className="toc-link" aria-current={current?.id === FLAWS_ID ? 'page' : undefined} onClick={() => onGo(FLAWS_ID)}>
-              Spot the flaw
-            </button>
-          </li>
-        )}
       </ol>
     </nav>
   )
@@ -231,6 +200,7 @@ function LessonView(props: {
   sections: Section[]
   shown: boolean
   latest: Map<string, { chose: string }>
+  flaws: FlawItem[]
   progress: Progress
   onAnswer: (item: Answerable, optionId: string) => void
   onWriting: (w: SavedWriting) => Promise<void>
@@ -269,6 +239,14 @@ function LessonView(props: {
             lesson.writing.filter((t) => !t.retired).map((t) => (
               <Writing key={t.id} task={t} saved={latestWriting(props.progress, t)} onSave={props.onWriting} release={props.release} aiFeedback={props.extras.aiFeedback} />
             ))}
+          {s.kind === 'flaws' && (
+            <>
+              <h2>Spot the flaw</h2>
+              {props.flaws.filter((f) => !f.retired && f.lesson === lesson.id).map((f) => (
+                <Choice key={f.id} item={f} prompt={f.argument} chosen={props.latest.get(f.id)?.chose} onAnswer={props.onAnswer} />
+              ))}
+            </>
+          )}
         </div>
       ))}
       <ReadInBookBox refs={lesson.read_in_book} />

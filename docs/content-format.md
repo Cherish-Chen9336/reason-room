@@ -160,6 +160,9 @@ writing:
 
 ## Spot-the-flaw file
 
+Each item belongs to one lesson (its `lesson` field) and appears at the end of
+that lesson, after the writing task. There is no separate screen.
+
 ```yaml
 - id: f-u1-001
   version: 1

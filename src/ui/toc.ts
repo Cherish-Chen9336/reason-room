@@ -1,9 +1,9 @@
 // The page shows one lesson at a time. This file lists the screens in order
 // and splits each lesson into the sections the contents list links to.
 
-import type { Lesson } from '../content/types.ts'
+import type { FlawItem, Lesson } from '../content/types.ts'
 
-export type SectionKind = 'text' | 'quiz' | 'writing'
+export type SectionKind = 'text' | 'quiz' | 'writing' | 'flaws'
 
 export interface Section {
   /** Unique across the page, e.g. "u1-01-the-swap-test". */
@@ -14,13 +14,11 @@ export interface Section {
   markdown?: string
 }
 
-/** One screen: a whole lesson, or "Spot the flaw". */
+/** One screen: a whole lesson. */
 export interface Page {
   id: string
   label: string
 }
-
-export const FLAWS_ID = 'spot-the-flaw'
 
 /** Turns heading text into a safe id part: "The swap test" → "the-swap-test". */
 export function slug(text: string): string {
@@ -67,13 +65,14 @@ export function splitBody(lessonId: string, body: string): Section[] {
 
 /**
  * One lesson's sections in reading order: its text sections, then Quiz and
- * Writing task. Ids are made unique, so two headings with the same words, or a
+ * Writing task, then Spot the flaw when the lesson has live flaw items. Ids are made unique, so two headings with the same words, or a
  * heading called "Quiz", never share an id.
  */
-export function lessonSections(lesson: Lesson): Section[] {
+export function lessonSections(lesson: Lesson, flaws: FlawItem[] = []): Section[] {
   const out = splitBody(lesson.id, lesson.body)
   if (lesson.quiz.some((q) => !q.retired)) out.push({ id: `${lesson.id}-quiz`, label: 'Quiz', kind: 'quiz' })
   if (lesson.writing.some((w) => !w.retired)) out.push({ id: `${lesson.id}-writing`, label: 'Writing task', kind: 'writing' })
+  if (flaws.some((f) => !f.retired && f.lesson === lesson.id)) out.push({ id: `${lesson.id}-spot-the-flaw`, label: 'Spot the flaw', kind: 'flaws' })
   const seen = new Set<string>()
   return out.map((s) => {
     let id = s.id
@@ -83,9 +82,7 @@ export function lessonSections(lesson: Lesson): Section[] {
   })
 }
 
-/** The screens in reading order, ending with "Spot the flaw" when there are flaw items. */
-export function pages(lessons: Lesson[], hasFlaws: boolean): Page[] {
-  const out: Page[] = lessons.map((l) => ({ id: l.id, label: l.title }))
-  if (hasFlaws) out.push({ id: FLAWS_ID, label: 'Spot the flaw' })
-  return out
+/** The screens in reading order: one per lesson. */
+export function pages(lessons: Lesson[]): Page[] {
+  return lessons.map((l) => ({ id: l.id, label: l.title }))
 }
