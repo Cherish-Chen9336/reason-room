@@ -106,7 +106,12 @@ entry needs all five fields:
 - `pages`: text, such as `"4–14"`.
 - `note`: plain English, 30 words or fewer. It says what to look for on those
   pages, in the course's own words. It never quotes or closely paraphrases the
-  book, and it has no quotation marks.
+  book, and it has no quotation marks. Single quotes count too: a note is
+  rejected when an opening single quote (at the start or after a space, bracket,
+  or dash, and directly before a letter) is followed later by a closing one
+  (after a non-space character, and before a space, punctuation, or the end).
+  Apostrophes (don't, author's, '90s) are fine. Accepted limit: a closing quote
+  glued to a letter, such as ‘idea’s, is not caught.
 
 The repo is public, so this field points to pages and never holds book text.
 

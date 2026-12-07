@@ -18,13 +18,18 @@ const HTML_TAG = /<\/?[a-z][^>]*>/i
 const QUOTE_MARK = /["\u201C\u201D\u201E\u201F\u00AB\u00BB]/
 
 /**
- * Paired single quotation marks: straight ('like this') or curly (\u2018like this\u2019).
- * A straight quote only counts as an opening mark when it is not inside a word,
- * so apostrophes (author's, don't, the dogs' bowls) are still allowed.
- * A closing quote must not be followed by a letter, so an apostrophe inside the
- * quoted words (like 'don't skip this') does not end the quote early.
+ * Paired single quotation marks, straight (') or curly (\u2018 \u2019).
+ * Opening mark: a quote at the start of the text, or after whitespace, an opening
+ * bracket, or a dash, and directly followed by a letter (so '90s is not one).
+ * Closing mark: a quote that follows a non-space character and is followed by the
+ * end of the text, whitespace, or punctuation (not a letter or digit). So the
+ * apostrophe in don't or today's is never a closing mark.
+ * A note is rejected when an opening mark is followed later by a closing mark,
+ * across line breaks too. Known limit: a closing quote glued to a letter, as in
+ * \u2018idea\u2019s, is not caught.
  */
-const SINGLE_QUOTED = /(?<![\p{L}\p{N}])'.+?'(?![\p{L}\p{N}])|\u2018.+?\u2019(?![\p{L}\p{N}])/u
+const SINGLE_QUOTED =
+  /(?:^|(?<=[\s([{\u2013\u2014-]))['\u2018\u2019](?=\p{L})[\s\S]*?(?<=\S)['\u2018\u2019](?![\p{L}\p{N}])/u
 
 /** The longest `read_in_book` note, in words. */
 export const MAX_NOTE_WORDS = 30

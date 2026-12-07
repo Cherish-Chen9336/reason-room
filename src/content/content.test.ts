@@ -70,12 +70,17 @@ describe('the validator catches', () => {
       expect(check((r) => (r.note = "Look for 'don't skip this'."))).toMatch(/quotation marks/)
       expect(check((r) => (r.note = 'Look for \u2018don\u2019t skip this\u2019.'))).toMatch(/quotation marks/)
       expect(check((r) => (r.note = "Look for 'don't skip this'"))).toMatch(/quotation marks/)
+      expect(check((r) => (r.note = "Look for 'the\nidea'."))).toMatch(/quotation marks/)
+    })
+    it('accepted limit: a closing quote glued to a letter is not caught', () => {
+      expect(check((r) => (r.note = 'Compare \u2018idea\u2019s meaning.'))).toBe('')
     })
     it('apostrophes in a note are allowed', () => {
       expect(check((r) => (r.note = "Don't skip the author's idea or the dogs' bowls."))).toBe('')
       expect(check((r) => (r.note = 'Don\u2019t skip the author\u2019s idea.'))).toBe('')
       expect(check((r) => (r.note = "Read the author's claim."))).toBe('')
       expect(check((r) => (r.note = "Don't stop here."))).toBe('')
+      expect(check((r) => (r.note = "Study '90s music and today's artists' influences."))).toBe('')
     })
     it('HTML in pages', () => {
       expect(check((r) => (r.pages = '<script>alert(1)</script>'))).toMatch(/pages contains an HTML tag/)
