@@ -7,6 +7,7 @@ import { ReadInBookBox } from './ReadInBook.tsx'
 import type { Answerable, ContentBundle, Lesson, WritingTask } from '../content/types.ts'
 import { emptyProgress, indexItems, latestCurrent, latestWriting, MAX_WRITING_CHARS, mergeProgress, recordAnswer, type Progress, type SavedWriting } from '../progress/model.ts'
 import { toProgress, type NewRecords, type ProgressStore } from '../progress/store.ts'
+import { flawIndex } from './flawIndex.ts'
 import { FLAWS_ID, lessonSections, pages, type Page, type Section } from './toc.ts'
 
 export interface Extras {
@@ -118,6 +119,18 @@ export function App({ bundle, store, extras = {} }: { bundle: ContentBundle; sto
       {flaws.length > 0 && (
         <section id={FLAWS_ID} tabIndex={-1} hidden={current?.id !== FLAWS_ID}>
           <h2>Spot the flaw</h2>
+          <ul className="flaw-index">
+            {flawIndex(lessons, flaws).map((g) => (
+              <li key={g.lessonId}>
+                {g.title}
+                <ul>
+                  {g.items.map((i) => (
+                    <li key={i.id}>{i.label}</li>
+                  ))}
+                </ul>
+              </li>
+            ))}
+          </ul>
           {flaws.map((f) => (
             <Choice key={f.id} item={f} prompt={f.argument} chosen={latest.get(f.id)?.chose} onAnswer={answer} />
           ))}
