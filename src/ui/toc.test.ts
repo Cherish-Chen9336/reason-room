@@ -1,7 +1,8 @@
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { loadContent } from '../../scripts/content-lib.ts'
-import { lessonSections, pages, slug, splitBody } from './toc.ts'
+import type { FlawItem } from '../content/types.ts'
+import { flawsFor, lessonSections, pages, slug, splitBody } from './toc.ts'
 
 const real = loadContent(join(import.meta.dirname, '..', '..', 'content'))
 
@@ -80,6 +81,26 @@ describe('sections', () => {
     expect(lessonSections(lesson, []).some((s) => s.kind === 'flaws')).toBe(false)
     const retired = real.flaws.map((f) => ({ ...f, retired: true }))
     expect(lessonSections(lesson, retired).some((s) => s.kind === 'flaws')).toBe(false)
+  })
+
+  it('gives each lesson only its own live flaw items', () => {
+    const [a, b] = real.lessons
+    const item = (id: string, lesson: string, retired = false) => ({ ...real.flaws[0], id, lesson, retired }) as FlawItem
+    const flaws = [item('f-a1', a.id), item('f-b1', b.id), item('f-a2', a.id), item('f-a3', a.id, true), item('f-b2', b.id, true)]
+    expect(flawsFor(a, flaws).map((f) => f.id)).toEqual(['f-a1', 'f-a2'])
+    expect(flawsFor(b, flaws).map((f) => f.id)).toEqual(['f-b1'])
+    expect(flawsFor(a, [item('f-a3', a.id, true)])).toEqual([])
+  })
+
+  it('shows no Spot the flaw section for a lesson with no live items, and puts it last otherwise', () => {
+    const [a, b] = real.lessons
+    const item = (id: string, lesson: string) => ({ ...real.flaws[0], id, lesson, retired: false }) as FlawItem
+    const flaws = [item('f-a1', a.id)]
+    expect(lessonSections(b, flaws).some((s) => s.kind === 'flaws')).toBe(false)
+    const kinds = lessonSections(a, flaws).map((s) => s.kind)
+    expect(kinds.filter((k) => k === 'flaws')).toHaveLength(1)
+    expect(kinds.at(-1)).toBe('flaws')
+    expect(kinds.slice(-3)).toEqual(['quiz', 'writing', 'flaws'])
   })
 
   it('makes one screen per lesson', () => {

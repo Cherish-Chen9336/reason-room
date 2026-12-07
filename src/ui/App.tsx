@@ -7,7 +7,7 @@ import { ReadInBookBox } from './ReadInBook.tsx'
 import type { Answerable, ContentBundle, FlawItem, Lesson, WritingTask } from '../content/types.ts'
 import { emptyProgress, indexItems, latestCurrent, latestWriting, MAX_WRITING_CHARS, mergeProgress, recordAnswer, type Progress, type SavedWriting } from '../progress/model.ts'
 import { toProgress, type NewRecords, type ProgressStore } from '../progress/store.ts'
-import { lessonSections, pages, type Page, type Section } from './toc.ts'
+import { flawsFor, lessonSections, pages, type Page, type Section } from './toc.ts'
 
 export interface Extras {
   /** Private page only: AI feedback on a writing answer. */
@@ -242,7 +242,7 @@ function LessonView(props: {
           {s.kind === 'flaws' && (
             <>
               <h2>Spot the flaw</h2>
-              {props.flaws.filter((f) => !f.retired && f.lesson === lesson.id).map((f) => (
+              {flawsFor(lesson, props.flaws).map((f) => (
                 <Choice key={f.id} item={f} prompt={f.argument} chosen={props.latest.get(f.id)?.chose} onAnswer={props.onAnswer} />
               ))}
             </>

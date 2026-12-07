@@ -63,6 +63,11 @@ export function splitBody(lessonId: string, body: string): Section[] {
   })
 }
 
+/** The live (not retired) flaw items that belong to this lesson. */
+export function flawsFor(lesson: Lesson, flaws: FlawItem[]): FlawItem[] {
+  return flaws.filter((f) => !f.retired && f.lesson === lesson.id)
+}
+
 /**
  * One lesson's sections in reading order: its text sections, then Quiz and
  * Writing task, then Spot the flaw when the lesson has live flaw items. Ids are made unique, so two headings with the same words, or a
@@ -72,7 +77,7 @@ export function lessonSections(lesson: Lesson, flaws: FlawItem[] = []): Section[
   const out = splitBody(lesson.id, lesson.body)
   if (lesson.quiz.some((q) => !q.retired)) out.push({ id: `${lesson.id}-quiz`, label: 'Quiz', kind: 'quiz' })
   if (lesson.writing.some((w) => !w.retired)) out.push({ id: `${lesson.id}-writing`, label: 'Writing task', kind: 'writing' })
-  if (flaws.some((f) => !f.retired && f.lesson === lesson.id)) out.push({ id: `${lesson.id}-spot-the-flaw`, label: 'Spot the flaw', kind: 'flaws' })
+  if (flawsFor(lesson, flaws).length > 0) out.push({ id: `${lesson.id}-spot-the-flaw`, label: 'Spot the flaw', kind: 'flaws' })
   const seen = new Set<string>()
   return out.map((s) => {
     let id = s.id
