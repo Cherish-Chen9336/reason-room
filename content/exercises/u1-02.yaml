@@ -1,0 +1,70 @@
+lesson: u1-02
+quiz:
+  - id: u1-02-q1
+    version: 1
+    difficulty: 1
+    prompt: You have a strong gut feeling about a choice. What is the best way to treat it?
+    options:
+      - id: u1-02-q1-a
+        text: As a place to start. Look for the reasons behind it before you decide.
+        correct: true
+        why: A gut feeling can be right or wrong, and from the inside both feel the same. The reasons are what you can check.
+      - id: u1-02-q1-b
+        text: As proof, because it came so fast.
+        why: Speed doesn't make a feeling correct. Fast feelings can come from mood or habit as well as from experience.
+      - id: u1-02-q1-c
+        text: As something to ignore, because feelings are never useful.
+        why: A feeling can come from real experience. The point is to look for its reasons, not to throw it away.
+  - id: u1-02-q2
+    version: 1
+    difficulty: 2
+    prompt: A colleague says, "My gut has been right about every supplier I have ever picked." What is the best reply?
+    options:
+      - id: u1-02-q2-a
+        text: Ask whether they also remember the times it was wrong. We tend to remember the hits and forget the misses.
+        correct: true
+        why: If you forget the misses, your feeling looks more reliable than it is. A written list of past choices would give a fairer picture.
+      - id: u1-02-q2-b
+        text: Agree, because a person who is always right has a reliable gut.
+        why: The claim "always right" may come from selective memory. It has not been checked.
+      - id: u1-02-q2-c
+        text: Say that gut feelings are always wrong.
+        why: That is too strong. Some feelings are right. The problem is that we can't easily tell which ones.
+  - id: u1-02-q3
+    version: 1
+    difficulty: 3
+    prompt: You prefer a restaurant for the team dinner and say, "It just feels right." You use the second question of the pause. What do you ask?
+    options:
+      - id: u1-02-q3-a
+        text: Would I choose it again if a person I trust less gave me the same facts about it?
+        correct: true
+        why: This tests whether the facts or your feeling about the source is steering you. If your answer changes, the feeling is doing some of the work.
+      - id: u1-02-q3-b
+        text: How strong is my feeling on a scale from one to ten?
+        why: Strength of feeling is not a reason. A strong feeling can still be wrong.
+      - id: u1-02-q3-c
+        text: How quickly did I decide?
+        why: Speed tells you the feeling was fast, not whether it is reliable.
+writing:
+  - id: u1-02-w1
+    version: 1
+    task: |
+      A teammate writes: "We should hire the second candidate. I have a good
+      feeling about her."
+
+      Rewrite the sentence so it gives a reason someone else could check or
+      weigh, and ends with one small step to test it. Write two to four
+      sentences. Invent any details you need. This is practice.
+    model_answer: |
+      "I have a good feeling about the second candidate. When I tried to name
+      a reason, I remembered that she explained her last project step by step.
+      That matters for this role, so let's give both candidates the same
+      short planning task and compare the results before we decide."
+    checklist:
+      - Does it name a reason that is more than the feeling itself?
+      - Is the reason something someone else could check or weigh?
+      - Does it end with one small step to test the choice?
+    hints:
+      - 'Ask: if the good feeling were gone, what would I say about this person?'
+      - 'Look for a fact tied to the job, such as past work, a skill, or a result.'
+      - 'Try this start: "I feel ___. A reason I can point to is ___. To check it, we could ___."'

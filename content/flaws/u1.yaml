@@ -76,3 +76,44 @@
     - id: f-u1-004-c
       text: It judges a whole culture from one example.
       why: The speaker says "many teams", not "all", and then checks what this one team does.
+- id: f-u1-005
+  version: 1
+  lesson: u1-02
+  setting: interview
+  difficulty: 1
+  argument: |
+    "We should hire the second candidate. I can't point to anything in her
+    answers, but my gut tells me she is the right person, and my gut is
+    usually right."
+  options:
+    - id: f-u1-005-a
+      text: It treats a strong feeling as if it were a reason.
+      correct: true
+      why: No reason is given, only the feeling. "Usually right" may also come from remembering the hits and forgetting the misses.
+    - id: f-u1-005-b
+      text: "No flaw: an experienced person's instinct is enough."
+      why: Experience may sit behind a feeling, but the speaker names none, and no check is offered.
+    - id: f-u1-005-c
+      text: It attacks the other candidates instead of the idea.
+      why: Nobody is attacked. The problem is that a feeling stands in for reasons.
+- id: f-u1-006
+  version: 1
+  lesson: u1-02
+  setting: work
+  difficulty: 2
+  argument: |
+    "I felt uneasy about the new supplier right away. I paused and asked myself
+    why. Two of their sample parts arrived late, and their reviews mention
+    missed deadlines. So before we sign, let's ask them for their delivery
+    record for the last year."
+  options:
+    - id: f-u1-006-a
+      text: "No flaw: the speaker finds reasons behind the feeling and plans a check."
+      correct: true
+      why: The feeling is used as a starting point. The speaker names facts that can be checked and asks for more evidence before deciding.
+    - id: f-u1-006-b
+      text: It treats a strong feeling as if it were a reason.
+      why: The speaker doesn't stop at the feeling. They give two facts and propose to check them.
+    - id: f-u1-006-c
+      text: It judges the whole supplier from one example.
+      why: The speaker cites two late parts and reviews, then asks for a full year of records before signing.
