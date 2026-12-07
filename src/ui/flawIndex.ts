@@ -10,11 +10,15 @@ export interface FlawIndexGroup {
 
 const WORDS = 8
 
+// Quotation marks (straight or curly, single or double, guillemets) at the start or end of a word.
+// Apostrophes inside a word (don't, author's) are not at an edge, so they stay.
+const EDGE_QUOTES = /^["'“”‘’«»„‟`]+|["'“”‘’«»„‟`]+$/g
+
 /** The first 8 words of an argument as plain text: quotation marks and line breaks removed, "…" added if cut. */
 export function flawLabel(argument: string): string {
   const words = argument
-    .replace(/["'“”‘’«»„‟`]/g, (m) => (m === "'" || m === '’' ? m : ''))
     .split(/\s+/)
+    .map((w) => w.replace(EDGE_QUOTES, ''))
     .filter((w) => w !== '')
   const cut = words.length > WORDS
   return words.slice(0, WORDS).join(' ') + (cut ? '…' : '')

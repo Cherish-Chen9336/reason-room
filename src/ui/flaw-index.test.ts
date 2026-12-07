@@ -36,6 +36,18 @@ describe('flawLabel', () => {
     expect(flawLabel('He said "trust me" and “left” now')).toBe('He said trust me and left now')
   })
 
+  it('removes straight single quotation marks', () => {
+    expect(flawLabel("He said 'Trust me' today")).toBe('He said Trust me today')
+  })
+
+  it('removes curly single quotation marks', () => {
+    expect(flawLabel('He said ‘Trust me’ today')).toBe('He said Trust me today')
+  })
+
+  it('keeps apostrophes inside words', () => {
+    expect(flawLabel("Don't trust the author's word")).toBe("Don't trust the author's word")
+  })
+
   it('works with a two-line argument', () => {
     expect(flawLabel('First line here\nsecond line goes on and on')).toBe('First line here second line goes on and…')
   })
