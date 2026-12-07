@@ -48,6 +48,26 @@ describe('flawLabel', () => {
     expect(flawLabel("Don't trust the author's word")).toBe("Don't trust the author's word")
   })
 
+  it('keeps a plural possessive apostrophe', () => {
+    expect(flawLabel("the authors' view")).toBe("the authors' view")
+    expect(flawLabel('the dogs’ bowls')).toBe('the dogs’ bowls')
+  })
+
+  it('still strips quotes around a quoted phrase', () => {
+    expect(flawLabel("'Trust me'")).toBe('Trust me')
+    expect(flawLabel("'dogs' bark")).toBe('dogs bark')
+  })
+
+  it("keeps apostrophes in don't and author's", () => {
+    expect(flawLabel("don't")).toBe("don't")
+    expect(flawLabel("author's")).toBe("author's")
+  })
+
+  it('removes a word that is only an apostrophe', () => {
+    expect(flawLabel("one ' two")).toBe('one two')
+    expect(flawLabel("'")).toBe('')
+  })
+
   it('works with a two-line argument', () => {
     expect(flawLabel('First line here\nsecond line goes on and on')).toBe('First line here second line goes on and…')
   })
