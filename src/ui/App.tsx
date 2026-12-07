@@ -3,6 +3,7 @@
 
 import { useEffect, useMemo, useState } from 'react'
 import Markdown from 'react-markdown'
+import { ReadInBookBox } from './ReadInBook.tsx'
 import type { Answerable, ContentBundle, Lesson, WritingTask } from '../content/types.ts'
 import { emptyProgress, indexItems, latestCurrent, latestWriting, MAX_WRITING_CHARS, mergeProgress, recordAnswer, type Progress, type SavedWriting } from '../progress/model.ts'
 import { toProgress, type NewRecords, type ProgressStore } from '../progress/store.ts'
@@ -257,6 +258,7 @@ function LessonView(props: {
             ))}
         </div>
       ))}
+      <ReadInBookBox refs={lesson.read_in_book} />
     </article>
   )
 }

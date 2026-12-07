@@ -14,6 +14,12 @@ export const ID_PATTERNS = {
 /** Raw HTML tags are not allowed anywhere in content (it is shown as plain Markdown). */
 const HTML_TAG = /<\/?[a-z][^>]*>/i
 
+/** Quotation marks of any common kind (straight, curly, angle). Apostrophes are allowed. */
+const QUOTE_MARK = /["\u201C\u201D\u201E\u201F\u00AB\u00BB]/
+
+/** The longest `read_in_book` note, in words. */
+export const MAX_NOTE_WORDS = 30
+
 const SETTINGS = new Set(['work', 'interview', 'daily', 'news'])
 
 /**
@@ -137,6 +143,26 @@ export function validate(bundle: ContentBundle, opts: ValidateOptions = {}): str
           errors.push(`${where}: ${ref.book} has no chapter ${ref.chapter}`)
         }
       }
+    }
+    if (isList(lesson.read_in_book, `${where} read_in_book`, true)) {
+      lesson.read_in_book.forEach((ref, i) => {
+        const w = `${where} read_in_book ${i + 1}`
+        const book = Object.hasOwn(BOOKS, ref?.book) ? BOOKS[ref.book] : undefined
+        if (!book) errors.push(`${w}: unknown book "${ref?.book}"`)
+        else {
+          if (ref.edition !== book.edition) errors.push(`${w}: ${ref.book} must be edition ${book.edition}`)
+          if (!Number.isInteger(ref.chapter) || ref.chapter < 1 || ref.chapter > book.chapters) {
+            errors.push(`${w}: ${ref.book} has no chapter ${ref.chapter}`)
+          }
+        }
+        if (typeof ref?.pages !== 'string' || ref.pages.trim() === '') errors.push(`${w}: pages is missing (write it as text, like "4–14")`)
+        checkText(ref?.note, `${w} note`)
+        if (typeof ref?.note === 'string' && ref.note.trim() !== '') {
+          const words = ref.note.trim().split(/\s+/).length
+          if (words > MAX_NOTE_WORDS) errors.push(`${w}: note has ${words} words; the limit is ${MAX_NOTE_WORDS}`)
+          if (QUOTE_MARK.test(ref.note)) errors.push(`${w}: note must not contain quotation marks (never quote the book)`)
+        }
+      })
     }
     if (isList(lesson.key_terms, `${where} key_terms`)) {
       for (const t of lesson.key_terms) {

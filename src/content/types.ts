@@ -18,6 +18,16 @@ export interface SourceRef {
   pages?: string
 }
 
+/** A place in the owner's own copy of a book to read. Never holds book text. */
+export interface ReadInBook {
+  book: BookId
+  edition: number
+  chapter: number
+  pages: string
+  /** Plain-English hint, 30 words or fewer, no quotation marks. */
+  note: string
+}
+
 export interface KeyTerm {
   term: string
   meaning: string
@@ -71,6 +81,8 @@ export interface Lesson {
   minutes: number
   skill: string
   based_on: SourceRef[]
+  /** Optional page pointers shown in a "Read in the book" box. */
+  read_in_book?: ReadInBook[]
   key_terms: KeyTerm[]
   /** Lesson text in Markdown (no HTML). */
   body: string

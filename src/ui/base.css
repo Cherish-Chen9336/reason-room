@@ -83,7 +83,7 @@ main {
   .toc ul { display: block; }
   .layout main { margin: 0; }
 }
-article, section { border-top: 1px solid var(--line); margin-top: 2rem; padding-top: 1rem; }
+article, section, .read-in-book { border-top: 1px solid var(--line); margin-top: 2rem; padding-top: 1rem; }
 .note { color: var(--muted); font-size: 0.9rem; }
 .problem { color: var(--wrong); }
 .choice { border: 1px solid var(--line); border-radius: 8px; margin: 1rem 0; padding: 0.5rem 1rem 1rem; }
@@ -102,3 +102,5 @@ button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px
 .feedback { border-left: 3px solid var(--right); padding-left: 1rem; margin-top: 1rem; }
 dt { font-weight: 600; }
 dd { margin: 0 0 0.5rem; }
+
+.read-in-book ul { padding-left: 1.25rem; }

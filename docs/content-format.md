@@ -80,6 +80,12 @@ based_on:                    # private-to-reviewers source map, ideas only
     edition: 9
     chapter: 3
     pages: "32–46"
+read_in_book:                # optional: where to read in your own copy
+  - book: beyond-feelings
+    edition: 9
+    chapter: 3
+    pages: "32–46"
+    note: Look for how the author tells a fact from an opinion.
 key_terms:
   - term: fact
     meaning: Something that can be checked and is the case whether we like it or not.
@@ -91,6 +97,18 @@ key_terms:
 ## Worked example
 …one example solved step by step…
 ```
+
+**`read_in_book` (optional)** lists places in the learner's own copy of a book.
+The apps show it as a "Read in the book" box at the end of the lesson. Each
+entry needs all five fields:
+
+- `book`, `edition`, `chapter`: the same checks as `based_on`.
+- `pages`: text, such as `"4–14"`.
+- `note`: plain English, 30 words or fewer. It says what to look for on those
+  pages, in the course's own words. It never quotes or closely paraphrases the
+  book, and it has no quotation marks.
+
+The repo is public, so this field points to pages and never holds book text.
 
 ## Exercise file
 
@@ -182,6 +200,8 @@ learner learns to judge, not to hunt for a flaw every time.
   a `why`.
 - Every link (`lesson`, `unit`) points to a real item.
 - `based_on` names a known book, edition, and chapter.
+- Each `read_in_book` entry has a known book, its edition, a real chapter,
+  `pages`, and a `note` of 30 words or fewer with no quotation marks.
 - Text is rendered as plain Markdown. No HTML or scripts are allowed in content.
 
 ## Human review (per lesson, recorded in `docs/reviews/`)

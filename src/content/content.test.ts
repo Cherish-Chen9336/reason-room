@@ -34,6 +34,42 @@ describe('real content', () => {
 describe('the validator catches', () => {
   const firstQuestion = (b: ContentBundle) => b.lessons[0].quiz[0]
 
+
+  describe('read_in_book', () => {
+    const ref = () => ({ book: 'beyond-feelings' as const, edition: 9, chapter: 1, pages: '4–14', note: 'Look for one idea.' })
+    const check = (change: (r: Record<string, unknown>) => void) => {
+      const b = copy()
+      const r: Record<string, unknown> = { ...ref() }
+      change(r)
+      b.lessons[0].read_in_book = [r as unknown as ReturnType<typeof ref>]
+      return validate(b).join('\n')
+    }
+
+    it('accepts a good pointer', () => {
+      expect(check(() => {})).toBe('')
+    })
+    it('an unknown book', () => expect(check((r) => (r.book = 'toString'))).toMatch(/read_in_book 1: unknown book/))
+    it('a missing field', () => {
+      expect(check((r) => delete r.pages)).toMatch(/pages is missing/)
+      expect(check((r) => delete r.note)).toMatch(/note: text is missing/)
+      expect(check((r) => delete r.edition)).toMatch(/must be edition 9/)
+      expect(check((r) => delete r.chapter)).toMatch(/has no chapter/)
+    })
+    it('a note over 30 words', () => {
+      expect(check((r) => (r.note = Array(31).fill('word').join(' ')))).toMatch(/31 words/)
+      expect(check((r) => (r.note = Array(30).fill('word').join(' ')))).toBe('')
+    })
+    it('quotation marks in a note', () => {
+      expect(check((r) => (r.note = 'Look for "the idea".'))).toMatch(/quotation marks/)
+      expect(check((r) => (r.note = 'Look for \u201Cthe idea\u201D.'))).toMatch(/quotation marks/)
+      expect(check((r) => (r.note = "Look at the author's idea."))).toBe('')
+    })
+    it('a list that is not a list', () => {
+      const b = copy()
+      ;(b.lessons[0] as unknown as Record<string, unknown>).read_in_book = 'x'
+      expect(validate(b).join('\n')).toMatch(/read_in_book must be a list/)
+    })
+  })
   it('two correct options', () => {
     const b = copy()
     firstQuestion(b).options.forEach((o) => (o.correct = true))

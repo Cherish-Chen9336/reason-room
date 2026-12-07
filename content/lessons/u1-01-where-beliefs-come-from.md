@@ -10,6 +10,12 @@ based_on:
     edition: 9
     chapter: 1
     pages: "4–14"
+read_in_book:
+  - book: beyond-feelings
+    edition: 9
+    chapter: 1
+    pages: "4–14"
+    note: Look for how a person's surroundings shape what they believe, and how the author asks you to examine your own views.
 key_terms:
   - term: first reaction
     meaning: The view you have before you think about it. It is a starting point, not a conclusion.

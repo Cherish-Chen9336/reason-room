@@ -293,3 +293,17 @@ to the lesson (not the page top, which on phones showed only the contents),
 unique, an empty course shows "No lessons yet.", unused fields are removed, and
 sections are worked out once. Details in
 `.cc-suite/audits/audit-20261116-nav-findings.md`.
+
+## 2026-12-07: Page pointers instead of book quotes
+
+The owner chose "page pointers" for how lessons use the books. A lesson may
+have an optional `read_in_book` list. Each entry gives the book, edition,
+chapter, pages, and a short note (30 words or fewer) on what to look for. The
+apps show it as a "Read in the book" box at the end of the lesson.
+
+Why: this repo is public, and the books are copyrighted. So lessons point to
+pages in the owner's own copy and never quote the book. The validator enforces
+the limits: a known book, all fields present, a note of 30 words or fewer, and
+no quotation marks in the note. It can't judge close paraphrase, so the
+per-lesson originality review still covers the notes. Added to u1-01 and u1-05
+first, using the pages those lessons already cite.

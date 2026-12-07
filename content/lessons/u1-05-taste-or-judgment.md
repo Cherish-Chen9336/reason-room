@@ -10,6 +10,12 @@ based_on:
     edition: 9
     chapter: 5
     pages: "59–61"
+read_in_book:
+  - book: beyond-feelings
+    edition: 9
+    chapter: 5
+    pages: "59–61"
+    note: Look for how the author treats the claim that everyone is entitled to an opinion, and what follows from it.
 key_terms:
   - term: taste
     meaning: A personal like or dislike. There is nothing to prove, so there is nothing to argue about.
