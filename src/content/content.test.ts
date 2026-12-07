@@ -64,6 +64,17 @@ describe('the validator catches', () => {
       expect(check((r) => (r.note = 'Look for \u201Cthe idea\u201D.'))).toMatch(/quotation marks/)
       expect(check((r) => (r.note = "Look at the author's idea."))).toBe('')
     })
+    it('single quotation marks in a note', () => {
+      expect(check((r) => (r.note = "Look for 'the idea'."))).toMatch(/quotation marks/)
+      expect(check((r) => (r.note = 'Look for \u2018the idea\u2019.'))).toMatch(/quotation marks/)
+    })
+    it('apostrophes in a note are allowed', () => {
+      expect(check((r) => (r.note = "Don't skip the author's idea or the dogs' bowls."))).toBe('')
+      expect(check((r) => (r.note = 'Don\u2019t skip the author\u2019s idea.'))).toBe('')
+    })
+    it('HTML in pages', () => {
+      expect(check((r) => (r.pages = '<script>alert(1)</script>'))).toMatch(/pages contains an HTML tag/)
+    })
     it('a list that is not a list', () => {
       const b = copy()
       ;(b.lessons[0] as unknown as Record<string, unknown>).read_in_book = 'x'

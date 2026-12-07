@@ -17,6 +17,13 @@ const HTML_TAG = /<\/?[a-z][^>]*>/i
 /** Quotation marks of any common kind (straight, curly, angle). Apostrophes are allowed. */
 const QUOTE_MARK = /["\u201C\u201D\u201E\u201F\u00AB\u00BB]/
 
+/**
+ * Paired single quotation marks: straight ('like this') or curly (\u2018like this\u2019).
+ * A straight quote only counts as an opening mark when it is not inside a word,
+ * so apostrophes (author's, don't, the dogs' bowls) are still allowed.
+ */
+const SINGLE_QUOTED = /(?<![\p{L}\p{N}])'[^']+'(?![\p{L}\p{N}])|\u2018[^\u2018\u2019]+\u2019/u
+
 /** The longest `read_in_book` note, in words. */
 export const MAX_NOTE_WORDS = 30
 
@@ -156,11 +163,12 @@ export function validate(bundle: ContentBundle, opts: ValidateOptions = {}): str
           }
         }
         if (typeof ref?.pages !== 'string' || ref.pages.trim() === '') errors.push(`${w}: pages is missing (write it as text, like "4–14")`)
+        else if (HTML_TAG.test(ref.pages)) errors.push(`${w}: pages contains an HTML tag`)
         checkText(ref?.note, `${w} note`)
         if (typeof ref?.note === 'string' && ref.note.trim() !== '') {
           const words = ref.note.trim().split(/\s+/).length
           if (words > MAX_NOTE_WORDS) errors.push(`${w}: note has ${words} words; the limit is ${MAX_NOTE_WORDS}`)
-          if (QUOTE_MARK.test(ref.note)) errors.push(`${w}: note must not contain quotation marks (never quote the book)`)
+          if (QUOTE_MARK.test(ref.note) || SINGLE_QUOTED.test(ref.note)) errors.push(`${w}: note must not contain quotation marks (never quote the book)`)
         }
       })
     }
