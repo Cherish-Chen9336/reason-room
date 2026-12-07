@@ -36,9 +36,9 @@ quiz:
     prompt: You prefer a restaurant for the team dinner and say, "It just feels right." You use the second question of the pause. What do you ask?
     options:
       - id: u1-02-q3-a
-        text: Would I choose it again if a person I trust less gave me the same facts about it?
+        text: Would I choose it again if a person I like less, but who is just as honest and well informed, gave me the same facts about it?
         correct: true
-        why: This tests whether the facts or your feeling about the source is steering you. If your answer changes, the feeling is doing some of the work.
+        why: This tests whether the facts or your liking for the person is steering you. If your answer changes, your liking may be doing some of the work.
       - id: u1-02-q3-b
         text: How strong is my feeling on a scale from one to ten?
         why: Strength of feeling is not a reason. A strong feeling can still be wrong.

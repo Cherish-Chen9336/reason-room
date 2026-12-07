@@ -53,15 +53,20 @@ Try to say the reason out loud, or write it down. If you can name a fact, a
 past result, or a pattern, good. That may be the hidden reason. If you can
 only say "it just feels right", the feeling is doing all the work.
 
-**2. "Would I decide the same way if the same facts came from someone I trust
-less?"**
+**2. "Would I decide the same way if the same facts came from someone I like
+less, who is just as honest and well informed?"**
 
-Picture a stranger telling you the same facts. Does your answer change? If it
-does, your feeling about the person, not the facts, may be steering you.
+Picture a person you don't know well telling you the same facts. Does your
+answer change? If it does, your liking for the person, not the facts, may be
+steering you.
 
-Then take one small step. Check one fact. Ask one more question. Or wait a
-day. After the pause, you may keep the same choice. That is fine. Now you
-have a reason for it.
+Then take one small step. Check one fact. Or ask one more question. A short
+wait can help you think more calmly, but a wait alone adds no evidence.
+
+After the check, look at what you found. A reason counts only if it is
+relevant to the choice and strong enough to support it. You may keep the same
+choice. That is fine if the check supports it. If the check shows little, say
+so, and look for more before you decide.
 
 A pause is for important choices. You don't need it to pick a lunch place.
 Use it when a mistake would cost you time, money, or trust.
