@@ -110,8 +110,22 @@ entry needs all five fields:
   rejected when an opening single quote (at the start or after a space, bracket,
   or dash, and directly before a letter) is followed later by a closing one
   (after a non-space character, and before a space, punctuation, or the end).
-  Apostrophes (don't, author's, '90s) are fine. Accepted limit: a closing quote
-  glued to a letter, such as ‘idea’s, is not caught.
+  Apostrophes (don't, author's, '90s) are fine.
+
+  Accepted limits. An apostrophe and a single quote look the same, so a
+  pattern cannot tell them apart every time. The owner chose to keep this
+  check as it is and document what it misses. These can pass the check:
+  - a quote glued to a letter, such as ‘idea’s meaning;
+  - a quote right after a colon, such as Compare:‘idea’;
+  - quoted text that starts with a digit, such as '123 reasons';
+  - quoted text with a space just inside the quote, such as ‘ idea ’.
+
+  One false alarm: a leading elision (a word with its first letters dropped),
+  such as ’tis, can pair with a later apostrophe and be rejected. Example:
+  Study ’tis and the dogs' habits. The author should reword it.
+
+  Human review checks the quotes in every lesson (see "Human review" below,
+  step 2 on originality and step 4 on clarity).
 
 The repo is public, so this field points to pages and never holds book text.
 

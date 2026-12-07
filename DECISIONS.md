@@ -307,3 +307,20 @@ the limits: a known book, all fields present, a note of 30 words or fewer, and
 no quotation marks in the note. It can't judge close paraphrase, so the
 per-lesson originality review still covers the notes. Added to u1-01 and u1-05
 first, using the pages those lessons already cite.
+
+## 2026-12-07: Keep the single-quote check; document its limits
+
+The automatic check for single quotes in `read_in_book` notes can't be
+perfect. An apostrophe (don't) and a single quote look the same on the page,
+so a pattern can't always tell them apart. We tried to improve it three times
+(commits 1b56c75, 745af29, a231734). Each change fixed one case and exposed
+another.
+
+The owner chose to keep the rule as it is and document its limits. The limits
+are listed in `docs/content-format.md`, in the `read_in_book` section. Human
+review checks quotes in every lesson, so the check is a helper, not the only
+guard.
+
+Codex reviews of this work (local files, not committed):
+`.cc-suite/audits/review-a15c47c.md`, `.cc-suite/audits/review-1b56c75.md`,
+`.cc-suite/audits/review-745af29.md`, `.cc-suite/audits/review-a231734.md`.
