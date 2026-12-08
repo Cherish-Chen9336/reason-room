@@ -117,3 +117,44 @@
     - id: f-u1-006-c
       text: It judges the whole supplier from one example.
       why: The speaker cites two late parts and reviews, then asks for a full year of records before signing.
+- id: f-u1-007
+  version: 1
+  lesson: u1-03
+  setting: work
+  difficulty: 1
+  argument: |
+    "The release went fine. That's my truth, and I don't want to argue about
+    it. I only watched the first few minutes, but I felt good about it, so
+    let's tell the customer it's ready."
+  options:
+    - id: f-u1-007-a
+      text: It treats a claim about the world as if it were only a personal view.
+      correct: true
+      why: Whether a release went fine can be checked with logs and tickets. Calling it "my truth" avoids the check, and the speaker only saw the first few minutes.
+    - id: f-u1-007-b
+      text: "No flaw: the speaker was there and saw it."
+      why: The speaker saw only the first few minutes. The rest of the claim is added, and nobody has checked it.
+    - id: f-u1-007-c
+      text: It attacks the person instead of the idea.
+      why: Nobody is attacked. The problem is that a checkable claim is protected as a personal view.
+- id: f-u1-008
+  version: 1
+  lesson: u1-03
+  setting: daily
+  difficulty: 2
+  argument: |
+    "My neighbor says the noise started at midnight. I'm not sure that's right,
+    because she was half asleep. I was awake, and I looked at the clock when I
+    heard it, and it said 11:40. Let's see if the building camera shows when
+    the door slammed."
+  options:
+    - id: f-u1-008-a
+      text: "No flaw: the speaker separates what was seen from what was guessed and plans a check."
+      correct: true
+      why: The speaker gives a reason to doubt one account, names what they saw (the clock), and suggests a record that anyone could check.
+    - id: f-u1-008-b
+      text: It treats a claim about the world as if it were only a personal view.
+      why: The speaker treats the time as checkable. They suggest a camera record.
+    - id: f-u1-008-c
+      text: It trusts a memory because it feels sure.
+      why: The speaker doesn't rely on feeling. They point to a clock reading and plan to check a record.

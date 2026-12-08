@@ -1,0 +1,70 @@
+lesson: u1-03
+quiz:
+  - id: u1-03-q1
+    version: 1
+    difficulty: 1
+    prompt: A coworker says, "The new login page is confusing. That's true for me." What is the best first step?
+    options:
+      - id: u1-03-q1-a
+        text: Ask what could be checked, such as how many users stop at that page, because "confusing" may be a claim about the page.
+        correct: true
+        why: The sentence may hide a claim about the world. If other people can test it, for example with counts or a short trial, it is checkable.
+      - id: u1-03-q1-b
+        text: Accept it, because everyone has their own truth.
+        why: If the page confuses many users, that is true or false for everyone. Calling it personal avoids the check.
+      - id: u1-03-q1-c
+        text: Tell the coworker the feeling is wrong.
+        why: The coworker may be right. The point is to find a way to check, not to dismiss the feeling.
+  - id: u1-03-q2
+    version: 1
+    difficulty: 2
+    prompt: A neighbor says, "A car alarm went off for an hour last night." You ask what they saw and heard. They say they woke up at some point, heard a noise, and went back to sleep. Which part is most likely an added detail?
+    options:
+      - id: u1-03-q2-a
+        text: The length of one hour.
+        correct: true
+        why: The neighbor was half asleep. Their account does not give a way to know how long the noise lasted, so the hour was probably filled in later.
+      - id: u1-03-q2-b
+        text: That they woke up in the night.
+        why: This is something they report directly from their own experience.
+      - id: u1-03-q2-c
+        text: That they heard a noise.
+        why: This is also reported directly. It may be a fair account of what they heard.
+  - id: u1-03-q3
+    version: 1
+    difficulty: 3
+    prompt: A manager says, "I told Sam the deadline was Friday. I remember it clearly." Sam says it was Monday. What is the best way to treat both memories?
+    options:
+      - id: u1-03-q3-a
+        text: Look for something outside both memories, such as an email, a chat message, or the meeting notes.
+        correct: true
+        why: Memory can fill gaps and change over time without us noticing. A record that both sides can read is a check someone else can repeat.
+      - id: u1-03-q3-b
+        text: Believe the manager, because feeling sure shows the memory is correct.
+        why: The strength of the feeling is not a test. People can feel sure about a memory that has changed.
+      - id: u1-03-q3-c
+        text: Decide that both are right, because each person has their own truth.
+        why: The deadline was set once. Either it was Friday or it was Monday, and a record can show which.
+writing:
+  - id: u1-03-w1
+    version: 1
+    task: |
+      A teammate writes in the team chat: "The new schedule works better. It's
+      true for me."
+
+      Rewrite the sentence as a claim someone else could check. Say what you
+      would look at, and keep to what you saw yourself. Write two to four
+      sentences. Invent any details you need. This is practice.
+    model_answer: |
+      "In the last two weeks, I finished my tasks before the end of the day on
+      eight of ten days. Before the new schedule, it was four of ten. I have
+      not yet looked at anyone else's results, so let's compare the team's
+      finished tasks for both periods."
+    checklist:
+      - Does it say what the writer saw, not only how they feel?
+      - Could someone else check it, for example with a count, a record, or a date?
+      - Does it keep to what the writer can support, and say what is still unknown?
+    hints:
+      - 'Ask: what could someone else count or look up to see if "works better" is true?'
+      - 'Split what you saw from what you guess about the rest of the team.'
+      - 'Try this start: "I saw ___. A way to check it is ___. I have not yet seen ___."'
