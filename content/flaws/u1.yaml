@@ -158,3 +158,44 @@
     - id: f-u1-008-c
       text: It trusts a memory because it feels sure.
       why: The speaker doesn't rely on feeling. They point to a clock reading and plan to check a record.
+- id: f-u1-009
+  version: 1
+  lesson: u1-04
+  setting: work
+  difficulty: 2
+  argument: |
+    "Three people on my team told me the vendor's support is excellent, so I'm
+    sure it is. I asked, and all three read the same review on one website.
+    But three is three. Let's sign the contract today."
+  options:
+    - id: f-u1-009-a
+      text: It counts one source several times.
+      correct: true
+      why: All three people got the claim from one review. Their agreement shows the review was passed around. It does not show that anyone tested the vendor's support.
+    - id: f-u1-009-b
+      text: "No flaw: three people agreeing is strong support."
+      why: The speaker's own check shows the three share one origin. Three people repeating one review is one source.
+    - id: f-u1-009-c
+      text: It attacks the person instead of the idea.
+      why: Nobody is attacked. The problem is that repeating one source is treated as many.
+- id: f-u1-010
+  version: 1
+  lesson: u1-04
+  setting: interview
+  difficulty: 2
+  argument: |
+    "I heard that our biggest competitor answers customer calls in under a
+    minute. I first read it in a trade report, and the report said it timed
+    five hundred calls. Since we may change our staffing because of it, I'd
+    like to see one more source before I put the number in a plan."
+  options:
+    - id: f-u1-010-a
+      text: "No flaw: the speaker names where the claim came from, and plans one more check before acting."
+      correct: true
+      why: The speaker gives a source that says how it measured, and asks for a second one because a decision depends on the number. That is a sensible amount of checking.
+    - id: f-u1-010-b
+      text: It counts one source several times.
+      why: The speaker names a single source and asks for a second. Nothing is counted twice.
+    - id: f-u1-010-c
+      text: It trusts a claim because it feels sure.
+      why: The speaker does not rely on a feeling. They trace the claim to a report that describes its method and plan to check again.

@@ -1,0 +1,70 @@
+lesson: u1-04
+quiz:
+  - id: u1-04-q1
+    version: 1
+    difficulty: 1
+    prompt: Four friends tell you, "The town's bike use doubled this year." It feels true because you keep hearing it. You ask each friend where they heard it. All four say they saw the same post from one account. How many sources do you have?
+    options:
+      - id: u1-04-q1-a
+        text: One source, repeated four times. Next, look for where that post got its number.
+        correct: true
+        why: All four paths lead to the same post. Hearing it four times shows the post was shared a lot. It does not show the number was checked.
+      - id: u1-04-q1-b
+        text: Four sources, because four people said it.
+        why: The people are four, but the source is one. Counting people who passed on one post makes the claim look stronger than it is.
+      - id: u1-04-q1-c
+        text: No sources, so the claim is false.
+        why: The trail is thin, but a thin trail does not make a claim false. The right step is to follow it further and check.
+  - id: u1-04-q2
+    version: 1
+    difficulty: 2
+    prompt: A manager says in a meeting, "Customers who use our mobile app spend more. I've known that for years." You ask where it came from. She thinks for a moment and says she is not sure, but it has always been said here. What is the best way to describe the claim?
+    options:
+      - id: u1-04-q2-a
+        text: It feels familiar, but its trail is empty so far. Ask someone to pull the real numbers before using it.
+        correct: true
+        why: Years of hearing it explain the strong feeling. They do not show that anyone checked it. The claim may still be true, so the right move is to check.
+      - id: u1-04-q2-b
+        text: She knows it, because she has believed it for years.
+        why: Knowing needs a way to say how you came to hold the claim. Time alone does not give you that.
+      - id: u1-04-q2-c
+        text: It is false, because she could not name a source.
+        why: Not being able to name a source means the claim is unchecked, not wrong. Calling it false is as hasty as calling it true.
+  - id: u1-04-q3
+    version: 1
+    difficulty: 3
+    prompt: "You trace a claim: \"Emails sent on Monday get fewer replies.\" You read it in a team newsletter. The writer says she took it from a slide in a training session. You ask the trainer, who says the slide came from an older deck and he has no data for it. Which sentence best fits what you can honestly say?"
+    options:
+      - id: u1-04-q3-a
+        text: "A training slide says so, but the trail ends there. I have not seen any data."
+        correct: true
+        why: This says where the claim came from and where the trail stops. The listener can decide how much to trust it.
+      - id: u1-04-q3-b
+        text: "It is proven, because it was in a newsletter and a training."
+        why: The newsletter and the training are two steps on the same trail. Neither one reaches a count or a record.
+      - id: u1-04-q3-c
+        text: "It is wrong, because the slide has no data behind it."
+        why: A missing source does not show the claim is false. It only shows that nobody here has checked it.
+writing:
+  - id: u1-04-w1
+    version: 1
+    task: |
+      A teammate writes in the team chat: "Everyone knows customers hate the
+      long sign-up form. I'm sure of it."
+
+      Rewrite the sentence so it says where the claim came from and what is
+      still unchecked. Add one step you would take to check it. Write two to
+      four sentences. Invent any details you need. This is practice.
+    model_answer: |
+      "I first heard that customers dislike the long sign-up form from Priya
+      in last month's meeting. I have not seen a count myself. I will ask the
+      support team how many people stopped halfway through the form last
+      month, and compare that with the short version."
+    checklist:
+      - Does it say where the claim reached the writer, instead of "everyone knows"?
+      - Does it say what the writer has and has not seen?
+      - Does it name one step that could check the claim, such as a count or a record?
+    hints:
+      - 'Ask: who told you, and did that person see or count it?'
+      - 'Drop "everyone knows" and "I am sure". Say what you actually have.'
+      - 'Try this start: "I first heard this from ___. I have not seen ___. To check it, I will ___."'
