@@ -3,18 +3,18 @@ quiz:
   - id: u1-03-q1
     version: 1
     difficulty: 1
-    prompt: A coworker says, "The new login page is confusing. That's true for me." What is the best first step?
+    prompt: A coworker says, "Most users find the new login page confusing. That's true for me." You want to decide whether to redesign the page. What is the best first step?
     options:
       - id: u1-03-q1-a
-        text: Ask what could be checked, such as how many users stop at that page, because "confusing" may be a claim about the page.
+        text: Ask what could be checked, such as how many users stop at that page, because "most users" is a claim about the world.
         correct: true
-        why: The sentence may hide a claim about the world. If other people can test it, for example with counts or a short trial, it is checkable.
+        why: The coworker's own difficulty may be a fair report. But "most users" goes beyond one person. Other people can test it, for example with counts or a short trial, so ask for that check.
       - id: u1-03-q1-b
         text: Accept it, because everyone has their own truth.
-        why: If the page confuses many users, that is true or false for everyone. Calling it personal avoids the check.
+        why: Whether most users are confused is true or false for everyone. Calling it personal avoids the check.
       - id: u1-03-q1-c
-        text: Tell the coworker the feeling is wrong.
-        why: The coworker may be right. The point is to find a way to check, not to dismiss the feeling.
+        text: Tell the coworker they did not really find it confusing.
+        why: The coworker can report their own difficulty honestly. The problem is the step from one person to "most users", not the feeling.
   - id: u1-03-q2
     version: 1
     difficulty: 2

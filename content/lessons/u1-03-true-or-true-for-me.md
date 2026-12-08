@@ -30,16 +30,20 @@ key_terms:
 People often say, "Well, that's true for me." It sounds polite. It can end an
 argument. But it can hide two different things.
 
-Sometimes it is only a view. "I like the quiet desk by the window." That is
-true for you. Nobody needs to check it.
+Sometimes it is a report of your own experience. "I like the quiet desk by
+the window." Or: "I found the new form hard to use." These are about you. You
+can report them well or badly. But they are narrow. They say nothing about
+anyone else.
 
 Sometimes it is a claim about the world. "The server is slow every
-morning." That is not about you. It is about the server. Someone else can
-test it. If the numbers say the server is fast, the claim is wrong, even if it
-feels true to you.
+morning." Or: "Most users give up on the new form." These are not about you.
+They are about the server and the users. Someone else can test them. If the
+numbers say the server is fast, the claim is wrong, even if it feels true to
+you.
 
-So the first job is to sort the sentence. Is it about me, or is it about the
-world?
+So the first job is to sort the sentence. Is it a report about me, or is it a
+claim about the world? A claim about the world must be checkable. A report of
+your own experience is a different, smaller kind of claim.
 
 Why does this matter? If every person had a private truth, nobody could be
 wrong. A person who said "the bridge is safe" and a person who said "the
@@ -47,19 +51,24 @@ bridge is not safe" would both be right. That cannot be, because the bridge
 is the same bridge for both.
 
 There is a second problem. Even an honest claim about the world can be wrong
-because of how we got it. Three things are worth knowing.
+because of where it came from. Here are three weak spots. Look at them in this
+order, from the one closest to the claim.
 
-First, most of what we believe came from other people. We heard it from
-family, school, friends, and work. We then made it our own, and it began to
-feel like our own idea.
+**Memory.** Say you tell a friend how to drive to a shop. "Turn left at the
+gas station." Later you pass the corner. There is a bank there. There was
+never a gas station. You were not lying. You told the route with full
+confidence, and the wrong piece felt as firm as the right pieces. Strong
+confidence is not a test. A memory can be partly rebuilt each time we use it.
 
-Second, we do not see the world like a camera. Mood and expectation shape
-what we notice. A tired person hears a sharp tone. A hopeful person hears a
-warm one. The words may be the same.
+**Perception.** The same trap shows up at the moment of seeing. We do not
+record the world like a camera. Mood and expectation shape what we notice. A
+tired person hears a sharp tone. A hopeful person hears a warm one. The words
+may be the same.
 
-Third, memory is not a recording. We forget details. Then the mind fills the
-gaps with what seems likely. Later we can't tell the real part from the added
-part. We feel sure, but the feeling of being sure is not a test.
+**Borrowed beliefs.** Last, think about where your starting ideas came from.
+Much of it came from family, school, friends, and work. Over time we made it
+our own. It then feels like something we worked out ourselves, so we forget to
+ask for the evidence.
 
 ## The two checks
 
