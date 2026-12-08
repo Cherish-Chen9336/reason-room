@@ -26,7 +26,7 @@ quiz:
         why: Years of hearing it explain the strong feeling. They do not show that anyone checked it. The claim may still be true, so the right move is to check.
       - id: u1-04-q2-b
         text: She knows it, because she has believed it for years.
-        why: Knowing needs a way to say how you came to hold the claim. Time alone does not give you that.
+        why: Knowing needs a true claim and evidence strong enough for it. Years of believing it are not evidence, and her trail is empty.
       - id: u1-04-q2-c
         text: It is false, because she could not name a source.
         why: Not being able to name a source means the claim is unchecked, not wrong. Calling it false is as hasty as calling it true.
@@ -41,7 +41,7 @@ quiz:
         why: This says where the claim came from and where the trail stops. The listener can decide how much to trust it.
       - id: u1-04-q3-b
         text: "It is proven, because it was in a newsletter and a training."
-        why: The newsletter and the training are two steps on the same trail. Neither one reaches a count or a record.
+        why: The newsletter and the training are two steps on the same trail. Neither one reaches anyone who checked it, and the trainer has no data. Passing a claim along does not prove it.
       - id: u1-04-q3-c
         text: "It is wrong, because the slide has no data behind it."
         why: A missing source does not show the claim is false. It only shows that nobody here has checked it.
@@ -65,6 +65,6 @@ writing:
       - Does it say what the writer has and has not seen?
       - Does it name one step that could check the claim, such as a count or a record?
     hints:
-      - 'Ask: who told you, and did that person see or count it?'
+      - 'Ask: who told you, and did that person see or count it, and are they close to the claim?'
       - 'Drop "everyone knows" and "I am sure". Say what you actually have.'
       - 'Try this start: "I first heard this from ___. I have not seen ___. To check it, I will ___."'
