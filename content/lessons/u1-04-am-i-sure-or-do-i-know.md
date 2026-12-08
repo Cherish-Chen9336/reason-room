@@ -18,7 +18,7 @@ read_in_book:
     note: Look for how the author separates feeling sure from knowing, and what the author says about familiar statements that turn out false.
 key_terms:
   - term: knowing
-    meaning: Holding a claim that is true, and being able to say how you came to hold it.
+    meaning: Holding a claim that is true, seeing that you have good grounds for it, and usually being able to say what those grounds are.
   - term: feeling sure
     meaning: The calm, certain feeling that comes with a claim. It can be there when the claim is wrong.
   - term: source trail
@@ -29,33 +29,33 @@ key_terms:
 
 ## The idea
 
-There is a feeling that comes with knowing. You feel calm. You have no
-doubt. You stop asking questions.
+Think of a friend who says, "Trust me, I just know." Sometimes the friend is
+right. Sometimes the friend is wrong. In both cases the friend feels the same.
 
-The trouble is that this feeling can be there when you do not know. A claim
-can feel settled and still be wrong. The feeling tells you how you feel. It
-does not tell you where the claim came from.
+That is the problem. Feeling sure is a mood. It sits inside you. It does not
+show whether the claim is true. A wrong claim can bring the same calm as a
+right one.
 
-So there are two different things here. One is feeling sure. The other is
-knowing. To know a claim, you need more than a calm feeling. The claim must
-be true. And you must be able to say how you came to hold it.
+So keep two things apart. One is feeling sure. The other is knowing. To know
+a claim, three things must hold. The claim is true. You have good grounds for
+it. And you can see that you have them. Usually you can also say what the
+grounds are. A feeling alone is not a ground.
 
-Why do some false claims feel so sure? One reason is that we have heard them
-many times. A line that is familiar feels easy to accept. We mistake "I have
-met this before" for "this has been checked."
+Why do some false claims feel so sure? One reason is repeats. A line we have
+heard many times is easy to accept. We mistake "I have met this before" for
+"this has been checked."
 
 Here is a small example. A friend says, "That café has the fastest Wi-Fi in
 town." You have heard it three times. It feels true. But ask one question.
 Did anyone ever run a speed test there? If nobody did, you have heard a
 sentence three times. You have not learned a fact.
 
-A critical thinker keeps this feeling on a short leash. That means the
-feeling is allowed to start a question. It is not allowed to end one.
+So treat the feeling as a doorbell, not a verdict. It can start a question.
+It cannot end one.
 
-Keeping a leash does not mean you should doubt everything. It also does not
-mean you should call a familiar claim false. The right response is to
-check. Trust it, dismiss it, or check it: only checking tells you
-something.
+Do not doubt everything. Do not call a familiar claim false either. The right
+response is to check. Trusting it or dismissing it tells you nothing. Only
+checking does.
 
 ## The source trail
 
@@ -82,11 +82,19 @@ times. Hearing it more often does not make it stronger.
 
 Now put a label on what you found:
 
-- **I know it.** The trail reaches a record, a count, or something I saw,
-  and I can say how.
-- **I was told it.** The trail reaches a person I have reason to trust, but I
-  have not seen the record.
+- **I know it.** The claim is true, and my evidence is strong enough for this
+  exact claim. The evidence may be the check itself: a record, a count, or
+  something I saw. Or it may be a reliable source that is close to the claim,
+  such as someone who measured it and says how. Being told by a source like
+  that can give knowledge.
+- **I was told it.** The trail reaches a person, but I cannot yet tell if
+  that person is reliable, close to the claim, or strong enough for it. It may
+  be true. I have not earned "I know it."
 - **It only feels familiar.** The trail is empty, or it goes in a circle.
+
+A trail shows where a claim came from. It does not show that the claim is
+true. Ask a second question at the end: is this evidence good enough for this
+claim?
 
 Say the label out loud when you share the claim. "The report says so, and I
 have not read the data" is honest. It is also useful to the person listening.
@@ -111,8 +119,9 @@ end-of-month reports. You feel sure it is right. You have heard it before.
    timed a real month-end report.
 5. **Step 3: count sources.** You heard the claim from four people. But all
    four lead back to Lee's demo. That is one source, not four.
-6. **Pick the label.** It is "I was told it." It is not "I know it." The
-   claim may be true. But the trail is thin.
+6. **Pick the label.** The evidence is one small demo. It is not strong
+   enough for "twice as fast" on a full report. So the label is "I was told
+   it." It is not "I know it." The claim may be true. But the evidence is thin.
 7. **Say it at the right strength.** Not "the new tool is twice as fast."
    Instead: "One demo showed it fast on a small file. We have not timed a
    full report."
