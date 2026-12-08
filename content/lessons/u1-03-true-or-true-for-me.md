@@ -4,7 +4,7 @@ version: 1
 unit: u1
 title: Is it true, or does it only feel true to me?
 minutes: 10
-skill: Tell a claim anyone can check from a claim that is true only for one person's view, and check what you saw or remember before relying on it
+skill: Tell a report of your own experience (it can be accurate or wrong, but it is narrow) from a claim about the world (it must be checkable), and check what you saw or remember before relying on it
 based_on:
   - book: beyond-feelings
     edition: 9
