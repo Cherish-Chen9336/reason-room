@@ -199,3 +199,41 @@
     - id: f-u1-010-c
       text: It trusts a claim because it feels sure.
       why: The speaker does not rely on a feeling. They trace the claim to a report that describes its method and plan to check again.
+- id: f-u1-011
+  version: 1
+  lesson: u1-06
+  setting: daily
+  difficulty: 1
+  argument: |
+    "My neighbor tried that diet and lost ten pounds in a month. So that diet
+    works for everyone. You should try it too."
+  options:
+    - id: f-u1-011-a
+      text: It treats one story as a rule about a whole group.
+      correct: true
+      why: One person's result may be unusual. A rule about everyone needs many cases that fairly represent people.
+    - id: f-u1-011-b
+      text: "No flaw: a real result from a real person is strong proof."
+      why: The result may be real. But one case cannot show what will happen to everyone.
+    - id: f-u1-011-c
+      text: It attacks the person instead of the idea.
+      why: Nobody is attacked. The problem is going from one case to a claim about everyone.
+- id: f-u1-012
+  version: 1
+  lesson: u1-06
+  setting: work
+  difficulty: 2
+  argument: |
+    "Our survey of 2,000 customers shows that they love our packaging. So we
+    can be sure sales will rise next quarter after we launch the new box."
+  options:
+    - id: f-u1-012-a
+      text: It uses evidence about liking to prove a claim about buying.
+      correct: true
+      why: The survey measures liking for packaging. The claim is that sales will rise. Liking a box is only weak support for buying more, and it cannot make the speaker sure.
+    - id: f-u1-012-b
+      text: "No flaw: 2,000 customers is a large, strong sample."
+      why: The sample is large, but size is not the problem. What people like is not the same as what they will buy.
+    - id: f-u1-012-c
+      text: It counts one source several times.
+      why: Nothing is repeated. The survey is one source, used once. Its limit is that liking a box does not prove people will buy more.

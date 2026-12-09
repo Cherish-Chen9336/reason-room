@@ -1,0 +1,75 @@
+lesson: u1-06
+quiz:
+  - id: u1-06-q1
+    version: 1
+    difficulty: 1
+    prompt: You hear a claim from someone who only repeated what a neighbor told them. Which question does this raise?
+    options:
+      - id: u1-06-q1-a
+        text: Is it close to the source?
+        correct: true
+        why: The claim passed through at least two people. Each one can change a detail, so it is far from the source.
+      - id: u1-06-q1-b
+        text: Is it relevant?
+        why: Relevance asks if the evidence answers your question. Here the worry is how many people it passed through.
+      - id: u1-06-q1-c
+        text: Is it typical enough?
+        why: Typical is about whether a few cases fit a whole group. The issue here is the chain of people.
+  - id: u1-06-q2
+    version: 1
+    difficulty: 2
+    prompt: A shop owner says, "Two of my customers got sick after trying the new brand, so that brand makes people sick." What is the main weakness?
+    options:
+      - id: u1-06-q2-a
+        text: Two cases are too few to show that the brand makes people sick.
+        correct: true
+        why: Two people got sick after trying it, but that does not show the brand caused it. A rule about a group needs many cases that fairly represent it.
+      - id: u1-06-q2-b
+        text: Shop owners should not share what customers tell them.
+        why: Sharing what you hear is fine. The weakness is the jump from two cases to a rule.
+      - id: u1-06-q2-c
+        text: The customers must be lying.
+        why: Nothing suggests lying. The two cases may be true and still not show a rule.
+  - id: u1-06-q3
+    version: 1
+    difficulty: 2
+    prompt: Three sources agree on a claim. Later you learn all three copied the same website. What should you do with your level of trust?
+    options:
+      - id: u1-06-q3-a
+        text: Lower it, because the sources were not independent.
+        correct: true
+        why: Copies of one source count as one source. Agreement only helps when the sources checked separately.
+      - id: u1-06-q3-b
+        text: Keep it, because three is more than one.
+        why: Three copies of one source are still one source. The count was misleading.
+      - id: u1-06-q3-c
+        text: Raise it, because three sources never disagree.
+        why: Agreement among copies shows nothing about whether the claim is true.
+writing:
+  - id: u1-06-w1
+    version: 1
+    task: |
+      A friend writes in a group chat: "My cousin's bakery switched to a new
+      flour supplier and sales jumped. That supplier must be the reason
+      bakeries in our town are doing better."
+
+      Judge this evidence with the four questions: relevant, close to the
+      source, typical, and checkable. Then choose a level: sure, more likely
+      than not, or not enough yet. You may invent details. This is practice.
+    model_answer: |
+      Relevant: only partly. The story is about one bakery, but the claim is
+      about bakeries in the whole town. Close to the source: not very. My
+      friend heard it from a cousin, so I do not know how sales were counted.
+      Typical: no. One bakery may not be like the others in town.
+      Checkable: not yet. I could ask for sales records.
+      Other causes: sales may have risen for another reason, like a new menu.
+      Level: not enough yet. I would ask what else changed, and whether other
+      bakeries that switched supplier also saw sales rise.
+    checklist:
+      - 'Does it use all four questions (relevant, close to the source, typical, checkable)?'
+      - Does it give a short reason for each answer, not only yes or no?
+      - 'Does it choose one level (sure, more likely than not, or not enough yet) that fits the answers?'
+    hints:
+      - 'Start with the claim. What is it about? One bakery, or all bakeries in town?'
+      - 'For each question, write one short sentence. Try: "Relevant: ___ because ___."'
+      - 'To choose a level, ask how serious each weakness is. One big weakness, or several small ones, can mean "not enough yet".'
