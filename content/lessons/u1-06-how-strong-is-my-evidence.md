@@ -79,8 +79,8 @@ Ask: **"Can I confirm this? Do separate sources agree?"**
 
 After the four questions, say how sure you are. Three levels are enough:
 
-- **Sure.** You have no good reason to doubt it. The evidence passes the
-  four questions, the method was sound, and nothing good points the other way.
+- **Sure.** You have no good reason to doubt it. The evidence passes all the
+  questions that apply, the method was sound, and nothing good points the other way.
 - **More likely than not.** The evidence makes one view more likely true
   than not true, but a real doubt remains.
 - **Not enough yet.** The evidence is too weak or too thin. Hold off until
@@ -99,7 +99,8 @@ You must decide whether to buy it for your whole department.
 2. **Close to the source?** The coworker only heard this from two friends
    on another team. That is far from the source.
 3. **Typical?** Two friends on one team may not be like your department.
-4. **Checkable?** Not yet. You could ask the other team for their numbers.
+4. **Checkable?** Yes, it could be checked, but nobody has checked it yet.
+   You could ask the other team for their numbers.
 5. **Level:** Not enough yet. Ask for sign-up counts and time saved first.
 
 The evidence is not useless. It is a reason to look further, not a reason
