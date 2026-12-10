@@ -15,7 +15,7 @@ read_in_book:
     edition: 9
     chapter: 6
     pages: "72–81"
-    note: See how the chapter sorts evidence by kind and warns against trusting any single kind too much.
+    note: See how the chapter asks different questions for each kind of evidence, and why a vivid story is not proof.
 key_terms:
   - term: evidence
     meaning: Facts, records, or reports that give a reason to believe a claim.
@@ -81,8 +81,8 @@ After the four questions, say how sure you are. Three levels are enough:
 
 - **Sure.** You have no good reason to doubt it. The evidence passes all the
   questions that apply, the method was sound, and nothing good points the other way.
-- **More likely than not.** The evidence makes one view more likely true
-  than not true, but a real doubt remains.
+- **More likely than not.** The evidence makes one view more likely than the
+  other views, and more likely than not, but a real doubt remains.
 - **Not enough yet.** The evidence is too weak or too thin. Hold off until
   you learn more.
 
