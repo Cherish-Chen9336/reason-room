@@ -1,0 +1,119 @@
+- id: f-u2-001
+  version: 1
+  lesson: u2-01
+  setting: daily
+  difficulty: 1
+  argument: |
+    "A site says the rival phone brand has a short battery life. Good, I never
+    liked that brand anyway. I knew it all along. No need to read the tests."
+  options:
+    - id: f-u2-001-a
+      text: It accepts a claim at once because it fits what the speaker already thinks.
+      correct: true
+      why: The speaker feels glad, says "I knew it all along", and skips the tests. These are signs of favoring your own side.
+    - id: f-u2-001-b
+      text: "No flaw: the site said so, so the claim is proven."
+      why: One site is not proof. The speaker has not read the tests, so the claim is unchecked.
+    - id: f-u2-001-c
+      text: It attacks the person instead of the idea.
+      why: Nobody is attacked here. The problem is accepting a claim without checking, because it feels good.
+- id: f-u2-002
+  version: 1
+  lesson: u2-01
+  setting: work
+  difficulty: 2
+  argument: |
+    "When I read that our old report format is slower to use, I felt annoyed.
+    I wanted to say no. Then I asked what I would think if the report praised
+    my format. So I will read their test and compare my format with the new
+    one on three real reports."
+  options:
+    - id: f-u2-002-a
+      text: "No flaw: the speaker notices the urge to reject and checks fairly."
+      correct: true
+      why: The speaker names the feeling, swaps the sides, and plans a fair comparison before deciding.
+    - id: f-u2-002-b
+      text: It rejects a claim at once because it attacks what the speaker likes.
+      why: The speaker felt the urge but did not act on it. They plan to read the test.
+    - id: f-u2-002-c
+      text: It trusts a feeling instead of a reason.
+      why: The speaker does not rely on the feeling. They treat it as a sign to slow down and plan a check.
+- id: f-u2-003
+  version: 1
+  lesson: u2-02
+  setting: work
+  difficulty: 2
+  argument: |
+    "This laptop costs less than that one, so it is the better buy. Let's order
+    twenty of them today."
+  options:
+    - id: f-u2-003-a
+      text: It depends on an unsaid idea, that the lower price is not cancelled by other differences.
+      correct: true
+      why: The claim needs that idea, and nobody said it. Speed, battery, and repair costs may differ and outweigh the saving, so the idea must be tested before ordering twenty.
+    - id: f-u2-003-b
+      text: "No flaw: a lower price makes it the better buy."
+      why: Price is one point. The claim only follows if other differences do not outweigh the saving, and no one has checked.
+    - id: f-u2-003-c
+      text: It attacks the person instead of the idea.
+      why: Nobody is attacked. The problem is an unsaid idea that the claim depends on.
+- id: f-u2-004
+  version: 1
+  lesson: u2-02
+  setting: work
+  difficulty: 2
+  argument: |
+    "Our website visits dropped in March. It could be the new layout. It could
+    also be the holiday week, or a change in how search engines list us. Let's
+    compare March with last March, and check each page before we blame the
+    layout."
+  options:
+    - id: f-u2-004-a
+      text: "No flaw: the speaker lists other causes and plans checks before judging."
+      correct: true
+      why: The speaker names three possible causes and plans a comparison. That is a wide view, not a narrow one.
+    - id: f-u2-004-b
+      text: It looks at only one cause.
+      why: The speaker names three causes, so the view is not narrow.
+    - id: f-u2-004-c
+      text: It treats one story as a rule about a whole group.
+      why: No story is used as a rule. The speaker plans to compare data across time.
+- id: f-u2-005
+  version: 1
+  lesson: u2-03
+  setting: work
+  difficulty: 1
+  argument: |
+    "We must move the whole team to the new tool this week, or we admit our
+    project will fail. There is no middle path."
+  options:
+    - id: f-u2-005-a
+      text: It offers only two choices when other options may exist.
+      correct: true
+      why: The team could try the tool on one task first, or move in stages. The speaker ignores these in-between options.
+    - id: f-u2-005-b
+      text: "No flaw: the speaker is sure, so the plan must be sound."
+      why: Being sure is not a reason. The claim still ignores other options.
+    - id: f-u2-005-c
+      text: It follows the crowd.
+      why: No crowd is mentioned. The weakness is that only two choices are offered.
+- id: f-u2-006
+  version: 1
+  lesson: u2-03
+  setting: daily
+  difficulty: 2
+  argument: |
+    "Most of my class uses this study app, so I know I can find help with it. I
+    still want to try it for a week before I pay, and see whether it fits how
+    I study."
+  options:
+    - id: f-u2-006-a
+      text: "No flaw: the crowd is a reason to expect help, and the speaker still checks the fit."
+      correct: true
+      why: Many users make help easier to find, and that is a real reason. The speaker does not treat the crowd as proof the app is best.
+    - id: f-u2-006-b
+      text: It accepts a view only because many people hold it.
+      why: The speaker uses the crowd for one narrow reason, finding help. The speaker also plans a trial.
+    - id: f-u2-006-c
+      text: It offers only two choices.
+      why: The speaker offers no two-choice trap. A week-long trial is another option.

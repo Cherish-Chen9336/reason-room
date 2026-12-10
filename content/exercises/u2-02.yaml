@@ -1,0 +1,69 @@
+lesson: u2-02
+quiz:
+  - id: u2-02-q1
+    version: 1
+    difficulty: 1
+    prompt: A cafe owner says, "Sales fell this month because of the rain." What would a wider view do first?
+    options:
+      - id: u2-02-q1-a
+        text: List other possible causes, such as a road closure or a new cafe nearby.
+        correct: true
+        why: A narrow view sees one cause. Writing down others helps you judge whether rain is the main one, or only one of several.
+      - id: u2-02-q1-b
+        text: Agree, because rain is a clear cause.
+        why: Rain may be part of it. But accepting one cause without checking others is the narrow view.
+      - id: u2-02-q1-c
+        text: Ignore the claim, because the owner is not a weather expert.
+        why: The owner's job does not decide whether the claim is true. The claim needs more causes checked, not a dismissal.
+  - id: u2-02-q2
+    version: 1
+    difficulty: 2
+    prompt: 'A teacher says, "Students who sit at the front get better marks, so seat the weak students at the front." Which unsaid idea does the claim depend on?'
+    options:
+      - id: u2-02-q2-a
+        text: That sitting at the front is what causes better marks.
+        correct: true
+        why: The claim only works if the seat helps the student. Maybe keen students choose the front, so the seat is not the cause. This idea must be tested.
+      - id: u2-02-q2-b
+        text: That students enjoy school.
+        why: Nothing in the claim depends on enjoyment. The unsaid idea must be one the claim needs.
+      - id: u2-02-q2-c
+        text: That teachers should seat students in rows.
+        why: The claim does not need rows. It depends on the seat causing better marks.
+  - id: u2-02-q3
+    version: 1
+    difficulty: 2
+    prompt: You are going to a casual meeting. Another bus comes ten minutes later. You assume your bus will come at its usual time. How should you treat this assumption?
+    options:
+      - id: u2-02-q3-a
+        text: It is fine here, because a miss costs little and you have a backup.
+        correct: true
+        why: Many assumptions are harmless. Here, a late bus costs little. Save your testing for assumptions that matter and could easily be false.
+      - id: u2-02-q3-b
+        text: Test it every morning by calling the bus company.
+        why: Testing every small assumption wastes time. Test the ones that carry a lot of weight.
+      - id: u2-02-q3-c
+        text: Drop it, because all assumptions are errors.
+        why: Assumptions are not all errors. You could do almost nothing without them.
+writing:
+  - id: u2-02-w1
+    version: 1
+    task: |
+      Read this claim: "Our shop added a loyalty card in May, and sales rose
+      in June. So the loyalty card works." Write a short answer.
+      Name two other possible causes. Then name one hidden assumption and say
+      how you would test it. You may invent details. This is practice.
+    model_answer: |
+      Sales could have risen because June is a busy month, or because a nearby
+      shop closed. The claim also assumes that sales would not have risen
+      without the card. I would test this by comparing with a similar shop
+      that has no card, and with sales in June last year. Until I know, I would
+      say there is not enough evidence yet.
+    checklist:
+      - Does it name at least two other possible causes?
+      - Does it name one unsaid idea the claim depends on?
+      - Does it say how to test that idea, with a fact, a record, or a simple check?
+    hints:
+      - 'List causes first. Try: "Sales could also rise because ___ or ___."'
+      - 'To find the hidden idea, ask: "For the loyalty card to be the cause, what else must be true?"'
+      - 'Weigh each cause you list. Which one is most likely, and what could you check to find out?'

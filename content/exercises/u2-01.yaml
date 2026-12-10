@@ -1,0 +1,71 @@
+lesson: u2-01
+quiz:
+  - id: u2-01-q1
+    version: 1
+    difficulty: 1
+    prompt: A friend shows you a review that says your favorite phone brand has a weak camera. You feel angry and want to reject it before reading it. What is this feeling?
+    options:
+      - id: u2-01-q1-a
+        text: A mark of favoring your own side before checking.
+        correct: true
+        why: A strong urge to attack a claim at once, without looking at it, is a mark of the habit. It tells you to slow down and read the review fairly.
+      - id: u2-01-q1-b
+        text: Proof that the review is wrong.
+        why: A feeling is not proof. The review may be right or wrong, and you can only tell by checking it.
+      - id: u2-01-q1-c
+        text: A good reason to ignore the review.
+        why: Being angry about a claim gives no reason about the claim. It only shows that you care about the answer.
+  - id: u2-01-q2
+    version: 1
+    difficulty: 2
+    prompt: Which thought is a sign of "mine is better" thinking?
+    options:
+      - id: u2-01-q2-a
+        text: '"I knew it all along, so there is no need to check."'
+        correct: true
+        why: This thought accepts the claim because it matches what you already believed, and it skips the checking.
+      - id: u2-01-q2-b
+        text: '"This claim surprises me, so I will look at the numbers."'
+        why: Surprise followed by a check is the fair-minded response. It is not a sign of the habit.
+      - id: u2-01-q2-c
+        text: '"I am not sure which method is better yet."'
+        why: Saying you are not sure is honest. It leaves room to check.
+  - id: u2-01-q3
+    version: 1
+    difficulty: 2
+    prompt: After a fair check, you find that your own study method really does work better than your friend's. What does this lesson say about that?
+    options:
+      - id: u2-01-q3-a
+        text: That is fine, because the lesson is about checking first, not about always doubting your side.
+        correct: true
+        why: Your side can be the better one. The error is deciding before you check, not ending up with your own view.
+      - id: u2-01-q3-b
+        text: You must have made a mistake, because your own view cannot be best.
+        why: Nothing says your view is never best. The lesson only asks you to check before deciding.
+      - id: u2-01-q3-c
+        text: You should change your mind anyway, to be fair.
+        why: Fairness means following the evidence. If the evidence supports your view, you may keep it.
+writing:
+  - id: u2-01-w1
+    version: 1
+    task: |
+      A friend says the phone brand you have used for years is worse than a
+      rival brand. Write a short answer. Name two signs
+      of "mine is better" that you might notice in yourself. Then say what you
+      would do to judge the claim fairly. You may invent details. This is
+      practice.
+    model_answer: |
+      I might feel annoyed and want to say no at once. I might also think, "My
+      phone has always worked, so there is no need to look at this." Both are
+      signs that I am favoring my own side. I would slow down and ask what
+      I would think if my friend praised my brand. Then I would list two
+      reasons for each phone, such as battery tests and repair records. I would
+      decide last, and I would keep my brand only if the facts supported it.
+    checklist:
+      - Does it name two signs of favoring your own side, such as reacting before reading or caring who said it?
+      - Does it say what to do to judge fairly, such as swapping the sides or listing reasons for both?
+      - Does it say you decide after checking, not before?
+    hints:
+      - 'Start with how you might react. Try: "I might want to ___ at once, or think ___."'
+      - 'For fairness, try this: "What would I think if the claim praised my side?"'
+      - 'Weigh each reason you list. Ask how strong it is, and whether it is a fact or only a habit.'

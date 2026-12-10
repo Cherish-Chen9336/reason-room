@@ -1,0 +1,69 @@
+lesson: u2-03
+quiz:
+  - id: u2-03-q1
+    version: 1
+    difficulty: 1
+    prompt: 'A coach says, "Either you train every day, or you quit the team." What should you ask first?'
+    options:
+      - id: u2-03-q1-a
+        text: Are there other options, such as training three days a week?
+        correct: true
+        why: The coach gives only two choices. Looking for options in between or beside them is the way to test a false dilemma.
+      - id: u2-03-q1-b
+        text: Which of the two choices does the coach prefer?
+        why: What the coach prefers does not show that only two choices exist.
+      - id: u2-03-q1-c
+        text: Why is the coach so dramatic?
+        why: This is about the person, not the claim. The issue is whether other options exist.
+  - id: u2-03-q2
+    version: 1
+    difficulty: 2
+    prompt: 'A neighbor says, "Everybody on our street bought this brand of paint, so it must be the best paint." What is the main weakness?'
+    options:
+      - id: u2-03-q2-a
+        text: Many people buying it does not show it is the best.
+        correct: true
+        why: A crowd can choose for many reasons, such as price, habit, or copying one another. The claim needs reasons about the paint.
+      - id: u2-03-q2-b
+        text: The neighbor should not talk about paint.
+        why: Talking about paint is fine. The weakness is in the reason given.
+      - id: u2-03-q2-c
+        text: Nobody on the street can know anything about paint.
+        why: Nothing says that. They may know a lot. But the reason given is only that many people chose it.
+  - id: u2-03-q3
+    version: 1
+    difficulty: 2
+    prompt: Which case is a sensible use of what many people do?
+    options:
+      - id: u2-03-q3-a
+        text: A fire alarm rings, everyone leaves the room, and you leave too.
+        correct: true
+        why: The crowd has a clear reason, and following them is safe. Following others is fine when the reason is good.
+      - id: u2-03-q3-b
+        text: You buy a brand only because all your friends did.
+        why: The only reason given is that others did it. You do not know their reasons or whether they checked.
+      - id: u2-03-q3-c
+        text: You skip reading a contract because most people skip it.
+        why: Many people skipping it does not make it safe. It only shows many people took the same risk.
+writing:
+  - id: u2-03-w1
+    version: 1
+    task: |
+      A classmate says: "Everyone in our group is using this new study app.
+      So we either use it, or we fail the course." Write a short
+      answer. Name the two traps in this claim. Then list at least two
+      other options. You may invent details. This is practice.
+    model_answer: |
+      This claim has two traps. First, "everyone is using it" is a crowd
+      reason. It does not tell me if the app helps. Second, "use it or fail"
+      is a false dilemma. The real options are not only "use the app" or
+      "fail". I could pass with my own notes. I could pass with a study group.
+      I could also try the app for a week and compare.
+    checklist:
+      - Does it name the crowd reason (bandwagon) and the two-choice trap (false dilemma)?
+      - Does it list at least two other options?
+      - Does it say what would need to be checked, such as whether the app helps?
+    hints:
+      - 'For the crowd, ask: "Why do they use it? Did they check, or copy?"'
+      - 'For the two choices, try: "Another option is ___, or ___."'
+      - 'Weigh each option you list. Which is cheapest to try, and what would you look at to decide?'
