@@ -1,0 +1,78 @@
+lesson: u1-07
+quiz:
+  - id: u1-07-q1
+    version: 1
+    difficulty: 1
+    prompt: '"Sales have been flat for a year. Therefore we need a new product." What is the claim?'
+    options:
+      - id: u1-07-q1-a
+        text: We need a new product.
+        correct: true
+        why: '"Therefore" comes just before the claim. It is the point the speaker wants you to accept.'
+      - id: u1-07-q1-b
+        text: Sales have been flat for a year.
+        why: This is the reason. It is given to support the claim, not to be the point.
+      - id: u1-07-q1-c
+        text: There is no claim.
+        why: There is a claim. The speaker wants you to accept that a new product is needed.
+  - id: u1-07-q2
+    version: 1
+    difficulty: 2
+    prompt: '"Our website loads fast, so customers must love our company." What is the hidden reason?'
+    options:
+      - id: u1-07-q2-a
+        text: Customers love companies that have fast websites.
+        correct: true
+        why: The claim jumps from speed to love. This unsaid idea joins them. It is not obviously true, so it needs a test.
+      - id: u1-07-q2-b
+        text: The website was built last year.
+        why: Nothing in the argument depends on when the site was built.
+      - id: u1-07-q2-c
+        text: Customers use the website every day.
+        why: The argument does not need daily use. It needs a link between speed and love.
+  - id: u1-07-q3
+    version: 1
+    difficulty: 2
+    prompt: 'An argument has reasons that are all true, but the claim does not follow from them. How would you describe it?'
+    options:
+      - id: u1-07-q3-a
+        text: Unsound, because it fails Check 2.
+        correct: true
+        why: A sound argument needs true reasons and a claim that follows. Failing either check makes it unsound.
+      - id: u1-07-q3-b
+        text: Sound, because true reasons are enough.
+        why: True reasons are only half of what is needed. The claim must also follow from them.
+      - id: u1-07-q3-c
+        text: Sound, because the claim might still be true.
+        why: A claim can be true while the argument for it is weak. Soundness is about the support, not only about the claim.
+writing:
+  - id: u1-07-w1
+    version: 1
+    task: |
+      Read this short argument:
+
+      "The new cafe on Pine Street is always full at lunch. So its food must
+      be the best in the neighborhood."
+
+      Name the claim and the reasons. Test each reason. Then say whether the
+      argument is sound, and why. You may invent details. This is practice.
+    model_answer: |
+      Claim: The cafe's food is the best in the neighborhood.
+      Reason: The cafe is always full at lunch.
+      Hidden reason: A full cafe means the best food.
+      Check 1: The reason may be true. I would count the customers at a few
+      lunches to see. The hidden reason is weak. People may come because the
+      cafe is close, cheap, or new.
+      Check 2: The claim does not follow. Even if the cafe is full, other
+      places may have better food. "Best" also needs a comparison with them.
+      Verdict: Not sound. The reason may be true, but it does not support
+      "best". I would taste other places and ask why people choose this one.
+    checklist:
+      - Does it name the claim and the reason, without mixing them up?
+      - Does it state the hidden reason and test it?
+      - Does it test the reason for truth, and test whether the claim follows?
+      - Does it say whether the argument is sound, with a short reason?
+    hints:
+      - 'Find the claim first. Which sentence does the speaker want you to accept? The word "so" is a hint.'
+      - 'Ask: "What would have to be true for the claim to follow?" Write that as the hidden reason.'
+      - 'Weigh each weakness. Is it small, or does it break the argument? One big failure is enough to make it unsound.'

@@ -237,3 +237,43 @@
     - id: f-u1-012-c
       text: It counts one source several times.
       why: Nothing is repeated. The survey is one source, used once. Its limit is that liking a box does not prove people will buy more.
+- id: f-u1-013
+  version: 1
+  lesson: u1-07
+  setting: work
+  difficulty: 2
+  argument: |
+    "Our office coffee machine is only two years old. So we should switch to
+    the new project software."
+  options:
+    - id: f-u1-013-a
+      text: The reason may be true, but it has nothing to do with the claim.
+      correct: true
+      why: The age of a coffee machine says nothing about project software. A true reason must also support the claim.
+    - id: f-u1-013-b
+      text: "No flaw: the reason is true, so the claim is sound."
+      why: A true reason is only one check. The claim must also follow from it, and here it does not.
+    - id: f-u1-013-c
+      text: It attacks the person instead of the idea.
+      why: Nobody is attacked. The problem is that the reason does not connect to the claim.
+- id: f-u1-014
+  version: 1
+  lesson: u1-07
+  setting: work
+  difficulty: 2
+  argument: |
+    "Our competitor sells luxury watches to rich buyers. Our own survey shows
+    that almost all of our student customers would leave if our prices rose.
+    The competitor just doubled its prices and kept its customers. So we should
+    double ours too."
+  options:
+    - id: f-u1-014-a
+      text: It depends on an unsaid reason, that our customers will react as theirs did. That reason is false.
+      correct: true
+      why: The speaker never says it, but the claim needs it. Our own survey says our customers would leave, so the unsaid reason is false and the claim loses its support.
+    - id: f-u1-014-b
+      text: "No flaw: the competitor's result proves it will work for us."
+      why: The competitor's result is true, but it only helps if our customers react as theirs did. Our own survey says they would not.
+    - id: f-u1-014-c
+      text: It uses one story as a rule about a whole group.
+      why: There is no story used as a rule. The weakness is the unsaid idea that both sets of customers will react the same way.
