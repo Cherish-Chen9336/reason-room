@@ -1,0 +1,126 @@
+- id: f-u4-001
+  version: 1
+  lesson: u4-01
+  setting: daily
+  difficulty: 1
+  argument: |
+    "I want to research music. So my topic is 'music around the world'. I will
+    read everything I can find first, and the right topic will appear. More
+    reading cannot hurt."
+  options:
+    - id: f-u4-001-a
+      text: "No flaw: a wide topic guarantees there is enough to read."
+      why: Plenty to read is not the same as a focus. A wide topic leads to a heap of facts that do not fit together.
+    - id: f-u4-001-b
+      text: It treats a huge subject as a topic and reads before narrowing, so it will collect facts with no direction.
+      correct: true
+      why: '"Music around the world" is a subject. A narrower topic should come first, and it then tells the reader what to look for.'
+    - id: f-u4-001-c
+      text: It narrows the topic so far that no facts can be found.
+      why: The topic is far too wide, not too narrow. The speaker has not narrowed it at all.
+- id: f-u4-002
+  version: 1
+  lesson: u4-01
+  setting: daily
+  difficulty: 2
+  argument: |
+    "I like street music. That is too big, so I narrowed it. My topic is how
+    new noise rules changed where musicians play in my town centre. Is that
+    too narrow? No. I can read the council's rules, count musicians on three
+    evenings, and ask a few of them short questions."
+  options:
+    - id: f-u4-002-a
+      text: It narrows too far, because a topic about one town centre cannot be researched.
+      why: The speaker lists three ways to find facts. The topic is small but it can be studied.
+    - id: f-u4-002-b
+      text: It leaves the topic as a broad subject.
+      why: The topic has a place, a group, and a change. It is not a broad subject.
+    - id: f-u4-002-c
+      text: "No flaw: the topic has a place, a group, and a change, and the speaker checks that facts can be found."
+      correct: true
+      why: The speaker narrows with limits, then tests that the topic is not too narrow by naming where facts can be found.
+- id: f-u4-003
+  version: 1
+  lesson: u4-02
+  setting: daily
+  difficulty: 1
+  argument: |
+    "My topic is school uniforms. My question is: which schools in our city
+    have uniforms? I can answer that from the council's list in ten minutes.
+    So what? I do not need a reason. I am just curious, and that is all a
+    project needs."
+  options:
+    - id: f-u4-003-a
+      text: It picks a question that one quick lookup can answer, and offers no reason a reader would care.
+      correct: true
+      why: A list answers the question in minutes, so no research is needed. "Just curious" gives a reader no reason to care.
+    - id: f-u4-003-b
+      text: "No flaw: a question that is easy to answer is always the best one."
+      why: A question that a quick lookup settles gives no direction to research. A question that needs evidence and thinking gives more to work on.
+    - id: f-u4-003-c
+      text: It asks a question that no evidence could ever settle.
+      why: The council's list could settle it. The problem is that the answer is too easy and too small.
+- id: f-u4-004
+  version: 1
+  lesson: u4-02
+  setting: work
+  difficulty: 2
+  argument: |
+    "My topic is how long people wait at one neighborhood clinic. My question
+    is why waits are longest on Monday mornings. My reader is the clinic
+    manager. Before my answer, she does not know if the waits come from too
+    few staff or from many patients arriving at once, so she lacks evidence
+    for a fix that matches the cause. After my answer, she can try a change that matches the cause. If no
+    one answers, the long waits may continue and nobody will know why."
+  options:
+    - id: f-u4-004-a
+      text: It asks a question with no larger reason behind it.
+      why: The speaker names a reader, what she does not know, and what she could do after the answer.
+    - id: f-u4-004-b
+      text: It asks a question that cannot be studied with evidence.
+      why: Waiting times and arrival times can be counted. Evidence can settle the question.
+    - id: f-u4-004-c
+      text: "No flaw: the speaker states a question that evidence can settle, names a reader, and says what the reader gains and what is lost if no one answers."
+      correct: true
+      why: The reader test is complete, and the "So what?" answer is clear.
+- id: f-u4-005
+  version: 1
+  lesson: u4-03
+  setting: work
+  difficulty: 1
+  argument: |
+    "My research problem is tourism in our town. Tourism is important and
+    everyone cares about it. So I do not need to say what is missing. Readers
+    will see why it matters."
+  options:
+    - id: f-u4-005-a
+      text: "No flaw: a topic that everyone cares about is already a research problem."
+      why: Caring about a topic does not make it a problem. A problem names what is not known.
+    - id: f-u4-005-b
+      text: It names a practical cost that is too far from the work.
+      why: The speaker names no cost at all. The error is that no gap and no consequence are stated.
+    - id: f-u4-005-c
+      text: It calls a topic a problem, and states neither what is not known nor what the reader would lose.
+      correct: true
+      why: '"Tourism in our town" has no gap and no consequence. A research problem needs both.'
+- id: f-u4-006
+  version: 1
+  lesson: u4-03
+  setting: daily
+  difficulty: 2
+  argument: |
+    "Our school cafeteria wastes a lot of food, and we do not know why more
+    waste appears on Fridays. If we do not find out, the school cannot tell if
+    the problem is portion size, the menu, or students who leave early. It also
+    lacks evidence for a fix that fits the cause. That is my research problem."
+  options:
+    - id: f-u4-006-a
+      text: It confuses a topic with a problem.
+      why: The speaker names a gap (why more waste on Fridays) and what the school loses without the answer.
+    - id: f-u4-006-b
+      text: "No flaw: the speaker states a gap and a consequence for a reader, the school."
+      correct: true
+      why: The gap is clear. The consequence is that the school lacks evidence for a fix that fits the cause. The reader is named.
+    - id: f-u4-006-c
+      text: It stretches the goal far beyond what the answer could help with.
+      why: The goal is small and fits the question. Knowing the cause of Friday waste helps pick a fix.

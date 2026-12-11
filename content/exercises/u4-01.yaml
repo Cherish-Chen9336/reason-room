@@ -1,0 +1,71 @@
+lesson: u4-01
+quiz:
+  - id: u4-01-q1
+    version: 1
+    difficulty: 1
+    prompt: 'Which one is a topic, not just a subject?'
+    options:
+      - id: u4-01-q1-a
+        text: How a new bus lane changed the morning travel times of workers in one town.
+        correct: true
+        why: It has a place, a group, and a change. You could study it closely.
+      - id: u4-01-q1-b
+        text: Public transport.
+        why: This is a large area of knowledge. It is a subject. You could not finish researching it.
+      - id: u4-01-q1-c
+        text: Buses.
+        why: This is still a subject. It is one word and has no place, group, or change.
+  - id: u4-01-q2
+    version: 1
+    difficulty: 2
+    prompt: 'Rosa wants to narrow the broad topic "Recycling". Which change helps most?'
+    options:
+      - id: u4-01-q2-a
+        text: Add limits, such as how a new bin system changed what one apartment building throws away.
+        correct: true
+        why: Adding a place, a group, or a change gives her a clear direction.
+      - id: u4-01-q2-b
+        text: Add more general words, such as "Recycling in the modern world".
+        why: More general words do not narrow the topic. It is still a large subject.
+      - id: u4-01-q2-c
+        text: Read everything on recycling first, then decide.
+        why: She would collect too many facts. Narrowing first tells her what to read.
+  - id: u4-01-q3
+    version: 1
+    difficulty: 2
+    prompt: 'A student narrows a topic to "The color of the pen used by the secretary at one club meeting last Tuesday". What is the main problem?'
+    options:
+      - id: u4-01-q3-a
+        text: It is too narrow. There is almost nothing to find out, and little to say about it.
+        correct: true
+        why: A topic can be narrowed too far. The student should go back one step and widen the place or the group.
+      - id: u4-01-q3-b
+        text: It is too broad, because it names a club.
+        why: The topic names one meeting and one pen. That is far too small, not too big.
+      - id: u4-01-q3-c
+        text: There is no problem. Narrower is always better.
+        why: Narrower is only better until you can no longer find information.
+writing:
+  - id: u4-01-w1
+    version: 1
+    task: |
+      Invent an interest, such as cooking at home, public parks, or learning a
+      language. Write three or four short lines. Name the interest and say why
+      it is a subject. Then write a narrower topic that sets at least two
+      limits (a place, a group, or a change). Finally, say where you could find
+      facts about it in two weeks. This is practice.
+    model_answer: |
+      Interest: public parks. This is a subject. It is too big to research.
+      Narrower topic: how a new playground changed the way families use one
+      small park in my town. Limits: one park (place), families (group), and
+      the new playground (change). I could find facts by counting visitors on
+      two weekends, asking ten families what they did there before the
+      playground opened, and reading the town notice about it.
+    checklist:
+      - Does it name the interest and say why it is a subject, not a topic?
+      - Does the narrower topic set at least two limits, such as a place, a group, or a change?
+      - Does it say where facts could be found, so the topic is not too narrow?
+    hints:
+      - 'Ask whether you could gather enough evidence in your time. If not, add a place, a group, or a change.'
+      - 'Weigh each weakness you find. A topic that is still too broad matters more than a small wording slip.'
+      - 'Check that you could find facts in two weeks. If not, widen the place or the group a little.'

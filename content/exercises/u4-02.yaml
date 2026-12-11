@@ -1,0 +1,73 @@
+lesson: u4-02
+quiz:
+  - id: u4-02-q1
+    version: 1
+    difficulty: 1
+    prompt: 'Why is it better to start with a question than to collect every fact about your topic?'
+    options:
+      - id: u4-02-q1-a
+        text: The question tells you which facts to look for and which to leave out.
+        correct: true
+        why: A question gives your work a direction. Without one, you end with a heap of notes and no point.
+      - id: u4-02-q1-b
+        text: Facts are not needed once you have a question.
+        why: You still need facts, and they must be good ones. The question only tells you which ones to collect.
+      - id: u4-02-q1-c
+        text: A question guarantees that the research will be quick.
+        why: No question can promise that. The aim is focus, and a good question may still take real work.
+  - id: u4-02-q2
+    version: 1
+    difficulty: 2
+    prompt: 'Which question is the best research question?'
+    options:
+      - id: u4-02-q2-a
+        text: Why do fewer teenagers visit the library now than five years ago?
+        correct: true
+        why: It can be studied with counts and short interviews, and the answer is not one quick search away.
+      - id: u4-02-q2-b
+        text: What time does the library open on Saturday?
+        why: This is a fact you can look up in a minute. It is not a research question.
+      - id: u4-02-q2-c
+        text: Would the world be a better place if there were no libraries?
+        why: No evidence could settle this one. It can only be guessed at.
+  - id: u4-02-q3
+    version: 1
+    difficulty: 2
+    prompt: 'Kofi says: "I am studying how a school lunch menu changed. I want to find out why fewer students buy lunch. I am just curious." What should he do next?'
+    options:
+      - id: u4-02-q3-a
+        text: Ask "So what?" and find something larger that the answer would help a reader understand, such as how schools can plan meals students will eat.
+        correct: true
+        why: Curiosity is a fine start. A reader still needs a reason to care, so Kofi must go past "just curious".
+      - id: u4-02-q3-b
+        text: Stay with "just curious", because that is honest and enough.
+        why: It is honest, but it gives a reader no reason to care. It is a start, not an end.
+      - id: u4-02-q3-c
+        text: Drop the question and pick a topic that is more serious.
+        why: His question is fine. It only needs a clearer reason for the reader.
+writing:
+  - id: u4-02-w1
+    version: 1
+    task: |
+      Invent a focused topic, such as how a change in bus times affected one
+      group in a town. Write one question about it that needs evidence. Then
+      name one real reader and finish two sentences: what that reader does not
+      know now, and what that reader can do after your answer. Add one
+      sentence on what is lost if no one answers. Write about 80 words. This
+      is practice.
+    model_answer: |
+      Topic: how an earlier last bus affected evening shift workers in one
+      small town. Question: why have some of these workers stopped riding the
+      bus since the last bus got earlier? Reader: the town transport office.
+      Before my answer, the office does not know if the earlier last bus is
+      the reason, so it cannot judge the change. After my answer, it can say
+      whether the new time caused the drop. If no one answers, the office may
+      judge the timetable by rider counts alone and miss who it left out.
+    checklist:
+      - Is the question focused, answerable with evidence, and more than a quick lookup?
+      - Does it name one real reader and say what that reader does not know now and can do after the answer?
+      - Does it say what is lost if no one answers, going past the writer's own curiosity?
+    hints:
+      - 'Check the question. If you could look up the answer in a minute, ask a question that needs evidence and thinking.'
+      - 'Weigh each weakness you find. A reason that says only "I am curious" matters more than a small wording slip.'
+      - 'For the last part, ask who is hurt or confused if no one answers, and write that down.'

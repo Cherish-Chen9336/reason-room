@@ -1,0 +1,72 @@
+lesson: u4-03
+quiz:
+  - id: u4-03-q1
+    version: 1
+    difficulty: 1
+    prompt: 'In this course, what is a research problem?'
+    options:
+      - id: u4-03-q1-a
+        text: Something your reader cares about that is not yet settled or understood.
+        correct: true
+        why: A research problem is a gap in knowledge that matters to a reader. It is not trouble in the everyday sense.
+      - id: u4-03-q1-b
+        text: Anything that makes your project hard to finish.
+        why: This is a practical difficulty, not a research problem. A research problem is a gap in what people know.
+      - id: u4-03-q1-c
+        text: A topic that you find interesting.
+        why: A topic names an area. It does not say what is missing or who needs it.
+  - id: u4-03-q2
+    version: 1
+    difficulty: 2
+    prompt: 'A city office keeps losing money on a parking lot. Which one is the research problem, not the practical problem?'
+    options:
+      - id: u4-03-q2-a
+        text: The office does not know which hours drivers use the lot, so it cannot decide which hours to keep the lot open.
+        correct: true
+        why: This names a gap (which hours drivers use the lot) and the consequence (it cannot decide which hours to keep the lot open).
+      - id: u4-03-q2-b
+        text: The lot is losing money every month.
+        why: This is the practical problem. It is a cost in the world, not a gap in knowledge.
+      - id: u4-03-q2-c
+        text: The lot is old and needs paint.
+        why: This is a condition of the world that someone could fix. It is not a gap in what anyone knows.
+  - id: u4-03-q3
+    version: 1
+    difficulty: 3
+    prompt: 'A writer says: "I will study why people skip breakfast. This will help end hunger in the world." What is the main weakness?'
+    options:
+      - id: u4-03-q3-a
+        text: The practical goal is too far from the question. Knowing why people skip breakfast would not clearly help end hunger.
+        correct: true
+        why: The link between the answer and the goal is a stretch. A smaller, more honest consequence would be better.
+      - id: u4-03-q3-b
+        text: A research problem may never mention a goal.
+        why: A good problem needs a consequence. The weakness here is a goal that does not fit, not that there is a goal.
+      - id: u4-03-q3-c
+        text: The writer should pick a bigger goal, such as world peace.
+        why: A bigger goal makes the stretch worse. The consequence should be one the answer can really help with.
+writing:
+  - id: u4-03-w1
+    version: 1
+    task: |
+      Invent a small situation, such as a neighborhood group that does not know
+      why few people come to its monthly meetings. Write four short parts: the
+      topic, the gap (what is not known, as a question), what the reader would
+      not know without your work, and why that matters (the consequence). Write
+      about 100 words. This is practice.
+    model_answer: |
+      Topic: attendance at a neighborhood group's monthly meetings. Gap: why
+      do few people under thirty come to the meetings? The group does not
+      know. Without this work, the reader (the group's leaders) would not know
+      if young people lack time, lack interest, or do not hear about the
+      meetings. This matters because the leaders cannot tell what keeps
+      younger residents away. They also lack evidence for a fix that fits the
+      reason, such as a new meeting time.
+    checklist:
+      - Does it state a gap as a question about something not known?
+      - Does it say what the reader would not know without the work, and who the reader is?
+      - Does it give a consequence that the reader would really care about, and not only "I am curious"?
+    hints:
+      - 'If your gap could be answered by a quick lookup, ask a question that needs evidence and thinking instead.'
+      - 'Weigh each weakness you find. A consequence that is only your own curiosity matters more than a small wording slip.'
+      - 'Name your reader. Then ask what that person could not decide while the gap stays open.'
