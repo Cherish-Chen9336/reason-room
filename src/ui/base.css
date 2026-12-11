@@ -29,6 +29,9 @@
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
+/* Hide scrollbars but keep scrolling (wheel, touch, keyboard still work). */
+html, .toc { scrollbar-width: none; }
+html::-webkit-scrollbar, body::-webkit-scrollbar, .toc::-webkit-scrollbar { display: none; }
 body {
   margin: 0;
   background: var(--bg);
