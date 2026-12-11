@@ -47,8 +47,8 @@ checking and goes straight to the answer.
 You cannot see bias directly. But it leaves marks. Ask yourself three
 questions.
 
-- **Did I react before I read?** If your answer came in a second, your habit
-  gave it, not your thinking.
+- **Did I react before I read?** If your answer came in a second, habit may
+  have given it, not your thinking.
 - **Do I care more about who said it than what it says?** A friend's claim
   and a rival's claim should get the same checks.
 - **Am I sure without a reason?** If you feel sure but cannot give one
