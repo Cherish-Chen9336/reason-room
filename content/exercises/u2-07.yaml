@@ -1,0 +1,73 @@
+lesson: u2-07
+quiz:
+  - id: u2-07-q1
+    version: 1
+    difficulty: 1
+    prompt: 'Ana visits one market stall and finds the fruit is rotten. She says: "The whole market sells rotten fruit." What is the fairest claim her evidence supports?'
+    options:
+      - id: u2-07-q1-a
+        text: One stall I visited had rotten fruit.
+        correct: true
+        why: She saw one stall. A claim should be no bigger than the cases behind it.
+      - id: u2-07-q1-b
+        text: Most stalls in this market sell rotten fruit.
+        why: One stall is not enough to say most. The claim is still too broad.
+      - id: u2-07-q1-c
+        text: Fruit in markets is never fresh.
+        why: This is even broader. One stall cannot support a claim about all markets.
+  - id: u2-07-q2
+    version: 1
+    difficulty: 2
+    prompt: 'A club leader says: "Attendance fell only because we moved to a new room." What is the best reply?'
+    options:
+      - id: u2-07-q2-a
+        text: Ask what other causes there could be, such as the season or other events, and how much each one matters.
+        correct: true
+        why: A fall in attendance may have several causes. The leader names one, so this reply tests whether there are others.
+      - id: u2-07-q2-b
+        text: Agree, because the leader knows the club best.
+        why: Knowing the club well does not show that there is only one cause.
+      - id: u2-07-q2-c
+        text: Blame the leader for the fall.
+        why: This is another one-cause claim, and it has no evidence either.
+  - id: u2-07-q3
+    version: 1
+    difficulty: 2
+    prompt: 'Kai starts using a new pen on Monday. His exam grade rises on Tuesday. He says the pen raised the grade. What is wrong with this?'
+    options:
+      - id: u2-07-q3-a
+        text: The pen came first, but order does not prove cause. Other causes, such as more study, are possible.
+        correct: true
+        why: Coming first is not enough. The grade may have risen by coincidence or for a different reason. This does not prove that the pen did nothing, only that the claim needs more evidence.
+      - id: u2-07-q3-b
+        text: Nothing is wrong, because the pen came before the grade.
+        why: Time order alone cannot show a cause. Many events come before others without causing them.
+      - id: u2-07-q3-c
+        text: Nothing is wrong, because the grade went up.
+        why: A rise in the grade does not show what caused it.
+writing:
+  - id: u2-07-w1
+    version: 1
+    task: |
+      A neighbor says: "A speed bump was built on our street in May. Two shops
+      closed in June. The bump is the only reason, even though both shop owners
+      told me the rent rise in April was part of why they closed. I asked three neighbors and they all hate it, so
+      everyone does." Write a short answer. Name the three
+      weaknesses. Then say what you would check. You may invent details. This
+      is practice.
+    model_answer: |
+      The neighbor claims the bump caused the closures because it came first.
+      That is the order trap. The shops may have closed for other reasons. The
+      neighbor also names only one cause, but the owners said the rent rise
+      also played a part. That is an oversimplified cause. Third, three neighbors
+      are not everyone. That is a hasty generalization. A fair claim is that
+      three neighbors dislike the bump. I would ask the owners why they closed. I
+      would also ask more neighbors, and check sales before the bump.
+    checklist:
+      - Does it name the claimed cause from order, the single cause, and the claim about everyone from three neighbors?
+      - Does it say what to check, such as asking the shop owners, other causes, or more neighbors?
+      - Does it give a fairer, smaller claim, such as that three neighbors dislike the bump?
+    hints:
+      - 'For the cause, ask: "What else happened between May and June?"'
+      - 'For the neighbors, try: "I only know about ___ people, so I can only say ___."'
+      - 'Weigh each weakness. Which is the strongest reason to doubt the claim, and what single fact would help most?'

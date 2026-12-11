@@ -117,3 +117,164 @@
     - id: f-u2-006-c
       text: It offers only two choices.
       why: The speaker offers no two-choice trap. A week-long trial is another option.
+- id: f-u2-007
+  version: 1
+  lesson: u2-04
+  setting: daily
+  difficulty: 2
+  argument: |
+    "Our building rule says no visitors after 9 p.m., no exceptions. A
+    neighbor fainted at 9:30, and the ambulance crew wants to come in. Sorry,
+    a rule is a rule. They must wait outside."
+  options:
+    - id: f-u2-007-a
+      text: It treats a rule as having no exceptions, even where the reason for the rule is not served.
+      correct: true
+      why: The rule is meant to keep the building quiet and safe at night. An ambulance crew does not break that purpose. The speaker refuses to look at the case.
+    - id: f-u2-007-b
+      text: "No flaw: a clear rule must always be followed."
+      why: A clear rule is useful, but it has a reason. Here the reason does not apply to the emergency crew.
+    - id: f-u2-007-c
+      text: It claims that nothing is really right or wrong.
+      why: The speaker holds the rule too firmly. That is the opposite problem.
+- id: f-u2-008
+  version: 1
+  lesson: u2-04
+  setting: daily
+  difficulty: 2
+  argument: |
+    "I think lying to a friend to get their money is wrong, whoever does it and
+    wherever they live. I also know some cases are hard. If a lie protected
+    someone from harm, I would look at the facts before I judged it."
+  options:
+    - id: f-u2-008-a
+      text: "No flaw: the speaker holds a firm standard and is still willing to look at hard cases."
+      correct: true
+      why: The speaker keeps a clear standard and does not refuse to look at unusual cases. Both extremes are avoided.
+    - id: f-u2-008-b
+      text: It treats a rule as having no exceptions.
+      why: The speaker names a hard case and promises to look at the facts. That allows for exceptions.
+    - id: f-u2-008-c
+      text: It claims that nothing is really right or wrong.
+      why: The speaker says lying for money is wrong. That is a standard, not the claim that nothing is wrong.
+- id: f-u2-009
+  version: 1
+  lesson: u2-05
+  setting: work
+  difficulty: 1
+  argument: |
+    "The library is moving to a new check-out app next month. I have not read
+    what it does, but new apps are always better than old systems. I fully
+    support it."
+  options:
+    - id: f-u2-009-a
+      text: It supports a change only because it is new, without looking at what it does.
+      correct: true
+      why: The speaker has not read what the app does. Being new does not show that it fixes a problem or that the cost is fair.
+    - id: f-u2-009-b
+      text: "No flaw: new tools are better, so supporting the change is sensible."
+      why: A tool is not better only because it is new. The change has to be judged by its details.
+    - id: f-u2-009-c
+      text: It offers only two choices when other options exist.
+      why: The speaker offers no two-choice trap. The weakness is supporting a change only for being new.
+- id: f-u2-010
+  version: 1
+  lesson: u2-05
+  setting: work
+  difficulty: 2
+  argument: |
+    "At first I disliked the new office hours rule. Then I wrote down what it
+    fixes, who it helps, and what it costs. A two-week trial showed shorter
+    waits. So I now support it. I still want a late slot kept for people who
+    work until five."
+  options:
+    - id: f-u2-010-a
+      text: "No flaw: the speaker notices the first reaction and judges the change by its details and a trial."
+      correct: true
+      why: The speaker names the first dislike, looks at what the change fixes and costs, and uses trial results. The speaker also keeps a fair concern for those who lose.
+    - id: f-u2-010-b
+      text: It supports a change only because it is new.
+      why: The speaker backs the change because of results from a trial, not because it is new.
+    - id: f-u2-010-c
+      text: It rejects a change only because it is unfamiliar.
+      why: The speaker first disliked it but then checked. The final view rests on the details.
+- id: f-u2-011
+  version: 1
+  lesson: u2-06
+  setting: work
+  difficulty: 2
+  argument: |
+    "When our designer was late with the logo, I told the client she needed
+    more time to do good work. When the other firm's designer was late, I told
+    the client that they are careless and cannot be trusted."
+  options:
+    - id: f-u2-011-a
+      text: It judges the same fault by an easy test for one side and a harder test for the other.
+      correct: true
+      why: The same delay is called a need for time for one designer and carelessness for the other. This is a double standard.
+    - id: f-u2-011-b
+      text: "No flaw: the speaker knows her own designer better, so she can judge her more kindly."
+      why: Knowing someone is a fair reason to know more about them. It is not a reason to use a different test for the same fault.
+    - id: f-u2-011-c
+      text: It follows the crowd.
+      why: No crowd is mentioned. The weakness is two different tests for the same fault.
+- id: f-u2-012
+  version: 1
+  lesson: u2-06
+  setting: work
+  difficulty: 2
+  argument: |
+    "I think the new schedule helps, but I will check. I decided the tests
+    before I looked: late orders and complaints over four weeks. I will use the
+    same tests on the old schedule. I will ask a colleague who disagrees to
+    check my numbers, and I will not decide until both sets are in."
+  options:
+    - id: f-u2-012-a
+      text: "No flaw: the speaker sets tests in advance, applies them to both sides, and waits for the evidence."
+      correct: true
+      why: The speaker picked the tests first, will use them for both schedules, invites a check from someone who disagrees, and delays the decision.
+    - id: f-u2-012-b
+      text: It looks only at evidence that supports the speaker's view.
+      why: The speaker will measure both schedules and ask a person who disagrees to check.
+    - id: f-u2-012-c
+      text: It reaches a conclusion too early.
+      why: The speaker says the decision comes after both sets of results are in.
+- id: f-u2-013
+  version: 1
+  lesson: u2-07
+  setting: daily
+  difficulty: 1
+  argument: |
+    "Our gym changed its music last week. This week three members quit. The new
+    music is the reason people are leaving."
+  options:
+    - id: f-u2-013-a
+      text: It claims a cause only because one event came before the other.
+      correct: true
+      why: The music changed first and members quit afterward. Order alone does not show a cause. Prices, moves, or the season could be the reason.
+    - id: f-u2-013-b
+      text: "No flaw: the music changed and then members left, so the music is the cause."
+      why: Time order is only a clue. Without more evidence, the quitting may have another cause.
+    - id: f-u2-013-c
+      text: It attacks the person instead of the idea.
+      why: Nobody is attacked. The weakness is that the cause is claimed only from the order of events.
+- id: f-u2-014
+  version: 1
+  lesson: u2-07
+  setting: daily
+  difficulty: 2
+  argument: |
+    "I visited twelve shops on that street. Three had slow service. So I can
+    say that some shops on that street are slow. I would need to visit more,
+    and see them on different days, before I said most of them are."
+  options:
+    - id: f-u2-014-a
+      text: "No flaw: the speaker makes a claim no bigger than the evidence, and says what more is needed."
+      correct: true
+      why: Three slow shops out of twelve supports "some". The speaker does not claim most or all and names what would be needed to say more.
+    - id: f-u2-014-b
+      text: It makes a broad claim from a few cases.
+      why: The speaker keeps the claim small, saying only "some", and asks for more visits before saying more.
+    - id: f-u2-014-c
+      text: It names one cause for a result with many causes.
+      why: The speaker does not name any cause. The claim is about how many shops are slow.

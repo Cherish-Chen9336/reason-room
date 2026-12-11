@@ -1,0 +1,72 @@
+lesson: u2-04
+quiz:
+  - id: u2-04-q1
+    version: 1
+    difficulty: 1
+    prompt: 'A shop sign says: "No refunds for any reason." A customer opens a box and finds it empty. Which reply shows all-or-nothing thinking?'
+    options:
+      - id: u2-04-q1-a
+        text: '"The sign says no refunds, so an empty box is not our problem."'
+        correct: true
+        why: This reply uses the rule without asking what it is for. A no-refund sign is meant for people who change their minds, not for a box that arrived empty.
+      - id: u2-04-q1-b
+        text: '"We seldom give refunds, but an empty box is unusual. Let us look at it."'
+        why: This reply keeps the rule and still looks at the case. That is the fair way.
+      - id: u2-04-q1-c
+        text: '"I am not sure what the rule is for. Let me ask the manager."'
+        why: Asking what a rule is for is the right first step. It is the opposite of all-or-nothing thinking.
+  - id: u2-04-q2
+    version: 1
+    difficulty: 2
+    prompt: 'Someone says: "People disagree about what is fair, so nothing is really unfair." Which test fits best?'
+    options:
+      - id: u2-04-q2-a
+        text: Ask if the person could live by this view, for example if they would accept being treated unfairly.
+        correct: true
+        why: A good test is whether a view can be used consistently in daily life. Most people would call it unfair if they were cheated, which clashes with the view.
+      - id: u2-04-q2-b
+        text: Count how many people agree with the person.
+        why: Counting agreement does not show if the view works. Many people can hold a view they cannot live by.
+      - id: u2-04-q2-c
+        text: Ask how strongly the person feels about it.
+        why: Strong feeling does not show that a view is sound. The test is whether the view can be used without clashing with the person's own life.
+  - id: u2-04-q3
+    version: 1
+    difficulty: 2
+    prompt: 'A coach says: "Never skip the warm-up. If something unusual happens, I will hear the facts first." Is this all-or-nothing thinking?'
+    options:
+      - id: u2-04-q3-a
+        text: No. The rule is firm, but the coach is willing to look at unusual cases.
+        correct: true
+        why: A firm rule is not the error. The error is refusing to look at the facts of a case. This coach does look.
+      - id: u2-04-q3-b
+        text: Yes, because any firm rule is all-or-nothing.
+        why: A firm rule can be a good rule. All-or-nothing thinking means refusing every exception, even when the reason for the rule is not served.
+      - id: u2-04-q3-c
+        text: Yes, because the word "never" always shows the error.
+        why: A strong word does not decide it. What matters is whether the person will still look at the case.
+writing:
+  - id: u2-04-w1
+    version: 1
+    task: |
+      A friend says two things. First: "Our club rule is that anyone who
+      misses a practice is out, no matter why." Second: "Who can say being
+      unfair is wrong? It is only an opinion." Write a short answer. Name the
+      weakness in each claim. Then give one test or question you would use on
+      each. You may invent details. This is practice.
+    model_answer: |
+      The first claim is all-or-nothing thinking. It allows no exceptions, even
+      when the reason for the rule is not served. I would ask what the rule is
+      for. If it is to keep the group strong, then a player who missed one
+      practice because of a family emergency does not harm that. The second
+      claim says nothing is really wrong. I would ask if my friend could live
+      by it. If someone were unfair to my friend, would my friend say, "That is
+      fine"? Probably not. A view that does not fit daily life is weak.
+    checklist:
+      - Does it name all-or-nothing thinking for the first claim?
+      - Does it name the claim that nothing is really wrong for the second?
+      - Does it give a test for each, such as asking what the rule is for and asking if the view can be lived by?
+    hints:
+      - 'For the first claim, try: "The rule is meant to ___, but in this case ___."'
+      - 'For the second claim, try: "Could my friend live by this if someone were unfair to them?"'
+      - 'Weigh each weakness. Say whether the club rule is bad in itself, or only bad when no exceptions are allowed.'

@@ -1,0 +1,72 @@
+lesson: u2-05
+quiz:
+  - id: u2-05-q1
+    version: 1
+    difficulty: 1
+    prompt: 'A shop owner says: "We should switch to the new till system. New systems are always better." What is the best question to ask?'
+    options:
+      - id: u2-05-q1-a
+        text: What problem does it fix, and what will it cost?
+        correct: true
+        why: The claim rests only on the system being new. Asking what it fixes and what it costs turns the question to the details of this change.
+      - id: u2-05-q1-b
+        text: How new is it?
+        why: Being newer does not show that it is better. That is the weak point in the claim.
+      - id: u2-05-q1-c
+        text: Why does the owner like new things so much?
+        why: This is about the person. The better question is about the change.
+  - id: u2-05-q2
+    version: 1
+    difficulty: 2
+    prompt: 'A neighbor says: "Do not change the bus route. We have had it for thirty years." What kind of reason is this?'
+    options:
+      - id: u2-05-q2-a
+        text: A reason from habit. It does not say whether the new route would be better or worse.
+        correct: true
+        why: Age alone does not show that a route is good. A fair reason would say what the old route does well or what the new route would lose.
+      - id: u2-05-q2-b
+        text: A strong reason, because anything old has been proven.
+        why: Long use is not proof of quality. The route may have worked badly all that time.
+      - id: u2-05-q2-c
+        text: A strong reason, because most people dislike change.
+        why: Many people disliking change does not tell us about this change. It is also a crowd reason, not a check of the details.
+  - id: u2-05-q3
+    version: 1
+    difficulty: 2
+    prompt: 'A club tests a new sign-up form for a month. It is slower and gives more mistakes, so the club keeps the old form. Is this a bias against change?'
+    options:
+      - id: u2-05-q3-a
+        text: No. The club decided after checking the details of this change.
+        correct: true
+        why: Bias means deciding from habit or feeling. The club tested the form, looked at the results, and judged by them. A fair check can end in "keep the old way".
+      - id: u2-05-q3-b
+        text: Yes, because refusing a change always shows the bias.
+        why: Refusing a change is fine when the evidence supports it. The error is refusing without looking.
+      - id: u2-05-q3-c
+        text: Yes, because they should accept new things to be fair.
+        why: Fairness means following the evidence. It does not mean accepting every new thing.
+writing:
+  - id: u2-05-w1
+    version: 1
+    task: |
+      Your office plans to move the weekly team meeting from Monday morning to
+      Friday afternoon. One coworker says: "Great! Change is always good." Another
+      says: "Terrible. We have always met on Monday." Write a short answer. Name
+      the weakness in each reaction. Then list three questions you would ask
+      about the change. You may invent details. This is practice.
+    model_answer: |
+      The first coworker has a bias for change. "Always good" is a habit of
+      liking what is new, and it is not a reason. The second coworker has a
+      bias against change. "We have always done it" is only habit. Neither one
+      has looked at this change. I would ask three questions. What problem does
+      the move fix? Who gains and who loses, for example people who leave early
+      on Friday? What would we learn from a one-month trial? I would decide after
+      I see the answers.
+    checklist:
+      - Does it name a lean for change in the first reaction and a lean against change in the second?
+      - Does it say that neither reaction looks at the details?
+      - Does it list three questions about the change, such as what it fixes, who gains or loses, and what a trial would show?
+    hints:
+      - 'For each coworker, ask: "Is this a reason about the change, or only a feeling about new and old?"'
+      - 'For your questions, try: "What problem does it fix?" and "Who gains and who loses?"'
+      - 'Weigh each coworker fairly. Say whether the Monday meeting might in fact be the better choice, and what would show it.'

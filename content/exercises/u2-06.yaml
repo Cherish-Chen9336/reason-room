@@ -1,0 +1,73 @@
+lesson: u2-06
+quiz:
+  - id: u2-06-q1
+    version: 1
+    difficulty: 1
+    prompt: 'Tara wants to show her study method works. She asks three friends who did well with it, and she skips two who did badly. What error is this?'
+    options:
+      - id: u2-06-q1-a
+        text: One-sided evidence, because she looked only at cases that support her.
+        correct: true
+        why: She picked the friends who help her case and left out the ones who do not. The two friends who did badly are part of the evidence.
+      - id: u2-06-q1-b
+        text: A hasty conclusion, because she asked too few friends.
+        why: The main problem is not the number of friends. It is that she chose them to fit her view.
+      - id: u2-06-q1-c
+        text: A double standard, because she used two different tests.
+        why: She did not use two tests. She simply left out the cases that go against her.
+  - id: u2-06-q2
+    version: 1
+    difficulty: 2
+    prompt: 'A manager calls a late change of plan "flexible" when her own team does it, and "disorganized" when another team does it. What is the best fix?'
+    options:
+      - id: u2-06-q2-a
+        text: Decide the tests in advance and use the same ones for both teams.
+        correct: true
+        why: A double standard uses two rulers. Choosing the tests first and using them for both sides makes the judgment fair.
+      - id: u2-06-q2-b
+        text: Call both teams disorganized.
+        why: This swaps one unfair word for another. It does not set a test and apply it.
+      - id: u2-06-q2-c
+        text: Stop judging any team.
+        why: Judging is needed. The point is to judge by the same tests.
+  - id: u2-06-q3
+    version: 1
+    difficulty: 2
+    prompt: 'A parcel has not arrived by noon. Which response avoids a hasty conclusion?'
+    options:
+      - id: u2-06-q3-a
+        text: List other explanations, such as a late shipment or a neighbor holding it, and check the tracking page before deciding.
+        correct: true
+        why: This response looks at more than one explanation and waits for evidence that can tell them apart.
+      - id: u2-06-q3-b
+        text: Decide that the courier is lazy.
+        why: The first explanation that comes to mind is not necessarily the right one. Nothing yet supports this.
+      - id: u2-06-q3-c
+        text: Decide that the parcel was stolen, because that is the most serious reason.
+        why: A dramatic reason is not a likely one. It needs evidence like any other.
+writing:
+  - id: u2-06-w1
+    version: 1
+    task: |
+      Dev has just bought a laptop. He reads only the reviews that praise it. He
+      says a bad review of his laptop is "picky". A similar bad review of a rival
+      laptop is "a serious problem". Then the shop delivers one day late, and
+      he decides the shop is a scam. Write a short answer. Name the three
+      weaknesses in his thinking. Then give one fix for each. You may invent
+      details. This is practice.
+    model_answer: |
+      First, Dev has one-sided evidence. He reads only the praise. A fix is to
+      read the bad reviews first. Second, he has a double standard. He calls the
+      same fault "picky" for his laptop and "serious" for the rival. A fix is to
+      choose the tests first, such as battery and repair record, and use them for
+      both. Third, he reaches a hasty conclusion about the shop. One late
+      delivery has other causes, such as weather or a courier problem. A fix is to
+      list the other explanations and wait for more evidence.
+    checklist:
+      - Does it name one-sided evidence, a double standard, and a hasty conclusion?
+      - Does it give a fix for each, such as reading the other side first, using the same tests, and listing other explanations?
+      - Does it tie each weakness to something Dev does in the story?
+    hints:
+      - 'For the reviews, ask: "What evidence would show I am wrong, and have I read it?"'
+      - 'For the double standard, ask: "Would I use the same word if the laptops were swapped?"'
+      - 'Weigh each weakness. Which one most affects whether his laptop is a good buy, and which one only affects his view of the shop?'
