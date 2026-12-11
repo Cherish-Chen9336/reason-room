@@ -103,7 +103,9 @@ The apps show it as a "Read in the book" box at the end of the lesson. Each
 entry needs all five fields:
 
 - `book`, `edition`, `chapter`: the same checks as `based_on`.
-- `pages`: text, such as `"4–14"`.
+- `pages`: text, such as `"4–14"`. For The Craft of Research, write the
+  chapter and section numbers instead of pages, for example
+  `"Ch. 3, sections 3.1–3.2"`.
 - `note`: plain English, 30 words or fewer. It says what to look for on those
   pages, in the course's own words. It never quotes or closely paraphrases the
   book, and it has no quotation marks. Single quotes count too: a note is
@@ -230,8 +232,8 @@ learner learns to judge, not to hunt for a flaw every time.
 
 Automatic checks can't judge truth or teaching quality. Each lesson gets:
 
-1. **Accuracy**: Claude or Codex checks the ideas against the cited pages in
-   the right edition.
+1. **Accuracy**: Claude or Codex checks the ideas against the cited pages (or
+   chapter and section numbers) in the right edition.
 2. **Originality**: no close paraphrase of the books, and examples are
    invented (see "Copyright" in `DECISIONS.md`).
 3. **Defensible answers**: each correct answer is clearly right, and each

@@ -347,3 +347,12 @@ skipped. The audit files are working notes, and the repo is public.
 Decision: audits are saved under `.cc-suite/audits/` and kept out of git by
 `.gitignore`. Each task passes Pullo's checks, the Codex review, Vorenus
 verification, and the Posca ledger check before commit.
+
+## 2026-12-11: The Craft of Research pointers use chapter and section numbers
+
+Our copy of The Craft of Research is an e-book with no printed page numbers.
+The owner said to ignore page numbers and use the chapter number.
+
+Decision: for The Craft of Research, the `pages` field holds text such as
+"Ch. 3, sections 3.1–3.2". The validator already accepts any text there, so
+there is no code change. Pages for Beyond Feelings stay as they are.
