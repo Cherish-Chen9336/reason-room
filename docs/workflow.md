@@ -20,6 +20,12 @@ These steps apply to every task in this project.
 
    Stdin must come from `/dev/null`. Fix real findings, then recheck. Do one
    final check after the last fix.
+
+   Book check rule: check the book only against the private copy, which
+   is the book file we own, unpacked in `/home/web-ella/.claude/scratch-rr/`
+   (`cor/` for The Craft of Research, `bf.txt` for Beyond Feelings). Never use
+   web copies, search results, or any other copy of the book. Say so in the
+   review prompt.
 4. **Verify.** Vorenus runs the "done when" checks himself and reads the diff.
    Vorenus is read-only.
 5. **Ledger check.** Posca checks the ledger rules.

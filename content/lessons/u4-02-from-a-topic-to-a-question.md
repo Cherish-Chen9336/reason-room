@@ -2,19 +2,19 @@
 id: u4-02
 version: 1
 unit: u4
-title: From a topic to a question, and So what?
+title: Ask a question that matters
 minutes: 11
 skill: Turn a focused topic into a question you want to answer, then ask "So what?" to check that it matters to a reader
 based_on:
   - book: craft-of-research
     edition: 4
     chapter: 3
-    pages: "Ch. 3, sections 3.3–3.4"
+    pages: "Ch. 3, sections 3.3–3.4; Ch. 4, section 4.2"
 read_in_book:
   - book: craft-of-research
     edition: 4
     chapter: 3
-    pages: "Ch. 3, sections 3.3–3.4"
+    pages: "Ch. 3, sections 3.3–3.4; Ch. 4, section 4.2"
     note: Read why a question works better than a pile of notes, and how the authors test whether a question matters to anyone else.
 key_terms:
   - term: research question
@@ -78,8 +78,8 @@ the others as notes. One strong question gives your work a direction.
 
 Now ask a harder question about your question: **So what?**
 
-So what if you cannot answer it? What do we lose? Why would someone else want
-to know the answer?
+Picture the question staying unanswered. Who is worse off? Why would someone
+else want the answer?
 
 At first your answer may be, "I am just curious." That is fine to begin with.
 But your reader will ask too. In the end you need a reason that goes past

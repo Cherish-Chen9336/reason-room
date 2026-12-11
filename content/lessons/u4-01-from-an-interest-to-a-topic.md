@@ -2,19 +2,19 @@
 id: u4-01
 version: 1
 unit: u4
-title: From an interest to a topic
+title: Start with what you care about
 minutes: 10
 skill: Turn a personal interest into a topic, then narrow a broad topic to one you can research in the time you have
 based_on:
   - book: craft-of-research
     edition: 4
     chapter: 3
-    pages: "Ch. 3, sections 3.1–3.2"
+    pages: "Ch. 3, opening and sections 3.1–3.3"
 read_in_book:
   - book: craft-of-research
     edition: 4
     chapter: 3
-    pages: "Ch. 3, sections 3.1–3.2"
+    pages: "Ch. 3, opening and sections 3.1–3.3"
     note: Read how the authors tell a subject from a topic and show ways to make a broad topic smaller.
 key_terms:
   - term: subject

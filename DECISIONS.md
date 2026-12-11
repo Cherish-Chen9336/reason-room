@@ -356,3 +356,12 @@ The owner said to ignore page numbers and use the chapter number.
 Decision: for The Craft of Research, the `pages` field holds text such as
 "Ch. 3, sections 3.1–3.2". The validator already accepts any text there, so
 there is no code change. Pages for Beyond Feelings stay as they are.
+
+## 2026-12-11: Book checks use only the private copy
+
+An outside web copy of a book was used in a review. That copy may not match
+the edition we own, so its results cannot be trusted.
+
+Decision: only the private copy (the book file we own, unpacked in
+`/home/web-ella/.claude/scratch-rr/`) may be used to check the book. Reviewers
+and agents must never use web copies, search results, or any other copy.
