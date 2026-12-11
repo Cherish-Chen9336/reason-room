@@ -12,7 +12,8 @@ and a private claude.ai page. See `PLAN.md` for the roadmap and
   decisions and reviews behavior and lesson clarity.
 - Explain choices in plain English. Define logic and engineering terms the
   first time they come up.
-- Plan each step and get the owner's approval before building. Commit after
+- Plan each step, or each unit, and get the owner's approval before building.
+  The owner decides which of the two applies. Commit after
   each step once the tests pass. Log each decision in `DECISIONS.md`.
 - Workflow steps and the Codex audit rule are in docs/workflow.md.
 - Get an independent Codex review after each step.
