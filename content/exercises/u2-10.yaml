@@ -1,0 +1,76 @@
+lesson: u2-10
+quiz:
+  - id: u2-10-q1
+    version: 1
+    difficulty: 1
+    prompt: 'In the four-step checklist, which step asks whether a reason is only the claim in new words?'
+    options:
+      - id: u2-10-q1-a
+        text: Step 3, the wording.
+        correct: true
+        why: Circular reasoning is an error in the words. Step 3 checks for clashes, repeated claims, misused authority, false comparisons, and feelings used in place of reasons.
+      - id: u2-10-q1-b
+        text: Step 1, the claim.
+        why: Step 1 asks whether the claim is too broad, too simple, or too sure. It does not check how reasons are worded.
+      - id: u2-10-q1-c
+        text: Step 4, the other side.
+        why: Step 4 looks at how the speaker treats people who disagree.
+  - id: u2-10-q2
+    version: 1
+    difficulty: 2
+    prompt: 'A speaker says: "My plan is the best because it is better than all others. Anyone who disagrees has never run a business." What is the best reading?'
+    options:
+      - id: u2-10-q2-a
+        text: The reason is circular, and the second sentence attacks people instead of answering them. Two errors are present.
+        correct: true
+        why: '"Best" and "better than all others" are the same claim. The second sentence attacks people who disagree. It gives no reply to their point.'
+      - id: u2-10-q2-b
+        text: There is only one error, because the first one covers the second.
+        why: Both sentences have a separate weakness. One does not cancel the other.
+      - id: u2-10-q2-c
+        text: There is no error, because the speaker sounds sure.
+        why: Sounding sure is not a reason.
+  - id: u2-10-q3
+    version: 1
+    difficulty: 2
+    prompt: 'A reader finds one loud error in an argument: a famous singer is cited on health. What should the reader do next?'
+    options:
+      - id: u2-10-q3-a
+        text: Keep checking the claim, reasons, wording, and other side, because a loud error can hide a quieter one.
+        correct: true
+        why: The singer may be the most obvious flaw, not the only one. The checklist helps find the rest. It does not prove the claim is false.
+      - id: u2-10-q3-b
+        text: Stop, because one error is enough to reject the argument.
+        why: One error shows only that part is weak. It does not show that nothing else is wrong.
+      - id: u2-10-q3-c
+        text: Ignore the singer and accept the rest.
+        why: The rest has not been checked.
+writing:
+  - id: u2-10-w1
+    version: 1
+    task: |
+      A shop owner says: "Our sales fell after we changed the sign. The sign is
+      the only reason. All our regulars say they hate it. A well-known
+      actor told me the old color was lucky. A shop is like a person: change its
+      face and it stops being itself. Anyone who likes the new sign does not
+      love this street." Write a short answer. Use the four steps. Name at
+      least four weaknesses. Then say what you would ask or check. You may
+      invent details. This is practice.
+    model_answer: |
+      Step 2, reasons: Sales fell after the sign changed. That is the order
+      trap, and the sign is named as the only reason, which is an oversimplified
+      cause. "All our regulars" is a broad claim without evidence. Step 3, wording:
+      an actor is not an expert on color or shops, and a shop is not a person
+      in the way that matters: a new sign changes how people find the shop, not
+      what it sells or who runs it. That is a false analogy. Step 4, the other side: saying that anyone who
+      likes the sign does not love the street is an attack on people instead of
+      their view. I would check sales by week, other causes such as the season,
+      and ask more customers, including those who like the sign.
+    checklist:
+      - Does it use the steps, or clearly cover the claim, reasons, wording, and the other side?
+      - Does it name at least four weaknesses, such as the order trap, the single cause, the broad claim, the misused authority, the false analogy, or the personal attack?
+      - Does it say what to check, such as sales by week, other causes, or asking more customers?
+    hints:
+      - 'For the cause, ask: "What else changed when the sign changed?"'
+      - 'For the wording, ask: "Is the actor an expert here? Is a shop really like a person?"'
+      - 'Weigh each weakness. Which one most weakens the claim, and which fact would you check first?'

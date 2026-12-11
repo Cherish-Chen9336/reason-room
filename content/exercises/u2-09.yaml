@@ -1,0 +1,75 @@
+lesson: u2-09
+quiz:
+  - id: u2-09-q1
+    version: 1
+    difficulty: 1
+    prompt: 'Rosa says: "Our delivery times got slower this month." Her boss says: "Rosa has a bad attitude, so ignore her." What is the weakness?'
+    options:
+      - id: u2-09-q1-a
+        text: It attacks the person instead of the claim about delivery times.
+        correct: true
+        why: Rosa's attitude does not show whether the delivery times got slower. The boss should check the times.
+      - id: u2-09-q1-b
+        text: It is a straw man, because the boss changed what Rosa said.
+        why: The boss did not restate her claim in a weaker form. The boss went after Rosa herself.
+      - id: u2-09-q1-c
+        text: No weakness, because a bad attitude is a good reason to ignore someone.
+        why: A claim is true or false whatever the speaker's attitude. The facts can be checked.
+  - id: u2-09-q2
+    version: 1
+    difficulty: 2
+    prompt: 'Jo says: "Rush hour is shorter on Fridays." Ali asks: "How do you know?" Jo says: "Prove that it is not." What is the weakness?'
+    options:
+      - id: u2-09-q2-a
+        text: Jo shifts the burden of proof. Jo made the claim and still owes a reason.
+        correct: true
+        why: Whoever makes a claim must support it when asked. Jo asked Ali to disprove it instead. This does not show the claim is false.
+      - id: u2-09-q2-b
+        text: Ali should have proved the claim false before asking.
+        why: Ali only asked for a reason. The duty to support the claim stays with Jo.
+      - id: u2-09-q2-c
+        text: There is no weakness, because nobody can prove what they did not see.
+        why: Jo could give a reason, such as traffic counts or personal trips. Without any reason the claim is only a guess.
+  - id: u2-09-q3
+    version: 1
+    difficulty: 2
+    prompt: 'Tia says: "I would like us to start meetings ten minutes later." Omar answers: "So you think we should let people be late all the time." What is the best reply?'
+    options:
+      - id: u2-09-q3-a
+        text: Say what you actually said, give your reason for the new time, and ask Omar to answer that.
+        correct: true
+        why: Omar replaced Tia's idea with a weaker one that she did not say. The fix is to restate the real claim and bring the talk back to it.
+      - id: u2-09-q3-b
+        text: Agree with Omar to keep the peace.
+        why: Tia would then accept a view she does not hold.
+      - id: u2-09-q3-c
+        text: Say Omar is always rude.
+        why: This is a personal attack. It does not deal with what Omar did to her claim.
+writing:
+  - id: u2-09-w1
+    version: 1
+    task: |
+      Mina says: "The office should have a quiet room for calls." Her boss
+      answers: "You work from home too often to understand this office. Besides,
+      the coffee machine is broken. So you want us to stop all meetings. I will
+      not hear more. The office works fine as it is, and you cannot prove it
+      does not." Write a short
+      answer. Name at least four weaknesses in the boss's reply. Then say how the
+      boss could have replied fairly. You may invent details. This is practice.
+    model_answer: |
+      The boss attacks the person: working from home often does not show
+      whether a quiet room helps. The coffee machine is a change of subject,
+      because it does not answer Mina's idea. "You want us to stop all meetings"
+      is a straw man, since Mina never said that. "I will not hear more" is
+      automatic rejection. "The office works fine, and you cannot prove it does not" shifts the burden of
+      proof, because the boss made a claim and gave no reason for it. A fair
+      reply would restate Mina's idea in her words, ask what problem the room
+      solves, and weigh the cost against the gain.
+    checklist:
+      - Does it name the personal attack and the change of subject, with a short reason for each?
+      - Does it name the straw man, the automatic rejection, and the shifted burden of proof?
+      - Does it say how the boss could reply fairly, such as restating Mina's idea and weighing it?
+    hints:
+      - 'For each sentence, ask: "Does this answer what Mina actually said?"'
+      - 'For the straw man, compare what Mina said with what the boss says she wants.'
+      - 'Weigh each weakness. Which one does the most to avoid the real question?'

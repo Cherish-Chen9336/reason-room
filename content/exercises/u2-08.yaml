@@ -1,0 +1,77 @@
+lesson: u2-08
+quiz:
+  - id: u2-08-q1
+    version: 1
+    difficulty: 1
+    prompt: 'A manager says: "Our app is the most loved because users love it more than any other app." What is the weakness?'
+    options:
+      - id: u2-08-q1-a
+        text: It is circular reasoning. The reason only repeats the claim in other words.
+        correct: true
+        why: '"Most loved" and "loved more than any other" mean the same thing. No separate evidence is given, such as ratings or sales.'
+      - id: u2-08-q1-b
+        text: It is a false analogy, because it compares the app to other apps.
+        why: There is no claim that the apps are alike. The reason is only the claim again.
+      - id: u2-08-q1-c
+        text: No weakness, because many users love it.
+        why: The sentence gives no count or evidence of what users feel. It only repeats itself.
+  - id: u2-08-q2
+    version: 1
+    difficulty: 2
+    prompt: 'A well-known actor says on a video: "This diet stops diabetes. Trust me." What is the best reply?'
+    options:
+      - id: u2-08-q2-a
+        text: Ask whether the actor is an expert on diabetes and what the claim is based on.
+        correct: true
+        why: Acting is not expertise in medicine. No support was given. This reply checks both points. It does not prove the diet fails.
+      - id: u2-08-q2-b
+        text: Agree, because the actor is famous and many people trust the actor.
+        why: Fame is not expertise in this topic.
+      - id: u2-08-q2-c
+        text: Reject the diet, because the actor is not a doctor.
+        why: The claim could still be true. The missing expertise means the claim needs support, not that it is false.
+  - id: u2-08-q3
+    version: 1
+    difficulty: 2
+    prompt: 'A flyer says: "Think of the sad dogs in the shelter. Vote yes on the new tax." What is the weakness?'
+    options:
+      - id: u2-08-q3-a
+        text: It uses a feeling in place of a reason. It does not say what the tax does or how it helps.
+        correct: true
+        why: Pity is not a link to the tax. A fair appeal would show what the money pays for and why it helps.
+      - id: u2-08-q3-b
+        text: It is wrong to mention feelings in an argument at all.
+        why: Feelings can be part of a good argument when they connect to a reason. Here no reason is given.
+      - id: u2-08-q3-c
+        text: It is a self-contradiction, because it says dogs are sad and also asks for a vote.
+        why: Both can be true. Nothing in the flyer clashes with itself.
+writing:
+  - id: u2-08-w1
+    version: 1
+    task: |
+      A speaker at a club meeting says: "I never believe polls. A poll says
+      most members want a new meeting time. Most members want it, because the
+      majority prefers it. A famous runner told me the old time is bad for
+      health. A club is like a boat: if some row the other way, we sink. And
+      think of the new members who are afraid to speak up!" Write a short answer.
+      Name at least four weaknesses. Then say what you would ask for. You may
+      invent details. This is practice.
+    model_answer: |
+      The speaker says "I never believe polls" and then uses a poll, so the
+      two statements clash. That is a self-contradiction. "Most members want
+      it, because the majority prefers it" is circular reasoning, since the
+      reason only repeats the claim. A runner is not an expert on meeting times
+      or on health in this setting, and no support is given. That is misused
+      authority. A club is not a boat, because members can disagree without
+      the club sinking. That is a false analogy. The new members story is an
+      appeal to feeling, because it gives no reason. I would ask how many
+      members answered the poll, what the runner based the claim on, and what
+      harm the old time causes.
+    checklist:
+      - Does it name the clash between not believing polls and using a poll?
+      - Does it name the circular reason, the misused authority, and the false analogy, with a short reason for each?
+      - Does it name the appeal to feeling, and say what to ask for, such as poll numbers or the runner's basis?
+    hints:
+      - 'For the poll, ask: "Can both of these statements be true in the same way?"'
+      - 'For the reason, ask: "Is this only the claim again?" For the boat, ask: "How is a club different?"'
+      - 'Weigh each weakness. Which one most weakens the speaker, and which fact would you ask for first?'

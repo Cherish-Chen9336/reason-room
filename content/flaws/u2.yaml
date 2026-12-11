@@ -278,3 +278,129 @@
     - id: f-u2-014-c
       text: It names one cause for a result with many causes.
       why: The speaker does not name any cause. The claim is about how many shops are slow.
+- id: f-u2-015
+  version: 1
+  lesson: u2-08
+  setting: work
+  difficulty: 2
+  argument: |
+    "Our new scheduling tool is the most reliable one available. Why? Because
+    no other tool is as dependable as this one. A famous racing driver told me
+    he uses it, so you can trust it."
+  options:
+    - id: f-u2-015-a
+      text: The reason only repeats the claim in other words, and the driver is not an expert on scheduling tools.
+      correct: true
+      why: '"Most reliable" and "no other is as dependable" say the same thing, so no real reason is given. A racing driver has no expertise in scheduling tools.'
+    - id: f-u2-015-b
+      text: "No flaw: the claim has a reason and an expert supports it."
+      why: The reason is the claim in new words, and the person named is not an expert in this field.
+    - id: f-u2-015-c
+      text: It claims a cause only because one event came before another.
+      why: No event is said to cause another. The problems are the repeated claim and the unrelated authority.
+- id: f-u2-016
+  version: 1
+  lesson: u2-08
+  setting: work
+  difficulty: 2
+  argument: |
+    "The safety lead, who has inspected forty sites over ten years, says the
+    new ladder is safe if the feet are locked. She also tested it with a
+    load of twice the allowed weight. I still want to see the test report
+    before we buy."
+  options:
+    - id: f-u2-016-a
+      text: "No flaw: the authority has relevant expertise and gave support, and the speaker still asks for the report."
+      correct: true
+      why: The safety lead is an expert in this exact topic and gives a test as support. The speaker also wants the report, which is a fair check.
+    - id: f-u2-016-b
+      text: It relies on an expert who is outside their field.
+      why: Inspecting sites for safety is directly relevant to ladder safety.
+    - id: f-u2-016-c
+      text: It uses a feeling in place of a reason.
+      why: The speaker names a test and a track record. No feeling is used to push the claim.
+- id: f-u2-017
+  version: 1
+  lesson: u2-09
+  setting: daily
+  difficulty: 2
+  argument: |
+    Neha: "I think we should plan the trip for June, not August. It will be
+    cheaper and less crowded."
+    Raj: "So you want to ruin the holiday by going when nothing is open.
+    August is better, and you cannot prove it is not."
+  options:
+    - id: f-u2-017-a
+      text: Raj attacks a weaker version of Neha's idea, and claims August is better with no reason, leaving her to disprove it.
+      correct: true
+      why: Neha never said nothing would be open. Raj also makes a claim about August, gives no reason, and says she cannot disprove it.
+    - id: f-u2-017-b
+      text: "No flaw: Raj states Neha's view fairly and supports his own claim."
+      why: Raj added a claim Neha did not make, that nothing would be open.
+    - id: f-u2-017-c
+      text: Raj attacks Neha as a person.
+      why: Raj says nothing about Neha's character. The problem is the false version of her view.
+- id: f-u2-018
+  version: 1
+  lesson: u2-09
+  setting: work
+  difficulty: 2
+  argument: |
+    Dev: "I think the report should name the supplier delay. It cost us two
+    weeks."
+    Mia: "You mean we should name the supplier in the report as the cause of
+    the delay, and show the two weeks. Is that right? I am not sure about the
+    two weeks. Can you show me the dates? If they hold, I agree."
+  options:
+    - id: f-u2-018-a
+      text: "No flaw: Mia restates Dev's view, asks for support, and says she will agree if it holds."
+      correct: true
+      why: Mia checks that she understood him, stays on the question, and asks for dates. She is open to the evidence.
+    - id: f-u2-018-b
+      text: Mia shifts the burden of proof.
+      why: Dev made the claim, and Mia asks him to support it. That is where the duty sits.
+    - id: f-u2-018-c
+      text: Mia changes the subject to avoid the question.
+      why: Mia stays on the question of the delay and asks for dates about it.
+- id: f-u2-019
+  version: 1
+  lesson: u2-10
+  setting: daily
+  difficulty: 3
+  argument: |
+    "Our street got a new streetlight in June. In July, three bikes were
+    stolen. The light is why bikes are being stolen. Everyone on this street
+    agrees with me, and anyone who says otherwise does not care about
+    our neighbors."
+  options:
+    - id: f-u2-019-a
+      text: It claims a cause only from order and attacks anyone who disagrees. There are at least two errors.
+      correct: true
+      why: The light came first and bikes were stolen after, which does not show a cause. The last sentence attacks those who disagree. "Everyone" is also a broad claim with no evidence.
+    - id: f-u2-019-b
+      text: "No flaw: the light came first, and the theft followed."
+      why: Order alone does not show a cause. Other reasons for theft are possible.
+    - id: f-u2-019-c
+      text: Its only error is that it uses a feeling in place of a reason.
+      why: The argument has several weaknesses, and feeling is not the main one. A cause from order, a broad claim, and an attack on others all appear.
+- id: f-u2-020
+  version: 1
+  lesson: u2-10
+  setting: work
+  difficulty: 3
+  argument: |
+    "I think we should keep the Monday meeting. In the last two months, it
+    caught four late orders before they reached customers. I know that is
+    only one team. I have asked the other teams for their counts, and I
+    will drop the meeting if they show no gain."
+  options:
+    - id: f-u2-020-a
+      text: "No flaw: the claim is limited to the evidence, the reason is specific, and the speaker will check other views."
+      correct: true
+      why: The speaker gives a concrete reason, admits the evidence comes from one team, and plans to check others. There is no broad claim or attack.
+    - id: f-u2-020-b
+      text: It makes a broad claim from a few cases.
+      why: The speaker says the evidence is from one team and asks for more.
+    - id: f-u2-020-c
+      text: It attacks people who disagree.
+      why: Nobody is attacked. The speaker asks for other teams' counts.
