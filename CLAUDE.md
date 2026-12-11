@@ -14,6 +14,7 @@ and a private claude.ai page. See `PLAN.md` for the roadmap and
   first time they come up.
 - Plan each step and get the owner's approval before building. Commit after
   each step once the tests pass. Log each decision in `DECISIONS.md`.
+- Workflow steps and the Codex audit rule are in docs/workflow.md.
 - Get an independent Codex review after each step.
 
 ## Content rules

@@ -1,0 +1,46 @@
+# Workflow
+
+These steps apply to every task in this project.
+
+1. **Plan.** Anthony plans the work. Caesar approves the plan. Approval can
+   be once per unit or once per step, as Caesar decides. A unit approval
+   covers only the steps the plan names. Any other step needs its own approval.
+2. **Build.** Pullo builds only in the scope given. Pullo runs these checks
+   and reports the results (use Node 24):
+   - `npm run content`
+   - `npx vitest run`
+   - `npm run lint`
+   - `npx tsc -b`
+3. **Codex review.** Use Node 20. Run:
+
+   ```
+   codex exec --sandbox read-only -C <project path> \
+     -o .cc-suite/audits/review-<task>.md "<review prompt>" </dev/null
+   ```
+
+   Stdin must come from `/dev/null`. Fix real findings, then recheck. Do one
+   final check after the last fix.
+4. **Verify.** Vorenus runs the "done when" checks himself and reads the diff.
+   Vorenus is read-only.
+5. **Ledger check.** Posca checks the ledger rules.
+6. **Commit.** Commit only after the plan is approved (step 1), the Codex
+   review is done (step 3), and Vorenus has verified (step 4). Use the trailer
+   `Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>`. Never commit
+   `.cc-suite/audits/`, `.team/`, `.claude/agents/`, or
+   `.claude/settings.local.json`.
+7. **Push.** Push only when Caesar says so. First scan the unpushed commits
+   for secrets and team files.
+8. **Ledger.** Anthony updates `.team/ledger.md` at each state change.
+
+## Audit files
+
+Codex audit files live in `.cc-suite/audits/`. The folder is listed in
+`.gitignore`, so new audit files cannot be committed by accident. Files already tracked
+before this rule (`audit-20261116-*.md`) are not covered by `.gitignore`. The
+repo is public, so keep audits local.
+
+## Lesson content
+
+Lesson checks are in `docs/content-format.md`. It has a human review
+checklist. The owner's clarity read is check 4. An agent never marks check 4
+as passed.

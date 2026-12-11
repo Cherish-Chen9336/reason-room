@@ -335,3 +335,15 @@ Why: the separate screen looked like a test and mixed items from different
 lessons. Mixed practice across lessons returns in the final review unit. The
 lesson index added under the old screen is removed too. Content files, IDs,
 and saved answers are unchanged.
+
+## 2026-12-11: Codex audits are part of every task
+
+Each task now includes a Codex review, and the steps are written in
+`docs/workflow.md`.
+
+Why: reviews were done by habit and not written down, so a step could be
+skipped. The audit files are working notes, and the repo is public.
+
+Decision: audits are saved under `.cc-suite/audits/` and kept out of git by
+`.gitignore`. Each task passes Pullo's checks, the Codex review, Vorenus
+verification, and the Posca ledger check before commit.
