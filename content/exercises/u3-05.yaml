@@ -1,0 +1,77 @@
+lesson: u3-05
+quiz:
+  - id: u3-05-q1
+    version: 1
+    difficulty: 1
+    prompt: 'Which is the best way to summarize a view you disagree with before you answer it?'
+    options:
+      - id: u3-05-q1-a
+        text: State its strongest reason in calm words, keeping its limits.
+        correct: true
+        why: A fair summary is one that the other side would accept. It makes your answer a real test.
+      - id: u3-05-q1-b
+        text: State its weakest reason so it is easy to answer.
+        why: This is unfair. Beating a weak version tells you nothing about the real view.
+      - id: u3-05-q1-c
+        text: Skip the summary and give your own view.
+        why: Without the summary, the reader cannot see what you are answering.
+  - id: u3-05-q2
+    version: 1
+    difficulty: 2
+    prompt: 'A writer says: "Our town should close the old bridge. Three people were hurt there, and it looks unsafe." What is the best first step in testing this argument?'
+    options:
+      - id: u3-05-q2-a
+        text: Name the claim and each reason, then ask whether the reasons lead to it.
+        correct: true
+        why: The claim is "close the bridge". The reasons are three injuries and the look of the bridge. Now each can be tested on its own.
+      - id: u3-05-q2-b
+        text: Check how well the writer speaks, since a clear speaker is probably right.
+        why: Clear style does not make a reason true. Test the reasons, not the voice.
+      - id: u3-05-q2-c
+        text: Accept the claim, because injuries are always a good reason to close a place.
+        why: Three injuries may be few or many, depending on how many people cross. The reason must be checked, not assumed.
+  - id: u3-05-q3
+    version: 1
+    difficulty: 2
+    prompt: 'Which judgment is best stated?'
+    options:
+      - id: u3-05-q3-a
+        text: In the two schools I studied, most students who joined the club said they felt more confident. I cannot say yet if this holds for other schools.
+        correct: true
+        why: It says who it covers, uses "most", and says what is not known. It stays within the evidence.
+      - id: u3-05-q3-b
+        text: Clubs always make every student more confident.
+        why: 'The words "always" and "every" go far past any evidence. This exaggerates.'
+      - id: u3-05-q3-c
+        text: Nobody can say anything about clubs and confidence.
+        why: This is too weak if some evidence exists. The task is to say which way the evidence leans.
+writing:
+  - id: u3-05-w1
+    version: 1
+    task: |
+      Choose an issue, such as "Should our town add a fee for parking downtown?"
+      or "Should our class share notes online?" You may invent the evidence you
+      found. Write about 150 words. Include a fair summary of the other side,
+      a test of one argument (claim, reasons, whether they support it), and
+      your view with its limits and a level of sureness from u1-06. This is
+      practice.
+    model_answer: |
+      Issue: Should our town add a fee for parking downtown? The other side
+      says a fee would drive shoppers away, and shops would lose money. This is
+      a real worry, since shops depend on shoppers. One article argues: "The fee
+      will fail." Its claim is that the fee will fail. Its reason is that two
+      shops in a nearby town lost customers after a fee. That is true, but two
+      shops are few, and the article does not say if other things changed. It
+      supports a worry, not the claim. My view: The evidence I found shows a worry,
+      not a harm. My level of sureness is "not enough yet". I do not know how a
+      fee would affect the shops, so I would try the fee on one street for six
+      months. I would count shoppers there and on a similar street with no
+      fee, before and after, and then decide.
+    checklist:
+      - Does it summarize the other side fairly, using its strongest reason?
+      - Does it name the claim and the reasons of one argument, and say whether the reasons support the claim?
+      - Does it state a limited view, name a level of sureness, and say what is not known?
+    hints:
+      - 'To summarize fairly, ask: "Would a person who holds this view agree that I stated it well?"'
+      - 'Weigh each weakness you find in the argument. Say how much it matters, not just that it exists.'
+      - 'Use invented evidence. Do not use real cases or work messages. Real or invented wording for the source is fine, but keep it short.'

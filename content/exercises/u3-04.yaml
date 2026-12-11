@@ -1,0 +1,77 @@
+lesson: u3-04
+quiz:
+  - id: u3-04-q1
+    version: 1
+    difficulty: 1
+    prompt: 'Ravi wants to know how many books were borrowed from his town library last year. Which source fits best?'
+    options:
+      - id: u3-04-q1-a
+        text: The library's own yearly count of loans.
+        correct: true
+        why: He needs a number. The group that keeps the count is the closest source to it.
+      - id: u3-04-q1-b
+        text: A short overview of how libraries work.
+        why: An overview gives background. It will not give this town's number.
+      - id: u3-04-q1-c
+        text: What his neighbor says about how often people borrow books.
+        why: A neighbor's guess is far from the count and may not be typical of the town.
+  - id: u3-04-q2
+    version: 1
+    difficulty: 2
+    prompt: 'A page says "Our tea lowers stress in a week." The page is made by the company that sells the tea. What is the best next step?'
+    options:
+      - id: u3-04-q2-a
+        text: Ask what evidence the page shows, and look for a source with nothing to sell.
+        correct: true
+        why: The seller gains if you believe it. That is a reason to check harder, not a proof that it is false.
+      - id: u3-04-q2-b
+        text: Reject it at once, because sellers always lie.
+        why: A source with a reason to persuade may still be right. It needs a check, not a rejection.
+      - id: u3-04-q2-c
+        text: Accept it, because the company knows its own tea.
+        why: Knowing the product is not the same as showing it works. Look for evidence and for outside views.
+  - id: u3-04-q3
+    version: 1
+    difficulty: 2
+    prompt: 'Nia read eight sources about a new school schedule. Half say it helps and half say it hurts. The studies are small. What should she write?'
+    options:
+      - id: u3-04-q3-a
+        text: What she found, what is still unknown and why, and what would settle it.
+        correct: true
+        why: This is honest. It tells the reader how much is known and what to look for next.
+      - id: u3-04-q3-b
+        text: That the schedule works, because the more recent sources say so.
+        why: Newer is not always better. The evidence is split, so a firm answer would be too strong.
+      - id: u3-04-q3-c
+        text: Nothing, because without a clear answer the research failed.
+        why: An open result is still a result. Saying what is unknown is useful to the reader.
+writing:
+  - id: u3-04-w1
+    version: 1
+    task: |
+      Choose a small question, such as "Did the new bus route make trips
+      shorter?" or "Do students in my class get enough sleep?" You may invent
+      details. Name four kinds of source you would use and say what each would
+      give you. Pick one source and say who made it, why, and what they gain.
+      Say when you would stop searching. Then write two sentences you could use
+      if the results did not settle the question. This is practice.
+    model_answer: |
+      Question: Do students in my class get enough sleep on school nights?
+      Sources: A short health guide gives background on how much sleep teens
+      need. A class survey gives facts about our own sleep times. A school nurse
+      gives an informed opinion. Two classmates tell what late nights are like.
+      I would check the health guide: a health charity made it to inform
+      people, and it gains if people trust it, so I look at what evidence it
+      shows. I would stop when new sources repeat the same figures and I have
+      also read one source that doubts the guide. If the results are mixed, I
+      would write: "Most students in the survey slept less than the guide
+      advises, but only 20 students answered. We cannot say yet if this is true
+      for the whole school."
+    checklist:
+      - Does it name at least four kinds of source and say what each would give?
+      - Does it say who made one source, why, and what they gain?
+      - Does it say when to stop, and what to write if the results do not settle the question?
+    hints:
+      - 'For each source, ask: "What does it give me that the others do not?" Do not pick four of the same kind.'
+      - 'Weigh each weakness you find. Say how much it matters, and whether it could change your answer.'
+      - 'Use invented details. Do not use real work messages or real cases. You may write real or invented wording for the source.'

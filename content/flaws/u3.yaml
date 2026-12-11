@@ -119,3 +119,89 @@
     - id: f-u3-006-c
       text: It writes a loaded question that already contains the answer.
       why: The question asks how much students sleep. It does not assume the school start is the cause.
+- id: f-u3-007
+  version: 1
+  lesson: u3-04
+  setting: daily
+  difficulty: 1
+  argument: |
+    "I wanted to know if standing desks help with back pain. I searched, and I
+    read three pages from companies that sell standing desks. All three say the
+    desks cut back pain. So the answer is clear: they work."
+  options:
+    - id: f-u3-007-a
+      text: It relies on sources that sell the product, without checking their purpose or looking for other kinds of source.
+      correct: true
+      why: Sellers gain if you believe the claim. All three sources share that interest. The speaker needs sources with nothing to sell, and the evidence behind the claim.
+    - id: f-u3-007-b
+      text: "No flaw: three sources that agree make the answer certain."
+      why: The three sellers share the same interest, and nothing shows that they checked the claim separately. They may be repeating one sales message.
+    - id: f-u3-007-c
+      text: It rejects the sources only because the companies are paid.
+      why: The speaker accepts the sources. The problem is that the purpose was never checked.
+- id: f-u3-008
+  version: 1
+  lesson: u3-04
+  setting: work
+  difficulty: 2
+  argument: |
+    "I read the council's traffic counts and the meeting notes themselves. I
+    asked two shop owners and a traffic planner. The last two articles only
+    repeated these numbers, so I stopped. The counts fell about ten percent last
+    summer. I have no winter counts. So I will write that traffic probably fell
+    in summer, and that we cannot say yet about winter."
+  options:
+    - id: f-u3-008-a
+      text: "No flaw: the speaker used different kinds of source, stopped when sources repeated, and said what is unknown."
+      correct: true
+      why: The speaker used records, people, and an informed view. New sources added nothing, and the limit is stated.
+    - id: f-u3-008-b
+      text: It stops too early, because a good inquiry must read every article on the subject.
+      why: Nobody can read everything. Stopping when sources only repeat is reasonable, and the speaker also covered several kinds of source.
+    - id: f-u3-008-c
+      text: It hides the missing winter data so the claim sounds stronger.
+      why: The speaker says plainly that winter is unknown. Nothing is hidden.
+- id: f-u3-009
+  version: 1
+  lesson: u3-05
+  setting: work
+  difficulty: 2
+  argument: |
+    "Some people say a four-day week could hurt customer service. That is a silly idea.
+    They think a few missed calls are the end of the company. My view is that
+    the change works for every team and every company, because it worked in one
+    team in our pilot. I am sure."
+  options:
+    - id: f-u3-009-a
+      text: It makes fun of the other side's view, then claims far more than one pilot team can support, with total sureness.
+      correct: true
+      why: The other side is not stated fairly, and "every team and every company" goes beyond the evidence. One team does not support a claim about all.
+    - id: f-u3-009-b
+      text: "No flaw: a pilot that worked proves the change works everywhere."
+      why: One team is a small sample that may not be typical. It cannot support a claim about every team.
+    - id: f-u3-009-c
+      text: It judges the idea by who holds it instead of by its reasons.
+      why: The speaker does not reject the idea because of who holds it. The problems are the unfair summary and the exaggerated claim.
+- id: f-u3-010
+  version: 1
+  lesson: u3-05
+  setting: daily
+  difficulty: 2
+  argument: |
+    "Mara says we should not buy the cheap printer. She gives two reasons: it
+    jams often, and the ink costs more over a year. The first reason is true,
+    from our own trial week. The second is a fair concern, but I checked the
+    prices and the gap is small. So in my view, based on one trial week, it is
+    more likely than not that the cheap printer is a poor choice for our heavy
+    use. I would test it for another month."
+  options:
+    - id: f-u3-010-a
+      text: "No flaw: the speaker names the claim and reasons, tests each one, and states a limited view with a level of sureness."
+      correct: true
+      why: Each reason is tested. The view says what it covers, gives a level, and says what to do to learn more.
+    - id: f-u3-010-b
+      text: It accepts Mara's claim only because she is a coworker.
+      why: The speaker tests each reason and finds one weak. Mara's role does not decide anything.
+    - id: f-u3-010-c
+      text: It claims certainty about all printers from one trial.
+      why: The view is about "our heavy use" and "more likely than not". It does not claim certainty about all printers.
