@@ -1,0 +1,70 @@
+lesson: u3-02
+quiz:
+  - id: u3-02-q1
+    version: 1
+    difficulty: 1
+    prompt: 'Which sentence is an observation, not an interpretation?'
+    options:
+      - id: u3-02-q1-a
+        text: '"Ravi answered in three words and did not look up."'
+        correct: true
+        why: This says what was seen and heard. Another person in the room could check it.
+      - id: u3-02-q1-b
+        text: '"Ravi is bored with the project."'
+        why: This is an idea about what Ravi feels. Nobody saw "bored".
+      - id: u3-02-q1-c
+        text: '"Ravi does not respect me."'
+        why: This is a judgment about Ravi. It goes much further than what was seen.
+  - id: u3-02-q2
+    version: 1
+    difficulty: 2
+    prompt: 'A friend usually thanks you for dinner, but today left without saying anything. What fits the idea of noticing what people leave out?'
+    options:
+      - id: u3-02-q2-a
+        text: Write down that the usual thanks was missing, then list more than one reason and find a way to check.
+        correct: true
+        why: The missing thanks is a clue. It is not proof, so you list several reasons and check.
+      - id: u3-02-q2-b
+        text: Decide that the friend did not enjoy the dinner.
+        why: This takes one possible reason and treats it as fact. Other reasons are possible, such as being in a hurry.
+      - id: u3-02-q2-c
+        text: Ignore it, because what people do not say never matters.
+        why: What is missing can be a useful clue. The mistake is treating it as proof, not noticing it.
+  - id: u3-02-q3
+    version: 1
+    difficulty: 2
+    prompt: 'Why does the lesson say to write at least two interpretations?'
+    options:
+      - id: u3-02-q3-a
+        text: One clue can fit several different meanings, so a single guess may be wrong.
+        correct: true
+        why: Different feelings can look the same from outside. Listing more than one keeps your first guess from becoming a fact.
+      - id: u3-02-q3-b
+        text: Because the second one is always the right one.
+        why: No position in the list is always right. The list is there to keep you open until you check.
+      - id: u3-02-q3-c
+        text: Because observation is never useful.
+        why: Observation is the base of the whole method. It gives you the clues you interpret.
+writing:
+  - id: u3-02-w1
+    version: 1
+    task: |
+      Invent a short everyday scene in which someone gives a puzzling reaction,
+      such as a short reply, a long silence, or a missing greeting. Write the
+      observation first. Then give two possible interpretations. Then say how
+      you could check. This is practice. Do not use real people or messages.
+    model_answer: |
+      Observation: My neighbor Ana waved at me yesterday, but she did not stop
+      to talk as she usually does. She walked quickly and held her phone to her
+      ear. Interpretation 1: She was in a hurry for a call. Interpretation 2:
+      She is upset with me about something. To check, I will say hello next
+      time and see how she responds. If she seems cold, I can ask if anything
+      is wrong.
+    checklist:
+      - Does the observation say only what was seen or heard, with no guesses about feelings?
+      - Does it give at least two different interpretations?
+      - Does it say a way to check before deciding?
+    hints:
+      - 'For the observation, try: "I saw ___ and I heard ___."'
+      - 'For each interpretation, try: "This could mean ___."'
+      - 'Weigh your interpretations. Say which one your clues support least, and why you cannot rule it out yet.'

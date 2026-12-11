@@ -1,0 +1,121 @@
+- id: f-u3-001
+  version: 1
+  lesson: u3-01
+  setting: work
+  difficulty: 1
+  argument: |
+    "People say I am stubborn, but I know myself. I am open-minded. So I do not
+    need to check my own thinking before this budget meeting. The unpleasant
+    habits are other people's problem."
+  options:
+    - id: f-u3-001-a
+      text: It trusts a flattering label about oneself and skips the unpleasant answers.
+      correct: true
+      why: The speaker ignores what others say and does not test the label. A habit that is not looked at still affects the meeting.
+    - id: f-u3-001-b
+      text: "No flaw: the speaker knows themselves best, so no check is needed."
+      why: Knowing yourself takes honest questions, including unpleasant ones. A pleasant belief is not a check.
+    - id: f-u3-001-c
+      text: It rejects the plan only because of who proposed it.
+      why: No plan or proposer is mentioned. The error is relying on a flattering label instead of an honest self-check.
+- id: f-u3-002
+  version: 1
+  lesson: u3-01
+  setting: daily
+  difficulty: 2
+  argument: |
+    "I notice that I say yes to big purchases when a salesperson is friendly and
+    I am tired. That is not nice to admit. So I will not sign anything on a
+    shopping trip. I will sleep on it and read the details tomorrow."
+  options:
+    - id: f-u3-002-a
+      text: "No flaw: the speaker faces an unpleasant habit, predicts the situation, and makes a plan."
+      correct: true
+      why: The speaker names the habit, the situation where it appears, and one step to prevent the error.
+    - id: f-u3-002-b
+      text: It rejects a good offer only because of a feeling.
+      why: The speaker does not reject the offer. The plan is to delay and read the details.
+    - id: f-u3-002-c
+      text: It overgeneralizes from one purchase to all purchases.
+      why: The speaker names a clear pattern, being friendly and tired, not a single event.
+- id: f-u3-003
+  version: 1
+  lesson: u3-02
+  setting: work
+  difficulty: 1
+  argument: |
+    "When I shared my plan, Omar tapped his pen and did not smile. He hates my
+    plan and wants me to fail. I will not ask him anything. It is clear."
+  options:
+    - id: f-u3-003-a
+      text: It treats a guess about what a reaction means as a fact, and skips the check.
+      correct: true
+      why: Tapping a pen and not smiling can mean many things, such as being tired or thinking hard. The speaker names one meaning and refuses to check.
+    - id: f-u3-003-b
+      text: "No flaw: tone and body language show what people feel."
+      why: These are clues, not proof. The same behavior can have different causes.
+    - id: f-u3-003-c
+      text: It ignores what the person said and only looks at what they did.
+      why: The scene does not say Omar said anything. The problem is jumping to one meaning, not choosing the wrong kind of clue.
+- id: f-u3-004
+  version: 1
+  lesson: u3-02
+  setting: daily
+  difficulty: 2
+  argument: |
+    "My cousin Mia usually adds a joke to her messages. Today she wrote only
+    'Maybe later.' She also did not mention the trip. That could mean she is
+    worried about the cost. It could also mean she is busy. I will ask her whether
+    either fits, or whether something else is happening."
+  options:
+    - id: f-u3-004-a
+      text: "No flaw: the speaker states what was seen, gives more than one meaning, and plans to check."
+      correct: true
+      why: The speaker notes the words and what was left out, offers two possible meanings, and plans to ask.
+    - id: f-u3-004-b
+      text: It decides what Mia feels without enough evidence.
+      why: The speaker does not decide. Two reasons are offered, and the plan is to ask.
+    - id: f-u3-004-c
+      text: It ignores what Mia left out of her message.
+      why: The speaker notices that the joke and the trip were missing, and uses them as clues.
+- id: f-u3-005
+  version: 1
+  lesson: u3-03
+  setting: work
+  difficulty: 1
+  argument: |
+    "I have a five-minute talk on 'Should our school change?' I will cover
+    homework, uniforms, start times, lunch food, sports funds, and phones. If I
+    cover everything, nobody can say I left something out."
+  options:
+    - id: f-u3-005-a
+      text: It takes on too many aspects for the time, so every point will be shallow.
+      correct: true
+      why: Six aspects in five minutes leaves no room for evidence. A reader who knows the issue will see the gaps.
+    - id: f-u3-005-b
+      text: "No flaw: covering every aspect is the most complete way to treat an issue."
+      why: Completeness in a short time means shallow treatment. Choosing one or two aspects gives depth.
+    - id: f-u3-005-c
+      text: It states a conclusion before any evidence.
+      why: The speaker states no conclusion. The problem is how much the talk tries to cover.
+- id: f-u3-006
+  version: 1
+  lesson: u3-03
+  setting: daily
+  difficulty: 2
+  argument: |
+    "My issue is a later school start. I listed aspects: sleep, bus costs, sports
+    practice, and parents' work hours. I will take sleep only, because I have
+    one week. My question is: Do students at our school sleep less than eight
+    hours on school nights? I will mention the other aspects as left out."
+  options:
+    - id: f-u3-006-a
+      text: "No flaw: the speaker lists aspects, picks one that fits the time, and writes an open question."
+      correct: true
+      why: The speaker follows the steps and is honest about what is left out. The question can be answered with evidence.
+    - id: f-u3-006-b
+      text: It leaves out important aspects, so its answer cannot be trusted.
+      why: Leaving out aspects is part of the method. The speaker says which ones are left out, and the question is clear.
+    - id: f-u3-006-c
+      text: It writes a loaded question that already contains the answer.
+      why: The question asks how much students sleep. It does not assume the school start is the cause.

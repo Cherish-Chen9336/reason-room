@@ -1,0 +1,73 @@
+lesson: u3-01
+quiz:
+  - id: u3-01-q1
+    version: 1
+    difficulty: 1
+    prompt: 'Which is the best reason to look at the unpleasant answers in a self-check, too?'
+    options:
+      - id: u3-01-q1-a
+        text: A habit you do not look at still affects your thinking, and you cannot guard against it.
+        correct: true
+        why: A hidden habit keeps working. You can only plan against a habit that you have seen.
+      - id: u3-01-q1-b
+        text: Unpleasant answers show that you are a bad thinker.
+        why: A self-check is a map of how your mind tends to work. It does not rank you as good or bad.
+      - id: u3-01-q1-c
+        text: Pleasant answers are always false.
+        why: Pleasant answers can be true. The point is to be honest about all of them.
+  - id: u3-01-q2
+    version: 1
+    difficulty: 2
+    prompt: 'Sam knows he decides too fast when he is rushed. A big purchase is coming up and he has one hour. What is the best use of his self-knowledge?'
+    options:
+      - id: u3-01-q2-a
+        text: Make a small plan, such as writing down two reasons to wait before he agrees to anything.
+        correct: true
+        why: He has named a situation, a likely error, and one small step. That is a warning plan.
+      - id: u3-01-q2-b
+        text: Decide quickly, because he already knows he is fast.
+        why: Knowing a habit is only useful if you act on it. Here he would repeat the habit.
+      - id: u3-01-q2-c
+        text: Worry about it, but change nothing.
+        why: Worry does not prevent the error. A concrete step does.
+  - id: u3-01-q3
+    version: 1
+    difficulty: 2
+    prompt: 'Nina says: "I checked my habits last year and I am open-minded. I do not need to check again." What is the weakness?'
+    options:
+      - id: u3-01-q3-a
+        text: It treats one pleasant answer as true in every situation and for all time.
+        correct: true
+        why: Habits are stronger in some situations than in others, and they change. A single label does not predict where she will go wrong next.
+      - id: u3-01-q3-b
+        text: Nobody can be open-minded.
+        why: That claim is too strong. Some people are open-minded in many situations, but no label covers every situation.
+      - id: u3-01-q3-c
+        text: She should ask other people to make the list for her.
+        why: Other people may see things she misses, but the self-check is her own honest look. The weakness here is relying on an old, flattering answer.
+writing:
+  - id: u3-01-w1
+    version: 1
+    task: |
+      Think of a coming situation where you must decide something with other
+      people, such as a group choice, a purchase, or a disagreement. You may
+      invent the details. Answer two of the six self-check questions about
+      yourself, including one unpleasant answer. Then name the situation, your
+      likely thinking error, and one small step to prevent it. This is
+      practice. Do not write real private details.
+    model_answer: |
+      The situation is a group vote on where to hold a class trip. When people
+      disagree with me, I often prepare my reply instead of listening. That is
+      not pleasant to say, but it is true. Last month I kept arguing with a
+      friend about a movie and did not hear her reason. I also copy the opinion of the most
+      confident person in the group. So I will likely stop listening to the
+      quiet people and agree with the loud one. My warning plan is to ask one
+      quiet person for their view and repeat it back before I speak.
+    checklist:
+      - Does it answer two of the self-check questions with a concrete example, real or invented?
+      - Does it include at least one unpleasant answer, stated honestly?
+      - Does it name a situation, a likely error, and one small step?
+    hints:
+      - 'Try: "When I am in ___, I tend to ___."'
+      - 'For the step, make it small and clear, such as "Before I agree, I will ___."'
+      - 'Weigh each weakness you found. Decide which one is most likely to hurt your thinking in this situation, and plan for that one.'

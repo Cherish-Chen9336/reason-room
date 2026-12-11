@@ -1,0 +1,70 @@
+lesson: u3-03
+quiz:
+  - id: u3-03-q1
+    version: 1
+    difficulty: 1
+    prompt: 'Which choice is an aspect of the issue "Should our school start later in the morning?"'
+    options:
+      - id: u3-03-q1-a
+        text: How a later start would change bus schedules.
+        correct: true
+        why: This is one part of the issue that can be studied on its own, with its own evidence.
+      - id: u3-03-q1-b
+        text: Everything people think about school.
+        why: This is far wider than the issue. It is a topic, not one part of it.
+      - id: u3-03-q1-c
+        text: Later starts are obviously good.
+        why: This is a conclusion, not an aspect. It already answers the issue.
+  - id: u3-03-q2
+    version: 1
+    difficulty: 2
+    prompt: 'Tomás has one week to write about "Should our town ban cars downtown?" What is the best first move?'
+    options:
+      - id: u3-03-q2-a
+        text: List many aspects, choose one or two that fit his time, and write focused questions.
+        correct: true
+        why: These are the three steps. They let him go deep in the time he has.
+      - id: u3-03-q2-b
+        text: Cover every aspect briefly so that nobody can say he missed one.
+        why: A short treatment of every aspect is shallow. Readers who know the issue will see the gaps.
+      - id: u3-03-q2-c
+        text: Pick the aspect with the easiest answer, even if it is not interesting to him.
+        why: Ease alone is a poor guide. He should also think about his interest and what his reader needs.
+  - id: u3-03-q3
+    version: 1
+    difficulty: 2
+    prompt: 'Which question is best focused for research?'
+    options:
+      - id: u3-03-q3-a
+        text: How many customers did three shops on Oak Street report after the street closed to cars for a month?
+        correct: true
+        why: It names a place, a group, and a time. Someone could find evidence to answer it.
+      - id: u3-03-q3-b
+        text: Is a street without cars better for everyone?
+        why: It is very broad. "Better" and "everyone" cover many different questions.
+      - id: u3-03-q3-c
+        text: Why are car-free streets so harmful to shops?
+        why: It is narrow in one way but already assumes the answer. A focused question stays open.
+writing:
+  - id: u3-03-w1
+    version: 1
+    task: |
+      Choose a broad issue, such as "Should our workplace allow remote work?"
+      or "Should our town have a new park?" You may invent details. List at
+      least five aspects. Choose one. Write one or two focused questions. Then
+      narrow it once more by place, group, or time. This is practice.
+    model_answer: |
+      Issue: Should our town build a new park? Aspects: cost, location, safety,
+      who would use it, noise for neighbors, upkeep, effect on nearby shop
+      traffic. I choose who would use it, because the answer affects the design.
+      Focused question: Which age groups use the two existing parks on weekends?
+      I narrow further to one park, Lake Park, on the last two weekends of
+      June. That is small enough to count and compare.
+    checklist:
+      - Does it list at least five aspects of the issue?
+      - Does it choose one aspect and write a focused, open question?
+      - Does it narrow the question again by place, group, or time?
+    hints:
+      - 'To list aspects, ask: "Who is affected? What does it cost? What could go wrong? Where? When?"'
+      - 'A focused question is open. Avoid words like "obviously" and "so harmful" in it.'
+      - 'Weigh what you left out. Say which aspects you did not choose, and whether leaving them out could change your answer.'
