@@ -15,21 +15,21 @@ quiz:
       - id: u4-03-q1-c
         text: A topic that you find interesting.
         why: A topic names an area. It does not say what is missing or who needs it.
-  - id: u4-03-q2
+  - id: u4-03-q4
     version: 1
     difficulty: 2
-    prompt: 'A city office keeps losing money on a parking lot. Which one is the research problem, not the practical problem?'
+    prompt: 'A bakery owner is deciding whether to open on Sundays. Which statement names a gap and the cost of not knowing it?'
     options:
-      - id: u4-03-q2-a
-        text: The office does not know which hours drivers use the lot, so it cannot decide which hours to keep the lot open.
+      - id: u4-03-q4-a
+        text: The owner does not know how many customers would come on Sundays. Without that number, she cannot tell whether sales would cover extra staff costs.
         correct: true
-        why: This names a gap (which hours drivers use the lot) and the consequence (it cannot decide which hours to keep the lot open).
-      - id: u4-03-q2-b
-        text: The lot is losing money every month.
-        why: This is the practical problem. It is a cost in the world, not a gap in knowledge.
-      - id: u4-03-q2-c
-        text: The lot is old and needs paint.
-        why: This is a condition of the world that someone could fix. It is not a gap in what anyone knows.
+        why: This names the missing fact (how many people would come) and what the owner cannot decide without it.
+      - id: u4-03-q4-b
+        text: Sunday opening is a popular topic for small shops.
+        why: This names a topic. It says nothing about what is missing or who is hurt by not knowing.
+      - id: u4-03-q4-c
+        text: The bakery has too few workers.
+        why: This is trouble in the world. It is not a gap in what anyone knows.
   - id: u4-03-q3
     version: 1
     difficulty: 3
