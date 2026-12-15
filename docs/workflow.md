@@ -34,8 +34,9 @@ These steps apply to every task in this project.
    `Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>`. Never commit
    `.cc-suite/audits/`, `.team/`, `.claude/agents/`, or
    `.claude/settings.local.json`.
-7. **Push.** Push only when Caesar says so. First scan the unpushed commits
-   for secrets and team files.
+7. **Push.** Push once steps 2 to 6 have passed, with a final check after the
+   last fix (Caesar's standing rule, 2026-12-15). First scan the unpushed
+   commits for secrets, team files, and audit files.
 8. **Ledger.** Anthony updates `.team/ledger.md` at each state change.
 
 ## Audit files
