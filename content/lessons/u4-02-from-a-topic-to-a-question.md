@@ -74,30 +74,25 @@ needs real work.
 If several questions pass, choose the one you can answer in your time. Keep
 the others as notes. One strong question gives your work a direction.
 
-## Part 2: Ask "So what?"
+## Part 2: Test why it matters
 
-Now ask a harder question about your question: **So what?**
+A good question can still be one that nobody else needs answered. The test
+for this is called "So what?" It asks why a person other than you would care.
 
-Picture the question staying unanswered. Who is worse off? Why would someone
-else want the answer?
+Do not start with your own interest. Start with someone else. Ask three
+things, in this order.
 
-At first your answer may be, "I am just curious." That is fine to begin with.
-But your reader will ask too. In the end you need a reason that goes past
-your own curiosity.
+1. **Who would use the answer?** Pick one real kind of reader. A town office,
+   a teacher, and a club board are all real readers. "Everyone" is not.
+2. **What would that person do differently?** Finish this sentence: "With my
+   answer, this reader can ________." If the blank is hard to fill, the
+   question may not be ready.
+3. **What stays stuck without it?** Say which choice stays hard, or which
+   point stays unclear, if no one does the work.
 
-Use the **reader test**. Pick one real kind of reader. Then finish two
-sentences:
-
-- Before my answer, this reader does not know ________, so they ________.
-- After my answer, this reader can ________.
-
-If you can fill both blanks with something real, your question matters to
-that reader. If you cannot, the question may still be good, but you have not
-yet found who needs it. Keep working on this as you read. Do not finish your
-project without it.
-
-Also say what is lost. If no one answers, what stays unclear, or what choice
-stays hard? That is the "So what?" answer in its plainest form.
+"I am just curious" is a private reason. It is real, but a reader cannot use
+it. Look for a reason that belongs to the reader, and try the three questions
+again as your work grows.
 
 ## Worked example
 
@@ -113,17 +108,17 @@ people be healthier if they swam more?" is too big to settle here. Drop it.
 "Why do few people who work in town use the pool, when many live nearby?" can
 be studied with counts and short interviews. Keep it.
 
-**Reader test.** Her reader is the town office that sets the hours.
+**Who would use it?** The town office that sets the hours.
 
-- Before my answer, the office does not know why workers stay away, so it
-  cannot tell if new hours would help.
-- After my answer, the office can choose hours with a reason behind them.
+**What would they do differently?** With the answer, the office can choose
+hours that have a reason behind them.
 
-**What is lost?** If no one answers, the town may keep hours that leave out
-one group of residents, and it will not know.
+**What stays stuck?** Without the answer, the office cannot tell if new hours
+would help. The town may keep hours that leave out one group of residents,
+and no one will know.
 
 ## A common mistake
 
-Do not stop at "I am just curious." Curiosity starts a project, but it does
-not tell a reader why to read. Name one real reader and say what they would
-gain. If you cannot, change your question, or keep looking until you can.
+Do not give only your own interest as the reason. A reader needs to see what
+changes for them. Name one real reader and say what they gain. If you cannot,
+reshape the question until you can.

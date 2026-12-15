@@ -33,18 +33,18 @@ quiz:
   - id: u4-03-q3
     version: 1
     difficulty: 3
-    prompt: 'A writer says: "I will study why people skip breakfast. This will help end hunger in the world." What is the main weakness?'
+    prompt: 'A writer says: "I will study why riders prefer one bus stop. Readers will find it good to know." What is the main weakness?'
     options:
       - id: u4-03-q3-a
-        text: The practical goal is too far from the question. Knowing why people skip breakfast would not clearly help end hunger.
+        text: No reader is named, and no choice depends on the answer, so the consequence is empty.
         correct: true
-        why: The link between the answer and the goal is a stretch. A smaller, more honest consequence would be better.
+        why: A real consequence names someone who acts, such as a transit office that places stops.
       - id: u4-03-q3-b
-        text: A research problem may never mention a goal.
-        why: A good problem needs a consequence. The weakness here is a goal that does not fit, not that there is a goal.
+        text: A research problem should never name a reader.
+        why: A good problem needs a reader who is named. The weakness here is that no one is named.
       - id: u4-03-q3-c
-        text: The writer should pick a bigger goal, such as world peace.
-        why: A bigger goal makes the stretch worse. The consequence should be one the answer can really help with.
+        text: The writer should pick a bigger claim, such as world peace.
+        why: A bigger claim does not give the answer anyone to act on. The consequence needs a real person or group.
 writing:
   - id: u4-03-w1
     version: 1

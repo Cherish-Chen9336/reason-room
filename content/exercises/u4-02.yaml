@@ -36,12 +36,12 @@ quiz:
     prompt: 'Kofi says: "I am studying how a school lunch menu changed. I want to find out why fewer students buy lunch. I am just curious." What should he do next?'
     options:
       - id: u4-02-q3-a
-        text: Ask "So what?" and find something larger that the answer would help a reader understand, such as how schools can plan meals students will eat.
+        text: Name a real reader, such as the school kitchen manager, and say what that person could do with the answer.
         correct: true
-        why: Curiosity is a fine start. A reader still needs a reason to care, so Kofi must go past "just curious".
+        why: Curiosity is a private reason. A reader needs a reason that belongs to them, so Kofi must name one.
       - id: u4-02-q3-b
         text: Stay with "just curious", because that is honest and enough.
-        why: It is honest, but it gives a reader no reason to care. It is a start, not an end.
+        why: It is honest, but a reader cannot use it. The reason must belong to the reader.
       - id: u4-02-q3-c
         text: Drop the question and pick a topic that is more serious.
         why: His question is fine. It only needs a clearer reason for the reader.
@@ -69,5 +69,5 @@ writing:
       - Does it say what is lost if no one answers, going past the writer's own curiosity?
     hints:
       - 'Check the question. If you could look up the answer in a minute, ask a question that needs evidence and thinking.'
-      - 'Weigh each weakness you find. A reason that says only "I am curious" matters more than a small wording slip.'
+      - 'Weigh each weakness you find. A reason that is only your own interest matters more than a small wording slip.'
       - 'For the last part, ask who is hurt or confused if no one answers, and write that down.'

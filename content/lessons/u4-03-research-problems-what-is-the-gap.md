@@ -75,21 +75,25 @@ You can test any problem with two questions.
 The reader is the key. A problem is good when the reader would pay a cost for
 not knowing, not only when you find it interesting.
 
-You can push the second question again and again. Say what the reader cannot
-understand. Then ask, "So what?" If you can give a larger answer, you have a
-strong consequence. If the reader keeps asking and you run out of answers,
-look for a larger idea to connect to, or change your question.
+## How strong is your consequence?
 
-## Do not force a practical cost
+A consequence can be too small, or too grand. Check yours with three
+questions, in this order.
 
-Sometimes a beginner adds a practical benefit that is too far away. For
-example: "Studying why people skip breakfast will help end hunger." The link
-is a stretch.
+1. **Who acts?** Name one person or group whose choice depends on the answer.
+   If you cannot, the consequence is not real yet.
+2. **Would the answer matter to them?** Picture that person holding your
+   answer. Would it change what they do or understand? If not, choose a
+   closer consequence.
+3. **Does it spread?** Only after the first two pass, ask who else could use
+   the same answer. Wide reach is a bonus. It can never replace a close,
+   honest consequence.
 
-Use a simple check. Ask: if the reader knew the answer to my question, could
-they really reach that goal? If the answer is "not really," state a smaller
-and more honest consequence about understanding. You can mention the practical
-use at the end, as something the answer might help with.
+Example: Tomas studies why students sit in the back row. He writes, "Readers
+will find this good to know." Nobody is named, and no choice depends on the
+answer. That fails check 1. A better consequence names a teacher who is
+planning how to arrange the room. If Tomas's answer shows why students avoid
+the front, she can choose a layout that fits the reason.
 
 ## Where to find a problem
 
@@ -122,9 +126,9 @@ voting rules.
 it cannot tell if new students have a real voice in the club. And it cannot
 tell if a change, such as posting the vote notice earlier, would help.
 
-**Push once more.** If the board cannot tell whether new students have a
-voice, it cannot judge whether the club serves them. Other clubs may face the
-same question, so the answer has a wider use.
+**Check the reach.** The board is a real group that will act. Its choice about
+the voting notice depends on the answer. Other clubs may meet the same
+question later, but that is only a bonus.
 
 Notice that Leila did not say "I am curious." She said what is missing and
 what the reader cannot decide without it.
