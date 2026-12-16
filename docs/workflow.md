@@ -2,7 +2,7 @@
 
 These steps apply to every task in this project.
 
-1. **Plan.** Anthony plans the work. Caesar approves the plan. Approval can
+1. **Plan.** The project lead (Octavian) plans the work. Caesar approves the plan. Approval can
    be once per unit or once per step, as Caesar decides. A unit approval
    covers only the steps the plan names. Any other step needs its own approval.
 2. **Build.** Pullo builds only in the scope given. Pullo runs these checks
@@ -37,7 +37,7 @@ These steps apply to every task in this project.
 7. **Push.** Push once steps 2 to 6 have passed, with a final check after the
    last fix (Caesar's standing rule, 2026-12-15). First scan the unpushed
    commits for secrets, team files, and audit files.
-8. **Ledger.** Posca keeps `.team/ledger.md` and `.team/waiting.md`; Anthony
+8. **Ledger.** Posca keeps `.team/ledger.md` and `.team/waiting.md`; the lead
    reports each state change to Posca.
 
 ## Audit files
