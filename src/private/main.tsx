@@ -12,7 +12,7 @@ import { App, type Extras } from '../ui/App.tsx'
 import '../ui/base.css'
 import { claudeStore, withBrowserCatchUp } from './claude-store.ts'
 import { capability, describeError } from './claude.ts'
-import { feedbackPrompt, looksLikeFeedback } from './feedback.ts'
+import { feedbackPrompt, looksLikeFeedback, ownProblemPrompt } from './feedback.ts'
 
 const root = createRoot(document.getElementById('root')!)
 root.render(<p className="note">Connecting to claude.ai…</p>)
@@ -38,6 +38,18 @@ async function start() {
     extras.aiFeedback = async (task, answer) => {
       try {
         const r = await sample(feedbackPrompt(task, answer), { modelTier: 'default', cache: false })
+        if (!looksLikeFeedback(r.text)) throw new Error('The AI reply was not in the expected form. Please try again.')
+        return r.text
+      } catch (e) {
+        throw new Error(describeError(e))
+      }
+    }
+  }
+  if (sample) {
+    // Her own problem: sent to Claude for this one reply, and kept nowhere.
+    extras.aiFeedbackOwn = async (checklist, context, answer) => {
+      try {
+        const r = await sample(ownProblemPrompt(checklist, context, answer), { modelTier: 'default', cache: false })
         if (!looksLikeFeedback(r.text)) throw new Error('The AI reply was not in the expected form. Please try again.')
         return r.text
       } catch (e) {

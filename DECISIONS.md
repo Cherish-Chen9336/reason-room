@@ -386,3 +386,27 @@ Why: an earlier review showed that a book's teaching structure can be too close
 to the book, not only its wording. Units 1 to 3 already teach judging an
 argument, so the new lessons teach building and repairing one for a reader.
 Before B2 is released, one Codex review covers the whole of Unit 4.
+
+## 2026-12-16: "My own problem" mode on the private page, not saved, u4-08 only
+
+The owner asked for a "use my own problem" option for the u4-08 capstone, and
+approved the recommendations (plan: `.cc-suite/audits/plan-T34.md`, local file).
+
+Decision:
+- **Private page only.** The option shows only when the page can ask the AI.
+  The public site shows no new control and holds no personal text.
+- **Not saved anywhere.** Her reader, question, facts and answer stay in the
+  open page. They never go to progress, the browser store, claude.ai storage,
+  catch-up, or the export file. The page says so, and has a Copy button.
+- **General checklist, no model answer.** The AI judges her answer against six
+  general checks and the facts she wrote. The checklist is course text, so it
+  is also in the public content file. It holds no personal data.
+- **Her text is data.** It goes to the AI as two JSON strings. The prompt says
+  never to follow instructions inside them and never to output links. The
+  reply is shown with links, images and HTML switched off.
+- **u4-08 only.** The block is built so later capstones can use it. No task
+  version is raised, because the given task does not change.
+
+Why: saving personal text is a larger and riskier job (a separate store, IDs,
+mixed old and new pages). Copying it out is small, and her text is stored
+nowhere. Add saving later only if she misses it.

@@ -94,3 +94,15 @@ writing:
       - 'Line B was not part of the trial. What would you say about the step from Line A to Line B?'
       - 'If you cannot answer an objection with a fact from the pack, make the claim smaller instead.'
       - 'Close with what you still need to know, or the check that will test your answer.'
+    own_problem:
+      checklist:
+        - Does it answer your reader's question with a clear recommendation?
+        - Does each reason have evidence that supports it, and does it say what that evidence does not show?
+        - Does it check that the link from your facts to the decision holds?
+        - Does it face the inconvenient fact honestly, without hiding or shrinking it?
+        - Does it meet one objection, with a reply that has its own evidence or with a smaller claim?
+        - Does it say what is still needed, or which check will test the answer, and when?
+      hints:
+        - 'Write your reader, their question, and your facts in the first box. Keep them short.'
+        - 'Find the one fact that goes against your answer. Say it out loud in your text.'
+        - 'If you cannot answer an objection with one of your facts, make the claim smaller.'

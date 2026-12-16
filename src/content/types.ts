@@ -57,6 +57,11 @@ export interface WritingTask {
   checklist: string[]
   /** Optional hints, shown one at a time on request (the most help comes last). */
   hints?: string[]
+  /**
+   * Optional, private page only: lets the learner write about her own problem.
+   * A general checklist (no names or facts from the given case) and optional hints.
+   */
+  own_problem?: { checklist: string[]; hints?: string[] }
   retired?: boolean
 }
 

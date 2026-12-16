@@ -217,3 +217,29 @@ describe('the validator catches', () => {
     expect(validate(b).join('\n')).toMatch(/which is retired/)
   })
 })
+
+describe('own_problem block', () => {
+  const task = (b: ContentBundle) => b.lessons.flatMap((l) => l.writing).find((t) => t.id === 'u4-08-w1')!
+  const check = (change: (t: ReturnType<typeof task>) => void) => {
+    const b = copy()
+    change(task(b))
+    return validate(b).join('\n')
+  }
+  it('is on u4-08-w1 with six general checks and no version raise', () => {
+    expect(task(real).own_problem?.checklist).toHaveLength(6)
+    expect(task(real).version).toBe(2)
+  })
+  it('accepts a valid block', () => {
+    expect(check((t) => (t.own_problem = { checklist: ['Does it answer?'], hints: ['Start small.'] }))).toBe('')
+  })
+  it('an empty checklist', () => {
+    expect(check((t) => (t.own_problem = { checklist: [] }))).toMatch(/own_problem checklist is empty/)
+  })
+  it('a wrong type', () => {
+    expect(check((t) => (t.own_problem = 'nope' as never))).toMatch(/own_problem must be a block/)
+    expect(check((t) => (t.own_problem = { checklist: 'x' } as never))).toMatch(/own_problem checklist is empty/)
+    expect(check((t) => (t.own_problem = { checklist: [3] } as never))).toMatch(/own_problem checklist 1: text is missing/)
+    expect(check((t) => (t.own_problem = { checklist: ['ok'], hints: [] }))).toMatch(/own_problem hints must be a non-empty list/)
+    expect(check((t) => (t.own_problem = { checklist: ['<b>x</b>'] }))).toMatch(/HTML tag/)
+  })
+})

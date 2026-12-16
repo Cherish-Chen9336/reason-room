@@ -3,6 +3,8 @@
 
 import { useEffect, useMemo, useState } from 'react'
 import Markdown from 'react-markdown'
+import { OwnProblemView, OwnSwitch } from './OwnProblem.tsx'
+import { useOwnProblem, type AskOwn } from './own-problem-state.ts'
 import { ReadInBookBox } from './ReadInBook.tsx'
 import type { Answerable, ContentBundle, FlawItem, Lesson, WritingTask } from '../content/types.ts'
 import { emptyProgress, indexItems, latestCurrent, latestWriting, MAX_WRITING_CHARS, mergeProgress, recordAnswer, type Progress, type SavedWriting } from '../progress/model.ts'
@@ -12,6 +14,8 @@ import { flawsFor, lessonSections, pages, type Page, type Section } from './toc.
 export interface Extras {
   /** Private page only: AI feedback on a writing answer. */
   aiFeedback?: (task: WritingTask, answer: string) => Promise<string>
+  /** Private page only: AI feedback on the learner's own problem. Never saved. */
+  aiFeedbackOwn?: AskOwn
   /** Private page only: save all progress as a file. */
   exportProgress?: (p: Progress) => Promise<void>
 }
@@ -237,7 +241,7 @@ function LessonView(props: {
           )}
           {s.kind === 'writing' &&
             lesson.writing.filter((t) => !t.retired).map((t) => (
-              <Writing key={t.id} task={t} saved={latestWriting(props.progress, t)} onSave={props.onWriting} release={props.release} aiFeedback={props.extras.aiFeedback} />
+              <Writing key={t.id} task={t} saved={latestWriting(props.progress, t)} onSave={props.onWriting} release={props.release} aiFeedback={props.extras.aiFeedback} aiFeedbackOwn={props.extras.aiFeedbackOwn} />
             ))}
           {s.kind === 'flaws' && (
             <>
@@ -294,7 +298,7 @@ function Choice({ item, prompt, chosen, onAnswer }: { item: Answerable; prompt: 
 /** The same text and the same ticks count as the same answer. */
 const answerKey = (text: string, ticked: number[]) => JSON.stringify([text, [...ticked].sort((a, b) => a - b)])
 
-function Writing({ task, saved, onSave, release, aiFeedback }: { task: WritingTask; saved?: SavedWriting; onSave: (w: SavedWriting) => Promise<void>; release: string; aiFeedback?: Extras['aiFeedback'] }) {
+export function Writing({ task, saved, onSave, release, aiFeedback, aiFeedbackOwn }: { task: WritingTask; saved?: SavedWriting; onSave: (w: SavedWriting) => Promise<void>; release: string; aiFeedback?: Extras['aiFeedback']; aiFeedbackOwn?: Extras['aiFeedbackOwn'] }) {
   // A saved answer is shown again after a reload, with its ticks and the model answer.
   const [text, setText] = useState(saved?.text ?? '')
   const [shown, setShown] = useState(saved !== undefined)
@@ -312,9 +316,21 @@ function Writing({ task, saved, onSave, release, aiFeedback }: { task: WritingTa
   const key = answerKey(text, ticked)
   const isSaved = save.state === 'saved' && save.key === key
   const hints = task.hints ?? []
+  // "My own problem" is a separate flow. It gets no onSave and nothing from the saved answer.
+  const own = useOwnProblem(task, aiFeedbackOwn)
+  if (own.active) {
+    return (
+      <section className="writing">
+        <h2>Writing task</h2>
+        <OwnSwitch own={own} />
+        <OwnProblemView task={task} own={own} />
+      </section>
+    )
+  }
   return (
     <section className="writing">
       <h2>Writing task</h2>
+      {own.available && <OwnSwitch own={own} />}
       <Markdown skipHtml>{task.task}</Markdown>
       {loaded && key === answerKey(loaded.text, loaded.ticked) && (
         <p className="note">Your saved answer from {new Date(loaded.at).toLocaleString()}. Edit it and save again if you like.</p>
