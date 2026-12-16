@@ -18,8 +18,9 @@ These steps apply to every task in this project.
      -o .cc-suite/audits/review-<task>.md "<review prompt>" </dev/null
    ```
 
-   Stdin must come from `/dev/null`. Fix real findings, then recheck. Do one
-   final check after the last fix.
+   Stdin must come from `/dev/null`. Fix real findings, then recheck. After the
+   last fix, repeat the four step-2 checks, Vorenus (step 4), and this Codex
+   recheck. A review of an earlier version does not count.
 
    Book check rule: check the book only against the private copy, which
    is the book file we own, unpacked in `/home/web-ella/.claude/scratch-rr/`
@@ -34,9 +35,10 @@ These steps apply to every task in this project.
    `Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>`. Never commit
    `.cc-suite/audits/`, `.team/`, `.claude/agents/`, or
    `.claude/settings.local.json`.
-7. **Push.** Push once steps 2 to 6 have passed, with a final check after the
-   last fix (Caesar's standing rule, 2026-12-15). First scan the unpushed
-   commits for secrets, team files, and audit files.
+7. **Push.** Push once steps 2 to 6 have passed, with the final check after the
+   last fix: the four step-2 checks, Vorenus, and the Codex recheck, all run
+   again (Caesar's standing rule, 2026-12-15). First scan the unpushed commits
+   for secrets, team files, and audit files.
 8. **Ledger.** Posca keeps `.team/ledger.md` and `.team/waiting.md`; the lead
    reports each state change to Posca.
 
