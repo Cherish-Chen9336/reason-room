@@ -365,3 +365,24 @@ the edition we own, so its results cannot be trusted.
 Decision: only the private copy (the book file we own, unpacked in
 `/home/web-ella/.claude/scratch-rr/`) may be used to check the book. Reviewers
 and agents must never use web copies, search results, or any other copy.
+
+## 2026-12-16: The rest of Unit 4 is five lessons in draft-and-repair order
+
+The owner approved the plan for the rest of Unit 4, with all four
+recommendations (plan: `.cc-suite/audits/plan-T31.md`, local file).
+
+Decision:
+- **Five lessons, u4-04 to u4-08**, in the order a writer works on a draft:
+  draft an answer, show what the evidence proves, repair the link, revise when
+  challenged, write one argument. Not one lesson per book chapter.
+- **"Warrant" is only a key term.** The lessons use plain words ("the link"),
+  as u1-07 does with "premise".
+- **Two batches**, each shipped after its checks: B1 is u4-04 and u4-05. B2 is
+  u4-06 to u4-08.
+- **The capstone (u4-08)** uses a fresh scenario on both apps. On the private
+  page, the owner can also use her own problem.
+
+Why: an earlier review showed that a book's teaching structure can be too close
+to the book, not only its wording. Units 1 to 3 already teach judging an
+argument, so the new lessons teach building and repairing one for a reader.
+Before B2 is released, one Codex review covers the whole of Unit 4.

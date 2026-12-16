@@ -169,3 +169,90 @@
     - id: f-u4-006-c
       text: It stretches the goal far beyond what the answer could help with.
       why: The goal is small and fits the question. Knowing the cause of Friday waste helps pick a fix.
+- id: f-u4-009
+  version: 1
+  lesson: u4-04
+  setting: work
+  difficulty: 2
+  argument: |
+    "I told my director that the missed deadlines on our reports come from the
+    writing step. Now the time logs show that drafts sit for days waiting for
+    data from another team before anyone starts writing. But I have already
+    given my director my answer. I will keep it, and I will say the logs are
+    an exception."
+  options:
+    - id: f-u4-009-a
+      text: It defends the first answer against a fact that does not fit it, instead of revising it.
+      correct: true
+      why: The logs make the writing-step answer much less likely, and point to another cause. A working answer should change when a fact does not fit it. Calling the fact an exception protects the draft, not the reader.
+    - id: f-u4-009-b
+      text: It gives the director an answer before it has every fact.
+      why: A first answer before all the facts is the right thing to do. The flaw is what happens after the new facts come in.
+    - id: f-u4-009-c
+      text: "No flaw: it is important to stay with an answer once you have given it."
+      why: Staying with an answer that the facts do not fit leaves the reader with a wrong picture.
+- id: f-u4-010
+  version: 1
+  lesson: u4-04
+  setting: daily
+  difficulty: 2
+  argument: |
+    "My bus is late most mornings. My first answer: the driver leaves the depot
+    late. I would reconsider this answer if the depot log shows on-time departures. The log
+    shows on-time departures. So I drop that answer. New answer: the delay
+    comes from traffic on the bridge road. I would reconsider this answer if the bus passes
+    the bridge section on time on days when I am late. Next I will note the
+    time the bus enters and leaves that section for a week."
+  options:
+    - id: f-u4-010-a
+      text: It drops its first answer too fast.
+      why: The speaker said in advance what fact would make them reconsider the answer, and then that fact appeared. It goes against the answer, so dropping the answer then was correct.
+    - id: f-u4-010-b
+      text: "No flaw: it gives a challengeable answer, says what would make the speaker reconsider, revises when that fact appears, and names the next check."
+      correct: true
+      why: Each step is there. The new answer is also challengeable and has its own test.
+    - id: f-u4-010-c
+      text: It has no answer, since it does not know the cause yet.
+      why: It does have a working answer at each stage. A working answer does not need to be certain.
+- id: f-u4-011
+  version: 1
+  lesson: u4-05
+  setting: interview
+  difficulty: 2
+  argument: |
+    "I say I improved my team's reports. My evidence: I rewrote the report
+    template and sent it to everyone. So the reports are better now, and I do
+    not need to say more than that."
+  options:
+    - id: f-u4-011-a
+      text: "No flaw: sending a new template to everyone shows the reports got better."
+      why: Sending a template shows only that it was sent. It says nothing yet about the reports.
+    - id: f-u4-011-b
+      text: It treats a start, a form sent out, as a result, and does not say what the evidence leaves unshown.
+      correct: true
+      why: The evidence shows that a new template was made and sent. It does not show that anyone used it or that reports improved. The speaker should name that limit and say what would show it.
+    - id: f-u4-011-c
+      text: It uses too few examples to show anything.
+      why: The problem is not the number of examples. The one piece of evidence is about a different thing than the claim.
+- id: f-u4-012
+  version: 1
+  lesson: u4-05
+  setting: daily
+  difficulty: 2
+  argument: |
+    "I say our street needs a crossing light. The town counted 1,200 people
+    crossing at the school gate each morning. That shows many people cross
+    there. It does not show that crossing is dangerous, so I have asked the
+    council for accident records. Until I have them, I will say only that the
+    crossing is very busy."
+  options:
+    - id: f-u4-012-a
+      text: It claims too much from one count.
+      why: The speaker claims only that the crossing is busy, which the count supports.
+    - id: f-u4-012-b
+      text: It gives up its claim because the count is not enough.
+      why: The speaker keeps the main idea and states what is not yet shown. That is different from giving up.
+    - id: f-u4-012-c
+      text: "No flaw: it says what the count shows, what it does not show, what is still needed, and limits the claim until then."
+      correct: true
+      why: Each part of the evidence note is present, and the claim is made as small as the evidence allows.

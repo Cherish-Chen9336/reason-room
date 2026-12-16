@@ -1,0 +1,76 @@
+lesson: u4-05
+quiz:
+  - id: u4-05-q1
+    version: 1
+    difficulty: 1
+    prompt: 'A manager says: "Our new schedule works." Her evidence: in a survey, 40 of 50 staff said they like it. Which sentence says what this evidence does NOT show?'
+    options:
+      - id: u4-05-q1-a
+        text: It does not show that the schedule saves time or improves work, because staff were asked only whether they like it.
+        correct: true
+        why: It names something the claim needs, "works", that the survey did not measure. This is a limit of the evidence.
+      - id: u4-05-q1-b
+        text: It shows that most staff like the schedule.
+        why: This is what the evidence shows. A limit says what the evidence cannot show.
+      - id: u4-05-q1-c
+        text: The survey is good evidence.
+        why: This rates the evidence in general. It does not say what it fails to show for this claim.
+  - id: u4-05-q2
+    version: 1
+    difficulty: 2
+    prompt: 'A cafe owner says: "Our new loyalty card works." Her evidence: 120 cards were handed out in the first month. What does this show for her claim?'
+    options:
+      - id: u4-05-q2-a
+        text: It shows that customers accepted the card, but not that the card made them buy more often.
+        correct: true
+        why: Cards taken is a start, not a result. To support "works" she needs evidence of changed buying, such as visits per customer before and after.
+      - id: u4-05-q2-b
+        text: It shows the card works, because 120 is a large number.
+        why: The number says how many cards were taken. A large number does not turn that into buying more.
+      - id: u4-05-q2-c
+        text: It shows nothing, because handing out cards is not evidence.
+        why: It is evidence of uptake, and it is true. It is only not enough for the claim "works".
+  - id: u4-05-q3
+    version: 1
+    difficulty: 3
+    prompt: 'You say in an interview that you "led a successful project". Your evidence: you were the named lead, and it finished on time. You have no quality figures and no time to get them. What is the best way to answer?'
+    options:
+      - id: u4-05-q3-a
+        text: Say what you did and that it finished on time, and say plainly that you do not have quality figures.
+        correct: true
+        why: This gives the evidence you have and states the limit. The listener knows what is supported and what is not.
+      - id: u4-05-q3-b
+        text: Say it was a success, since the interviewer cannot check.
+        why: The evidence supports "on time", not "successful". Claiming more than you can show is dishonest, even if nobody can check.
+      - id: u4-05-q3-c
+        text: Leave this project out, since the evidence is incomplete.
+        why: Incomplete evidence still shows something real. Dropping it throws away what you do have, when you could say what is shown and what is not.
+writing:
+  - id: u4-05-w1
+    version: 1
+    task: |
+      You will say in an interview: "I am good at working with unhappy
+      customers." One reason is: "I solve complaints quickly." Your evidence
+      now: you handled about 30 complaints a month at a shop last year, and
+      your manager once emailed you thanks for calming an angry customer.
+      Write an evidence note with four lines: the evidence you have now, what
+      it shows for this claim, what it does not show, and what evidence you
+      still need. Write about 80 words. This is practice.
+    model_answer: |
+      Evidence now: about 30 complaints a month at a shop last year, and one
+      email from my manager thanking me for calming an angry customer.
+      Shows: that I regularly deal with unhappy customers, and that one
+      manager saw me do it well. Does not show: that I solved complaints
+      quickly, or that customers left satisfied. The email covers one case.
+      Still needed: how long complaints took to close, or ratings that
+      measure how fast problems were solved. General ratings would show
+      satisfaction, which is a different reason.
+    checklist:
+      - Does it name the evidence exactly, with its numbers or details?
+      - Does it say what the evidence shows for this particular claim, in one sentence?
+      - Does it name a limit, something the claim needs that the evidence does not show?
+      - Does it say what evidence is still needed to fill that gap?
+    hints:
+      - 'The claim says "quickly". Does either piece of evidence measure speed?'
+      - 'Ask: if the interviewer doubts me, what can they still say after seeing this?'
+      - 'Try this start for the last line: "Still needed: ..."'
