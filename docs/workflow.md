@@ -28,7 +28,7 @@ These steps apply to every task in this project.
    review prompt.
 4. **Verify.** Vorenus runs the "done when" checks himself and reads the diff.
    Vorenus is read-only.
-5. **Ledger check.** Posca checks the ledger rules.
+5. **Records.** Posca records the result and checks the ledger rules.
 6. **Commit.** Commit only after the plan is approved (step 1), the Codex
    review is done (step 3), and Vorenus has verified (step 4). Use the trailer
    `Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>`. Never commit
@@ -37,7 +37,8 @@ These steps apply to every task in this project.
 7. **Push.** Push once steps 2 to 6 have passed, with a final check after the
    last fix (Caesar's standing rule, 2026-12-15). First scan the unpushed
    commits for secrets, team files, and audit files.
-8. **Ledger.** Anthony updates `.team/ledger.md` at each state change.
+8. **Ledger.** Posca keeps `.team/ledger.md` and `.team/waiting.md`; Anthony
+   reports each state change to Posca.
 
 ## Audit files
 
