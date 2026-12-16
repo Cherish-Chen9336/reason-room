@@ -74,10 +74,13 @@ a guess.
 Look at your list. Which explanations can you test with the time and
 sources you have?
 
-Narrow the question to those. A smaller question that you can answer is better
-than a large one that you cannot.
+Narrow the question to those. Write the narrower question out in full. A
+smaller question that you can answer is better than a large one that you
+cannot.
 
-Keep the other explanations as notes. They may be a next project.
+The narrower question has a narrower answer. It can speak only about the
+explanations you test. Say which others stay untested, so that nobody reads
+your answer as more than it is. Keep them as notes. They may be a next project.
 
 ## Worked example
 
@@ -100,7 +103,9 @@ where nearby workers swim.
 
 **Shrink.** Hana has three weeks. She can count visits and ask ten workers
 one short question. She cannot study every other pool. She narrows the
-question to the hours and the price.
+question to: "Do the pool's hours or its price keep people who work in town
+from using it?" Her answer can speak only about hours and price. Whether
+workers use another pool stays untested, and she will say so.
 
 **Result.** Hana has only planned so far. If her answer shows the hours clash
 with work, the office can change them for a reason. Without an answer, it may

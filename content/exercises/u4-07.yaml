@@ -1,0 +1,83 @@
+lesson: u4-07
+quiz:
+  - id: u4-07-q1
+    version: 1
+    difficulty: 1
+    prompt: 'A draft says: "Close the office phone line after 4 p.m., because only 3% of calls come after that time." Which objection is the most serious?'
+    options:
+      - id: u4-07-q1-a
+        text: Many of those late calls come from clients who have an emergency and no other number to call.
+        correct: true
+        why: If this is true, it changes what the reader should decide. The small share of calls does not tell how important those calls are.
+      - id: u4-07-q1-b
+        text: I just like to answer the phone myself.
+        why: This is a preference. It has no fact in it that would change the reader's decision.
+      - id: u4-07-q1-c
+        text: Nobody asked for this change.
+        why: This may be true, but it does not say that closing the line is a bad decision. It does not give a reason to doubt the claim.
+  - id: u4-07-q2
+    version: 1
+    difficulty: 2
+    prompt: 'A colleague says: "If you stop printing the weekly report, the director will be left uninformed." Your draft says to stop printing it. Which reply has its own support?'
+    options:
+      - id: u4-07-q2-a
+        text: 'Last quarter the director opened 2 of the 13 reports. Her assistant says she reads the live dashboard instead.'
+        correct: true
+        why: It gives counts and a source that speak to the objection. It does not prove she is fully informed, but it is evidence about what she uses.
+      - id: u4-07-q2-b
+        text: The director is experienced and will manage fine without it.
+        why: This is a statement of belief. It gives no fact that a reader could check.
+      - id: u4-07-q2-c
+        text: I have worked here longer than you, so I know the director better.
+        why: This asks the colleague to accept the reply because of who is speaking. Length of service is not evidence about what the director reads.
+  - id: u4-07-q3
+    version: 2
+    difficulty: 3
+    prompt: 'A draft says: "Hire two extra packers for December, because orders double in December." A colleague objects: "Orders doubled only in the year of the big client. In the other years the December rise was between 25% and 35%." The records show he is right. What is the best decision?'
+    options:
+      - id: u4-07-q3-a
+        text: Narrow the recommendation. First check whether current staff can cover a rise of about 30%, then decide how many packers to add, if any.
+        correct: true
+        why: The objection is true and cuts into the reason as written. The records show a rise of about 30%, not a doubling, so "hire two" is no longer supported. The narrower recommendation is to check capacity first and then decide on staffing.
+      - id: u4-07-q3-b
+        text: Keep the claim, because the sales manager expects growth this year.
+        why: An expectation of growth is not evidence that orders will double. The reply has no support of its own.
+      - id: u4-07-q3-c
+        text: Drop the hiring idea completely, because the doubling was not typical.
+        why: The doubling is not typical, but a rise of about 30% is. It may still need extra help, so dropping the idea goes further than the records allow.
+writing:
+  - id: u4-07-w1
+    version: 1
+    task: |
+      You lead a team of six. Your reader is your department head. Your draft
+      says: "We should replace our weekly one-hour status meeting with a
+      written update. The meeting takes six people one hour, and most of it
+      is updates." A colleague objects: "In the meeting we catch blocked
+      tasks early. Written updates will hide problems."
+      You know two facts. First, the meeting notes show that about 40 of
+      the 60 minutes go to updates and about 20 minutes to blocked tasks.
+      Second, last quarter's log shows 14 blocked tasks: 9 were first raised
+      in the meeting and 5 in chat.
+      Write a revision note of about 80 words. Say what the objection would
+      change, decide to keep, narrow, or replace the claim, give the reason
+      and the facts you use, and add one line starting "I would reconsider
+      this answer if". This is practice.
+    model_answer: |
+      The objection is serious. If it is true, a written update would remove
+      the place where most blocked tasks surface, 9 of 14 last quarter. So
+      I will not keep the claim as written. I narrow it: replace the
+      update part of the meeting, about 40 of 60 minutes, with a written
+      note, and keep a 20-minute meeting for blocked tasks. I have no evidence
+      that writing would catch blocked tasks as well. I would reconsider this
+      answer if, after one month, blocked tasks are first raised later than
+      before.
+    checklist:
+      - Does it say what the objection would change in the draft?
+      - Does it make one clear decision (keep, narrow, or replace)?
+      - Does it give a reason that uses the facts given, and not only the colleague's view?
+      - If it keeps the claim, does the reply have its own evidence? If it narrows or replaces, is the new claim supported by the facts?
+      - Does it include an "I would reconsider this answer if" line?
+    hints:
+      - 'Ask: do the two facts support the colleague, or support your reply?'
+      - 'The 9 of 14 figure shows where blocked tasks were first raised. It does not show what a written note would catch.'
+      - 'Try this start: "The objection is serious, because ..."'

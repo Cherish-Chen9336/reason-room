@@ -1,0 +1,87 @@
+lesson: u4-06
+quiz:
+  - id: u4-06-q1
+    version: 1
+    difficulty: 1
+    prompt: 'A bakery owner says: "The two bakeries on our street that open at 6 a.m. sell more than we do. So we should open at 6 a.m." Which sentence is the link?'
+    options:
+      - id: u4-06-q1-a
+        text: Opening earlier is what makes a bakery sell more.
+        correct: true
+        why: This is the general idea that joins the reason to the claim. It says why the other bakeries' sales matter for what this owner should do.
+      - id: u4-06-q1-b
+        text: The two bakeries on our street open at 6 a.m. and sell more.
+        why: This is the reason, the fact the owner offers. The link is the idea that makes that fact support the claim.
+      - id: u4-06-q1-c
+        text: The sales figures of the other bakeries are correct.
+        why: This is an assumption about the facts. It is not the step from the facts to the claim, so it is not the link.
+  - id: u4-06-q2
+    version: 1
+    difficulty: 2
+    prompt: 'A manager writes: "We should give Priya the night task, because she has used the old billing system longer than anyone." The link is: "The person with the most experience will do the task best." Which fact most clearly puts in doubt that the link applies to this case?'
+    options:
+      - id: u4-06-q2-a
+        text: The night task uses the new billing system, which works very differently from the old one.
+        correct: true
+        why: The link talks about experience with the task. Priya's experience is with a different system, so it may not count as experience with this task. The rule is fine, but this case may not fit it.
+      - id: u4-06-q2-b
+        text: Priya says she likes working in the daytime.
+        why: This is a fact about what Priya prefers. It is not about whether her experience fits the task, so it does not touch the link.
+      - id: u4-06-q2-c
+        text: Her colleagues have used the old system for less time than Priya.
+        why: This fits the link and the claim. It does not put in doubt that her experience counts for this task.
+  - id: u4-06-q3
+    version: 1
+    difficulty: 3
+    prompt: 'A team lead writes: "We should switch all our invoices to the cheapest billing software. It costs half as much as our current one." The link is: "Choose the cheaper software when it does the same job." She then finds that the cheaper software cannot send reminders to late payers, and sending those reminders is a large part of the team''s work. Which repair is best?'
+    options:
+      - id: u4-06-q3-a
+        text: Change the claim, for example to "We should pick the cheapest software that can also send reminders", and compare the packages that can.
+        correct: true
+        why: The link holds only when the software does the same job. The new claim keeps the idea of saving money and stays within what the link can support.
+      - id: u4-06-q3-b
+        text: Keep the claim and add that cost matters more than anything else.
+        why: This does not touch the gap. The link was about doing the same job, and that has not changed. It only declares the gap unimportant.
+      - id: u4-06-q3-c
+        text: Remove the link from the text, so that nobody asks about reminders.
+        why: Whether the reader needs the link said is a separate decision. Removing it does not repair anything, and the reader may find the gap later.
+writing:
+  - id: u4-06-w1
+    version: 2
+    task: |
+      Tomas is applying to lead a customer-support team. His reader is the
+      support director, who has hired team leads before. His claim is: "I am
+      the right person to lead your team, because I answered more tickets than
+      anyone else in my team last year, about 9,000." This is true. You also
+      know this: he has never scheduled staff or coached anyone formally.
+      Last year he helped two new colleagues learn the ticket system, and
+      both reached the normal pace within a month.
+      Write about 100 words in four parts. (1) The link, as one general
+      sentence. (2) One sentence on why it is reasonable. (3) Whether it
+      applies to Tomas's case, and what is missing. (4) A repaired claim
+      with the facts that support it, and what is still untested. End with
+      one sentence on whether the director needs the link said out loud, and
+      why. This is practice.
+    model_answer: |
+      Link: The person who does a job well is a good choice to lead others
+      doing it. This is reasonable because a leader who knows the work can
+      help others and earn their respect. Here the link applies only in part.
+      Tomas's 9,000 tickets, the most in his team, show he works fast and
+      steadily. They do not show the quality of his work, or that he can
+      schedule or coach. So the claim should be narrower: "I am ready to help
+      train new staff on the ticket system, and I would learn scheduling with
+      support." Two colleagues he helped reached normal pace within a month.
+      Two is a small sample, and it was not formal coaching, so it does not
+      yet show he can lead a team. Still untested: scheduling and formal
+      coaching. The director has hired leads before and may doubt the link,
+      so Tomas should state it briefly.
+    checklist:
+      - Is the link one general sentence, not a sentence about Tomas only?
+      - Does it give a reason why the link is reasonable in general?
+      - Does it say what is missing for this case, not only that the link fails?
+      - Does it change the claim, add a reason, or narrow the link, use the facts given, and say what is still untested?
+      - Does it decide whether the director needs the link said, with a reason?
+    hints:
+      - 'Start the link with "The person who ..." and keep it free of names.'
+      - 'Ask: do 9,000 tickets show that he can schedule or coach other people?'
+      - 'Look at the fact about the two new colleagues. What does it show, and what does it not show? Think about how many people it covers and what kind of help it was.'

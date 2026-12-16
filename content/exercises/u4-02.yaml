@@ -136,15 +136,15 @@ writing:
       - 'Weigh each weakness you find. A reason that is only your own interest matters more than a small wording slip.'
       - 'For the last part, ask who is hurt or confused if no one answers, and write that down.'
   - id: u4-02-w2
-    version: 1
+    version: 2
     task: |
       Invent a reader who is stuck, such as a bus office that must decide
       whether to change a timetable. Write the sentence "This reader cannot
       ___ until they know ___." Then write one question that asks for the thing
       in the second blank. List two
-      possible explanations and name the evidence for each. Say how you would
-      shrink the question to fit three weeks. Write about 100 words. This is
-      practice.
+      possible explanations and name the evidence for each. Shrink the question
+      to fit three weeks: write the narrower question, and say which
+      explanation stays untested. Write about 100 words. This is practice.
     model_answer: |
       Reader: a town bus office. It cannot decide whether to move the last bus
       until it knows why some evening workers stopped riding. Question: why
@@ -153,12 +153,15 @@ writing:
       Evidence: ride counts by hour and short interviews. Explanation two:
       they found other transport. Evidence: ask how they get home now. In three
       weeks I can count rides and interview eight workers, so I will test the
-      first explanation only.
+      first explanation only. Narrower question: does the earlier last bus no
+      longer fit these workers' shifts? My answer can show whether the timing
+      is part of the reason. It cannot show whether they found other
+      transport. That stays untested.
     checklist:
       - Does it name one real reader and say what that reader cannot do until they know something?
       - Is the question one that evidence can settle, and more than a quick lookup?
-      - Does it give two explanations with evidence for each, and shrink the question to fit the time?
+      - Does it give two explanations with evidence for each, write a narrower question that fits the time, and say which explanation stays untested?
     hints:
       - 'Start with the reader. Ask what choice she cannot make well yet.'
       - 'For each explanation, ask what you could count or ask people that would support it, or count against it.'
-      - 'If you cannot finish in three weeks, drop the explanation that needs the most work.'
+      - 'If you cannot finish in three weeks, drop the explanation that needs the most work. Then write the narrower question, and say what it cannot show.'

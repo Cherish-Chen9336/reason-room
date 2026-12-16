@@ -83,8 +83,13 @@ then have two honest choices.
 
 - **Make the claim smaller**, so that the evidence you have supports it. (See
   the qualifiers in lesson u3-05.)
-- **Keep the claim and say what is not yet shown.** Tell the reader what you
-  would check next.
+- **Present the claim as a working answer, and name the check that will test
+  it.** Say plainly that it is not yet shown. Say what you will check, and
+  when. (See lesson u4-04.)
+
+A caveat alone is not enough. If you keep the full claim and only add "this is
+not yet shown", the claim still stands without support. Do one of the two
+choices above.
 
 Do not hide the limit and hope nobody asks.
 
@@ -114,11 +119,15 @@ support. So she writes an evidence note for each reason.
 She asks her old manager for the records. Approval time went from 6 days to 3
 in two months. But invoice volume was also lower in those months.
 
-**Rebuilt answer.** "I improve processes. At my last job I timed 40 invoices
-and found that 4 of 6 days were spent waiting for one signature. I proposed a
-backup signer, and the team adopted it. Approval time fell from 6 days to 3
-over two months. Invoice volume was also lower then, so I cannot say how much of the change was mine. I would
-use the same timing method in this role."
+**Rebuilt answer.** "I can find where a process is slow and get a fix
+adopted. At my last job I timed 40 invoices and found that 4 of 6 days were
+spent waiting for one signature. I proposed a backup signer, and the team
+adopted it. Approval time fell from 6 days to 3 over two months. Invoice
+volume was also lower then, so I cannot say how much of the change was mine.
+I would use the same timing method in this role."
+
+Notice that the opening claim is smaller than "I improve processes". It says
+only what her evidence shows.
 
 The new answer is longer, but each sentence is useful. It says what Nadia
 has, and what she cannot claim.

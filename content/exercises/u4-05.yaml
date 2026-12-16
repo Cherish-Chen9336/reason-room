@@ -38,7 +38,7 @@ quiz:
       - id: u4-05-q3-a
         text: Say what you did and that it finished on time, and say plainly that you do not have quality figures.
         correct: true
-        why: This gives the evidence you have and states the limit. The listener knows what is supported and what is not.
+        why: This gives the evidence you have, states the limit, and does not claim "successful". The listener knows what is supported and what is not.
       - id: u4-05-q3-b
         text: Say it was a success, since the interviewer cannot check.
         why: The evidence supports "on time", not "successful". Claiming more than you can show is dishonest, even if nobody can check.

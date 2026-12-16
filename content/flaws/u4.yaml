@@ -251,8 +251,137 @@
       why: The speaker claims only that the crossing is busy, which the count supports.
     - id: f-u4-012-b
       text: It gives up its claim because the count is not enough.
-      why: The speaker keeps the main idea and states what is not yet shown. That is different from giving up.
+      why: The speaker narrows the claim to what the count shows and names the evidence still needed. That is different from giving up.
     - id: f-u4-012-c
       text: "No flaw: it says what the count shows, what it does not show, what is still needed, and limits the claim until then."
       correct: true
       why: Each part of the evidence note is present, and the claim is made as small as the evidence allows.
+- id: f-u4-013
+  version: 1
+  lesson: u4-06
+  setting: interview
+  difficulty: 2
+  argument: |
+    "You should hire me as your delivery planner. I drove vans for six years
+    and I never missed a delivery window. People who deliver this well
+    obviously know how to plan routes for a whole fleet."
+  options:
+    - id: f-u4-013-a
+      text: Its facts are probably false.
+      why: Nothing suggests the facts are false. The six years and the record may be true. The trouble is the step from the facts to the claim.
+    - id: f-u4-013-b
+      text: The facts may be true, but the link from driving well to planning for a whole fleet is not shown to apply, and the speaker does not check it.
+      correct: true
+      why: Driving one van on time shows skill at driving and at keeping to windows. It does not show skill at planning many drivers' routes. The speaker should check the link or narrow the claim, for example to what they have planned themselves.
+    - id: f-u4-013-c
+      text: "No flaw: six years without a missed window supports the claim."
+      why: The record supports a claim about driving. The claim is about planning for a fleet, which needs a different skill.
+- id: f-u4-014
+  version: 2
+  lesson: u4-06
+  setting: daily
+  difficulty: 2
+  argument: |
+    "Let us buy the laptop from shop B, not shop A. Shop A charges $480.
+    Shop B charges $450. Both prices include delivery and a two-year
+    warranty. I would choose the cheaper shop if the laptop comes before we
+    need it. We need it on Friday. Shop B promises delivery on Wednesday. So
+    shop B is the better choice."
+  options:
+    - id: f-u4-014-a
+      text: It ignores that shop A may have better service.
+      why: Service is a separate reason that the speaker has not claimed to weigh. The argument is about price, the warranty, and arriving in time, and it deals with all three.
+    - id: f-u4-014-b
+      text: It never checks the cheaper shop against the condition that matters.
+      why: It does check it. The link says to choose the cheaper shop if the laptop comes before Friday, and the speaker shows that shop B promises Wednesday.
+    - id: f-u4-014-c
+      text: "No flaw: it states the link, shows that its condition is met in this case, and then draws the claim."
+      correct: true
+      why: The prices are complete and the warranty is the same, so shop B is $30 cheaper. The link has a condition, arriving before Friday. Wednesday meets it. The argument is about price and time only, which is what it claims.
+- id: f-u4-015
+  version: 1
+  lesson: u4-07
+  setting: work
+  difficulty: 2
+  argument: |
+    "My draft says we should move the helpdesk to email only. My manager
+    objected that older customers will struggle with it. I disagree. People
+    adapt, and I have used email for years. So the plan stays as it is."
+  options:
+    - id: f-u4-015-a
+      text: It gives up the plan too easily after one objection.
+      why: The plan stays unchanged. The speaker does not give anything up.
+    - id: f-u4-015-b
+      text: It keeps the plan with a reply that has no support of its own, and it does not check how true or how large the objection is.
+      correct: true
+      why: The line "People adapt" is a belief, and the speaker's own email habits say nothing about older customers. The speaker could look at how many callers are older, or how older customers used a past change, before keeping, narrowing or replacing the plan.
+    - id: f-u4-015-c
+      text: "No flaw: the speaker has thought about the objection and decided."
+      why: Thinking about it is not enough. A decision to keep the plan needs a reply with its own evidence.
+- id: f-u4-016
+  version: 1
+  lesson: u4-07
+  setting: daily
+  difficulty: 2
+  argument: |
+    "I plan to stop paying for the gym and buy home weights. My partner says I
+    will not use them. That could be true, so I checked. I went to the gym
+    about three times a month for six months. Last year I borrowed a set of
+    weights for two months, and I used them about four times a week. That is
+    a short test, and a borrowed set is not the same as owning one. I will
+    reconsider if I use the weights less than twice a week for a month."
+  options:
+    - id: f-u4-016-a
+      text: It dismisses the objection without looking at it.
+      why: The speaker looked at the objection and checked their own record before deciding.
+    - id: f-u4-016-b
+      text: "No flaw: it keeps the plan with a reply that has its own evidence, states the limit, and says what would change the decision."
+      correct: true
+      why: The reply uses the speaker's own record and a past trial. It says the trial was short and not the same as owning, and it gives a clear point at which the plan would be rethought.
+    - id: f-u4-016-c
+      text: It should have dropped the plan because a partner objected.
+      why: An objection is a reason to check, not to drop the plan. The speaker checked, and the facts support keeping the plan.
+- id: f-u4-017
+  version: 1
+  lesson: u4-08
+  setting: interview
+  difficulty: 3
+  argument: |
+    "The job needs SQL, the database language. I have never used it. I will
+    not mention that, because I have three years of building sales dashboards
+    for fifteen colleagues. When they ask whether I am a strong fit, I will
+    say yes and give the dashboard record. They will see the strength and not
+    the gap."
+  options:
+    - id: f-u4-017-a
+      text: Its evidence about dashboards is not relevant.
+      why: Three years of dashboards for fifteen colleagues is relevant to the job. The problem is what the speaker plans to leave out.
+    - id: f-u4-017-b
+      text: It plans to hide a fact it knows is relevant, so the claim "strong fit" is made as if nothing counts against it.
+      correct: true
+      why: The reader's question includes the skills the job needs, and SQL is one of them. Facing the fact, for example by saying what the speaker would do to learn it, would make the claim honest and more believable.
+    - id: f-u4-017-c
+      text: "No flaw: choosing which strengths to mention is normal."
+      why: Choosing strengths is normal. Hiding a known gap in what the reader asked about is not the same thing.
+- id: f-u4-018
+  version: 1
+  lesson: u4-08
+  setting: daily
+  difficulty: 2
+  argument: |
+    "My mother should switch to plan B. It costs $10 a month less. She uses
+    about 2 GB of data, and plan B gives 5 GB, so it covers her needs. One
+    fact goes against it: plan B has no shop near her. But in three years she
+    has never visited a shop, and the company has a phone line. I would
+    reconsider this if she needs help she cannot get by phone."
+  options:
+    - id: f-u4-018-a
+      text: It hides the fact that there is no shop near her.
+      why: The speaker states that fact openly and then says why it matters little.
+    - id: f-u4-018-b
+      text: "No flaw: it supports the claim with evidence, states the fact that goes against it and replies with evidence, and says what would change the decision."
+      correct: true
+      why: Cost and data use support the claim. The missing shop is faced, and the reply uses her own record of three years without a visit. The reconsider line is clear.
+    - id: f-u4-018-c
+      text: It claims plan B is better in every way.
+      why: The speaker claims only that plan B meets her needs at a lower cost. The text does not say it is better in every way.
