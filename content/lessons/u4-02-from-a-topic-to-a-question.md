@@ -1,10 +1,10 @@
 ---
 id: u4-02
-version: 1
+version: 2
 unit: u4
 title: Ask a question that matters
 minutes: 11
-skill: Turn a focused topic into a question you want to answer, then ask "So what?" to check that it matters to a reader
+skill: Start from a reader who is stuck, and build one question that helps that reader, with evidence you can collect in your time
 based_on:
   - book: craft-of-research
     edition: 4
@@ -15,10 +15,10 @@ read_in_book:
     edition: 4
     chapter: 3
     pages: "Ch. 3, sections 3.3–3.4; Ch. 4, section 4.2"
-    note: Read why a question works better than a pile of notes, and how the authors test whether a question matters to anyone else.
+    note: Read how the authors turn a topic into a question, and how they ask why anyone else should care about the answer.
 key_terms:
   - term: research question
-    meaning: A question about your topic that you want to answer with evidence.
+    meaning: A question that a stuck reader needs answered, and that you can answer with evidence.
   - term: So what?
     meaning: The test question that asks why anyone besides you should care about the answer.
   - term: significance
@@ -27,98 +27,87 @@ key_terms:
 
 ## The idea
 
-A focused topic is a good start. But a topic alone does not tell you what to
-do next. Many beginners collect every fact they find. They end with a heap of
-notes and no point.
+A good question does not start with your topic. It starts with a reader.
 
-A question fixes this. A question tells you what to look for and what to
-leave out. Facts that help you answer it are useful. Other facts can wait.
+Think of a person who is stuck. Maybe she must make a choice and lacks a
+fact. Or maybe she needs to understand something and cannot yet. Your
+question should help her.
 
-This lesson has two parts. First, make good questions. Second, test one with
-"So what?"
+"So what?" is the test for this. It asks why anyone besides you should care
+about the answer. If you start with the reader, you already have an answer.
 
-## Part 1: Make many questions, then choose
+## Step 1: Name the reader and what is stuck
 
-Do not stop at the first question. Write many. Do not answer them yet. You are
-only collecting questions.
+Say who needs the answer. A town office, a teacher, and a club board are real
+readers. "Everyone" is not.
 
-Here are four ways to find more:
+Then say what is stuck. Is there a choice she cannot make well? Or is there
+something she cannot yet understand?
 
-- **Finish a sentence.** Write "I wonder why..." or "I wonder how..." ten
-  times about your topic.
-- **Look for a surprise.** What did you expect to see? What looks odd, or does
-  not fit? Turn each surprise into a question.
-- **Ask an outsider.** Tell your topic to a friend who knows nothing about it.
-  Write down what they ask.
-- **Start from one fact.** Take one fact and ask what caused it and what might
-  follow from it.
+Finish this sentence: "This reader cannot ________ until they know
+________."
 
-Questions that ask how or why usually need more thinking than questions that
-ask who or when. But a yes-or-no question can also be good, if it needs real
-evidence.
+## Step 2: Build one question for that reader
 
-## Check each question
+Write one question. It should ask for the thing in the second blank: what
+the reader needs to know.
 
-Not every question is worth keeping. Check each one with two tests.
+Check two things. The answer should need evidence, such as counts or
+interviews. And it should be more than a fact one quick search can give.
 
-**Can evidence settle it?** If you cannot imagine facts that would decide the
-answer, you can only guess. "Would everyone be happier if the town had no
-cars?" cannot be settled. A better version asks about something you can
-measure.
+"What time does the pool open?" does not help a stuck office. The office
+already knows its own hours. A question about why people stay away does.
 
-**Is the answer one quick search away?** If you can look it up in a minute, it
-is not a research question. "What time does the library open?" is a fact to
-find. "Why do fewer teenagers visit the library now than five years ago?"
-needs real work.
+## Step 3: List possible explanations
 
-If several questions pass, choose the one you can answer in your time. Keep
-the others as notes. One strong question gives your work a direction.
+Do not guess the answer yet. List what might explain it. Three or four are
+enough.
 
-## Part 2: Test why it matters
+For each explanation, name the evidence that would support it. Name the
+evidence that would count against it too.
 
-A good question can still be one that nobody else needs answered. The test
-for this is called "So what?" It asks why a person other than you would care.
+If you cannot name any evidence for an explanation, set it aside. It is only
+a guess.
 
-Do not start with your own interest. Start with someone else. Ask three
-things, in this order.
+## Step 4: Shrink the question to fit your time
 
-1. **Who would use the answer?** Pick one real kind of reader. A town office,
-   a teacher, and a club board are all real readers. "Everyone" is not.
-2. **What would that person do differently?** Finish this sentence: "With my
-   answer, this reader can ________." If the blank is hard to fill, the
-   question may not be ready.
-3. **What stays stuck without it?** Say which choice stays hard, or which
-   point stays unclear, if no one does the work.
+Look at your list. Which explanations can you test with the time and
+sources you have?
 
-"I am just curious" is a private reason. It is real, but a reader cannot use
-it. Look for a reason that belongs to the reader, and try the three questions
-again as your work grows.
+Narrow the question to those. A smaller question that you can answer is better
+than a large one that you cannot.
+
+Keep the other explanations as notes. They may be a next project.
 
 ## Worked example
 
-Hana is interested in public swimming pools. Her focused topic is how pool
-opening hours affect who uses one town pool.
+Hana is interested in public swimming pools. A town office is reviewing the
+opening hours of one pool.
 
-**Many questions.** She writes ten "I wonder" lines. Some are: Who uses the
-pool? What are the opening hours? Why do few workers swim after five? What
-would change if the pool opened at six in the morning?
+**The reader.** The town office.
 
-**Check.** "What time does the pool close?" is a quick lookup. Drop it. "Would
-people be healthier if they swam more?" is too big to settle here. Drop it.
-"Why do few people who work in town use the pool, when many live nearby?" can
-be studied with counts and short interviews. Keep it.
+**What is stuck.** The office cannot set good hours until it knows why few
+people who work in town use the pool, when many live nearby.
 
-**Who would use it?** The town office that sets the hours.
+**One question.** "Why do few people who work in town use the pool?"
 
-**What would they do differently?** With the answer, the office can choose
-hours that have a reason behind them.
+**Explanations.** The hours may clash with work. The price may be too high.
+Workers may use another pool.
 
-**What stays stuck?** Without the answer, the office cannot tell if new hours
-would help. The town may keep hours that leave out one group of residents,
-and no one will know.
+**Evidence.** For the hours: counts of visits by time of day, and a few short
+interviews. For the price: what workers say about cost. For another pool:
+where nearby workers swim.
+
+**Shrink.** Hana has three weeks. She can count visits and ask ten workers
+one short question. She cannot study every other pool. She narrows the
+question to the hours and the price.
+
+**Result.** Hana has only planned so far. If her answer shows the hours clash
+with work, the office can change them for a reason. Without an answer, it may
+keep hours that leave out one group of residents, and no one will know.
 
 ## A common mistake
 
-Do not give only your own interest as the reason. A reader needs to see what
-changes for them. Name one real reader and say what they gain. If you cannot,
-reshape the question until you can.
+Do not begin with the question you find most interesting. Begin with the
+reader. If you cannot name one who is stuck, change the question until you
+can.

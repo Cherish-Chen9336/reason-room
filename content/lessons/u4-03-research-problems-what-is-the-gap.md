@@ -1,6 +1,6 @@
 ---
 id: u4-03
-version: 2
+version: 3
 unit: u4
 title: "Research problems: what is the gap?"
 minutes: 12
@@ -27,14 +27,12 @@ key_terms:
 
 ## The idea
 
-In daily life, a problem is trouble. A broken kettle is a problem.
+"Noise in libraries" is a topic. It is an area to explore. It does not yet
+say what is missing, or who needs to know.
 
-In research, the word means something more exact. A research problem is a
-gap in what people know. It is something not yet settled or understood, and
-your reader cares about it.
-
-Many beginners think a topic is the same as a problem. It is not. "Noise in
-libraries" is a topic. It does not yet say what is missing, or who needs it.
+A research problem is more exact. It is a gap in what people know. It is
+something not yet settled or understood. Your reader cares about it, and your
+work can help to settle it.
 
 ## A gap that costs something
 
@@ -44,10 +42,10 @@ A research problem has two parts.
 question.
 
 **The cost of not knowing.** This is what the reader cannot understand or
-decide while the gap stays open. We call it the consequence.
+decide while the gap stays open. This is also called the
+consequence.
 
-Many beginners skip the second part. Without it, the reader does not see why
-to care.
+Without the second part, the reader does not see why to care.
 
 Example: a shop owner has an old freezer that keeps breaking. She must choose:
 repair it or buy a new one. To choose well, she needs one fact. How long do
@@ -89,8 +87,7 @@ the front, she can choose a layout that fits the reason.
 
 ## Where to find a problem
 
-You do not have to find a perfect problem on the first day. But think about it
-early. Two starting points help.
+Two starting points help.
 
 - **A decision someone must make.** Find a person who faces a choice. Ask
   what facts they lack. That missing fact may be your gap.
@@ -123,8 +120,15 @@ question later, but that is only a bonus.
 Notice that Leila did not say "I am curious." She said what is missing and
 what the reader cannot decide without it.
 
-## A common mistake
+## From a topic to a problem
 
-Do not call a topic a problem. "Voting in club elections" has no gap and no
-cost. A problem says what is not known and why that matters to the reader.
-If you can say only "this is interesting," you do not have a problem yet.
+"Voting in club elections" is where Leila starts. It does not tell her what to
+investigate. It has no gap and no cost yet.
+
+She adds a gap: how do first-year students hear about the vote, compared with
+older students? She adds a reader: the club board, which sets the notice.
+
+Now she has a clear job. She also knows what evidence to collect.
+
+Be careful with "I am curious." That reason belongs only to you. It is not a
+cost to the reader.

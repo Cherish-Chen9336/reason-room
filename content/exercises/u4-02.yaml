@@ -2,6 +2,7 @@ lesson: u4-02
 quiz:
   - id: u4-02-q1
     version: 1
+    retired: true
     difficulty: 1
     prompt: 'Why is it better to start with a question than to collect every fact about your topic?'
     options:
@@ -17,6 +18,7 @@ quiz:
         why: No question can promise that. The aim is focus, and a good question may still take real work.
   - id: u4-02-q2
     version: 1
+    retired: true
     difficulty: 2
     prompt: 'Which question is the best research question?'
     options:
@@ -32,6 +34,7 @@ quiz:
         why: No evidence could settle this one. It can only be guessed at.
   - id: u4-02-q3
     version: 1
+    retired: true
     difficulty: 2
     prompt: 'Kofi says: "I am studying how a school lunch menu changed. I want to find out why fewer students buy lunch. I am just curious." What should he do next?'
     options:
@@ -45,9 +48,70 @@ quiz:
       - id: u4-02-q3-c
         text: Drop the question and pick a topic that is more serious.
         why: His question is fine. It only needs a clearer reason for the reader.
+  - id: u4-02-q4
+    version: 1
+    difficulty: 1
+    prompt: 'A town office is reviewing the opening hours of a pool. Hana wants her study to help. What should she do first?'
+    options:
+      - id: u4-02-q4-a
+        text: Find out what choice the office is stuck on and what it would need to know.
+        correct: true
+        why: The question should come from the reader's stuck choice. Then the study can help the office.
+      - id: u4-02-q4-b
+        text: Collect every fact she can find about pools.
+        why: Without a reader's need, she has no way to tell which facts matter.
+      - id: u4-02-q4-c
+        text: Pick the pool question she finds most interesting.
+        why: Her interest is real. But the question must also help the reader.
+  - id: u4-02-q5
+    version: 1
+    difficulty: 2
+    prompt: 'A clinic manager must decide whether to add staff on some mornings. Which question would help her most?'
+    options:
+      - id: u4-02-q5-a
+        text: Why are waits longest on Monday mornings?
+        correct: true
+        why: The answer bears on her choice, and counts of staff and arrivals can settle it.
+      - id: u4-02-q5-b
+        text: What time does the clinic open?
+        why: She already knows this. One quick look gives the answer, and it does not help her choose.
+      - id: u4-02-q5-c
+        text: Would people everywhere be healthier with more clinics?
+        why: Too big. No study of one clinic could settle it, and it does not help her choice.
+  - id: u4-02-q6
+    version: 1
+    difficulty: 2
+    prompt: 'The school kitchen manager must choose next term''s lunch menu. Kofi wants to ask why fewer students buy lunch. What should he ask before he collects evidence?'
+    options:
+      - id: u4-02-q6-a
+        text: Which menu choices is she considering, and what would she need to know to compare them?
+        correct: true
+        why: This shows what is stuck for her. Kofi can then shape his question to fit it.
+      - id: u4-02-q6-b
+        text: Whether she will approve his topic, so he can start collecting all lunch sales records.
+        why: Approval does not tell him what she needs. Collecting everything is not a plan.
+      - id: u4-02-q6-c
+        text: Nothing. His own curiosity is a good enough guide.
+        why: His curiosity is honest. But it does not tell him what the reader needs.
+  - id: u4-02-q7
+    version: 1
+    difficulty: 3
+    prompt: 'Hana lists three possible reasons few workers use the pool: the hours, the price, and another pool. She has three weeks. What should she do next?'
+    options:
+      - id: u4-02-q7-a
+        text: Keep the reasons she can test with evidence she can collect in three weeks, and narrow the question to them.
+        correct: true
+        why: A smaller question that she can answer helps the office more than a large one she cannot finish.
+      - id: u4-02-q7-b
+        text: Study all three in full, even if she cannot finish.
+        why: An unfinished study gives the office no answer to use.
+      - id: u4-02-q7-c
+        text: Choose the reason she thinks is true and look only for facts that agree.
+        why: This is a guess, not a test. She should also look for evidence that counts against it.
 writing:
   - id: u4-02-w1
     version: 1
+    retired: true
     task: |
       Invent a focused topic, such as how a change in bus times affected one
       group in a town. Write one question about it that needs evidence. Then
@@ -71,3 +135,30 @@ writing:
       - 'Check the question. If you could look up the answer in a minute, ask a question that needs evidence and thinking.'
       - 'Weigh each weakness you find. A reason that is only your own interest matters more than a small wording slip.'
       - 'For the last part, ask who is hurt or confused if no one answers, and write that down.'
+  - id: u4-02-w2
+    version: 1
+    task: |
+      Invent a reader who is stuck, such as a bus office that must decide
+      whether to change a timetable. Write the sentence "This reader cannot
+      ___ until they know ___." Then write one question that asks for the thing
+      in the second blank. List two
+      possible explanations and name the evidence for each. Say how you would
+      shrink the question to fit three weeks. Write about 100 words. This is
+      practice.
+    model_answer: |
+      Reader: a town bus office. It cannot decide whether to move the last bus
+      until it knows why some evening workers stopped riding. Question: why
+      have some evening shift workers stopped riding since the last bus got
+      earlier? Explanation one: the earlier time no longer fits their shifts.
+      Evidence: ride counts by hour and short interviews. Explanation two:
+      they found other transport. Evidence: ask how they get home now. In three
+      weeks I can count rides and interview eight workers, so I will test the
+      first explanation only.
+    checklist:
+      - Does it name one real reader and say what that reader cannot do until they know something?
+      - Is the question one that evidence can settle, and more than a quick lookup?
+      - Does it give two explanations with evidence for each, and shrink the question to fit the time?
+    hints:
+      - 'Start with the reader. Ask what choice she cannot make well yet.'
+      - 'For each explanation, ask what you could count or ask people that would support it, or count against it.'
+      - 'If you cannot finish in three weeks, drop the explanation that needs the most work.'

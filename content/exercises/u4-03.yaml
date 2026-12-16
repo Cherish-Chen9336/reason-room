@@ -8,7 +8,7 @@ quiz:
       - id: u4-03-q1-a
         text: Something your reader cares about that is not yet settled or understood.
         correct: true
-        why: A research problem is a gap in knowledge that matters to a reader. It is not trouble in the everyday sense.
+        why: A research problem is a gap in knowledge that matters to a reader and that your work can help to settle.
       - id: u4-03-q1-b
         text: Anything that makes your project hard to finish.
         why: This is a practical difficulty, not a research problem. A research problem is a gap in what people know.
@@ -36,9 +36,9 @@ quiz:
     prompt: 'A writer says: "I will study why riders prefer one bus stop. Readers will find it good to know." What is the main weakness?'
     options:
       - id: u4-03-q3-a
-        text: No reader is named, and no choice depends on the answer, so the consequence is empty.
+        text: The writer has not shown who needs the answer or what it would help them decide or understand, so the consequence is empty.
         correct: true
-        why: A real consequence names someone who acts, such as a transit office that places stops.
+        why: A real consequence shows a reader who would decide something or understand something new, such as a transit office that places stops. Here the writer names no such reader and no such use.
       - id: u4-03-q3-b
         text: A research problem should never name a reader.
         why: A good problem needs a reader who is named. The weakness here is that no one is named.

@@ -41,6 +41,7 @@
       why: The speaker narrows with limits, then tests that the topic is not too narrow by naming where facts can be found.
 - id: f-u4-003
   version: 1
+  retired: true
   lesson: u4-02
   setting: daily
   difficulty: 1
@@ -62,6 +63,7 @@
       why: The council's list could settle it. The problem is that the answer is too easy and too small.
 - id: f-u4-004
   version: 1
+  retired: true
   lesson: u4-02
   setting: work
   difficulty: 2
@@ -83,6 +85,49 @@
       text: "No flaw: the speaker states a question that evidence can settle, names a reader, and says what the reader gains and what is lost if no one answers."
       correct: true
       why: The reader test is complete, and the "So what?" answer is clear.
+- id: f-u4-007
+  version: 1
+  lesson: u4-02
+  setting: daily
+  difficulty: 1
+  argument: |
+    "A cafe owner must decide whether to keep her late shift. I love jazz, so
+    my question is: why did jazz become popular in the 1920s? I will collect
+    many facts about it. It is an interesting question, and that is enough."
+  options:
+    - id: f-u4-007-a
+      text: The question does not help the reader with the choice she is stuck on.
+      correct: true
+      why: The cafe owner needs to know about her late shift. A question about jazz history comes from the writer's interest, not from her need.
+    - id: f-u4-007-b
+      text: The question is a quick lookup.
+      why: Jazz history takes real work to study. The flaw is that it does not serve the reader.
+    - id: f-u4-007-c
+      text: "No flaw: an interesting question is always a good research question."
+      why: Interest is real but private. A reader needs the question to help with her own choice.
+- id: f-u4-008
+  version: 1
+  lesson: u4-02
+  setting: work
+  difficulty: 2
+  argument: |
+    "The clinic manager must decide whether to add staff on some mornings. She
+    cannot decide until she knows why waits are longest on Mondays. My
+    question is: why are Monday morning waits longest? Possible reasons are
+    too few staff or many patients arriving at once. For each, I can use
+    counts of staff and arrival times. In three weeks I can count both, so I
+    will study these two reasons."
+  options:
+    - id: f-u4-008-a
+      text: It starts from the writer's interest, not from a reader.
+      why: The speaker begins with the manager and the choice she cannot make.
+    - id: f-u4-008-b
+      text: It names reasons that no evidence could test.
+      why: Staff counts and arrival times can be collected. Evidence can test both reasons.
+    - id: f-u4-008-c
+      text: "No flaw: the speaker starts from a stuck reader, asks a question evidence can settle, and fits the study to the time."
+      correct: true
+      why: The reader, the question, the evidence, and the time limit all fit together.
 - id: f-u4-005
   version: 1
   lesson: u4-03
