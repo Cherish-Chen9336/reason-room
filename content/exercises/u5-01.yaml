@@ -1,0 +1,110 @@
+lesson: u5-01
+quiz:
+  - id: u5-01-q1
+    version: 1
+    difficulty: 1
+    prompt: >-
+      You want to ask your manager, Ms. Ward, to let you leave at 4:30 on
+      Tuesdays for an evening course. Ms. Ward told you last week that she
+      wants everyone at the 9:00 call. The records show she approved your last
+      two requests. You think she worries that your work will fall behind.
+      Which of these is a guess?
+    options:
+      - id: u5-01-q1-a
+        text: Ms. Ward wants everyone at the 9:00 call.
+        why: She told you this herself, so it is known and not a guess.
+      - id: u5-01-q1-b
+        text: Ms. Ward approved your last two requests.
+        why: This comes from the records. It is known and not a guess.
+      - id: u5-01-q1-c
+        text: Ms. Ward worries that your work will fall behind.
+        correct: true
+        why: Nobody told you this and no record shows it. You only think so, so it is a guess. Do not write it as a fact in your request.
+  - id: u5-01-q2
+    version: 1
+    difficulty: 2
+    prompt: >-
+      You have a job offer with a start date of 17 February. You need two more
+      weeks to finish handing over a project at your current job, so you will
+      ask for a later start. In the interview, the hiring manager said she
+      wants the new person to start without loose ends. You want that too.
+      Which opening is best?
+    options:
+      - id: u5-01-q2-a
+        text: Your company is the best place to work in the city, and I am so excited that I would do anything to join.
+        why: This is praise, not a shared point about the request. "Anything" is also not true, because you need two more weeks.
+      - id: u5-01-q2-b
+        text: 17 February is too early for me. I cannot start before the handover is finished.
+        why: The request is clear, but it does not answer what she said she cares about. It gives the refusal before the reason.
+      - id: u5-01-q2-c
+        text: I know you want your new person to start without loose ends, and I want that too. That is why I am asking to start two weeks after 17 February, so I can finish handing over my current project.
+        correct: true
+        why: It starts from a point she said and that you really hold. Then it states the request clearly, with the reason.
+  - id: u5-01-q3
+    version: 1
+    difficulty: 3
+    prompt: >-
+      Your team lead, Mr. Teo, is proud of the new invoice software. You doubt
+      that it is worth the money. You and he share one aim, which he has often
+      stated: fewer errors in invoices. You want to ask him to compare error
+      counts for one month before the team buys more licenses. Which opening
+      is honest and starts from a shared point?
+    options:
+      - id: u5-01-q3-a
+        text: I love the new software too. It is the best thing that has happened to us. Before we buy more licenses, may we compare error counts for one month?
+        why: This pretends to agree. You do not hold this view, so it is not a shared point. It is a false bridge.
+      - id: u5-01-q3-b
+        text: We both want fewer errors in our invoices. I am not yet sure the new software gives us that, so I would like to compare error counts for one month before we buy more licenses.
+        correct: true
+        why: The shared point is true, you hold it, and Mr. Teo has stated it. The doubt and the request are stated honestly.
+      - id: u5-01-q3-c
+        text: The software is a waste of money, and buying more licenses would repeat the mistake.
+        why: This does not answer the aim Mr. Teo stated, and it states a doubt as a fact. The counts, which could settle the question, are never offered.
+writing:
+  - id: u5-01-w1
+    version: 1
+    task: |
+      You run a community garden with 24 members and 30 beds. You want to start
+      a daily rota. Each day, one named member checks every bed and waters
+      only the dry ones.
+      Write two openings for this proposal, one for each listener below. Each
+      opening is 2 to 3 sentences. Use only the facts here. This is practice.
+      Facts about the garden: in the hot week of July, 4 of the 30 beds dried
+      out, because for three days each member thought someone else had watered.
+      The water bill rose from $40 to $65 a month this summer. You do not know
+      why it rose.
+      Listener 1: Mr. Osei, a member for six years. At the last meeting he said
+      he waters when the soil is dry, not when a chart says so. You agree with
+      him that the soil, not a timetable, should decide when to water. You
+      guess that he worries a rota will make him water on days when the soil
+      is wet.
+      Listener 2: Ms. Pak, the treasurer. At the last meeting she said the
+      water bill is her main worry, and she asked members to use less. You
+      share the worry, because the garden's fund is small. You guess that she
+      would like a plan with names on it.
+    model_answer: |
+      For Mr. Osei: Mr. Osei, I agree with you that the soil, not a chart,
+      should decide when we water. I propose a daily rota in which one named
+      member checks every bed and waters only the dry ones. In the hot week of July, 4 of our
+      30 beds dried out, because for three days each member thought someone
+      else had watered.
+
+      For Ms. Pak: Ms. Pak, I share your worry about the water bill, which
+      rose from $40 to $65 a month this summer. We do not know why it rose, so
+      I cannot promise a saving, but I propose a daily rota in which one named
+      member checks every bed and waters only the dry ones. It would also
+      protect the beds: 4 of our 30 dried out in the hot week of July.
+    checklist:
+      - Are there two openings for the same proposal, each 2 to 3 sentences?
+      - Does each opening begin with a point that the listener holds, taken from the facts given?
+      - Is each shared point true and also held by the writer, with no praise or flattery?
+      - Is the shared point different for each listener, so that each opening fits that person?
+      - Is the proposal stated clearly in both openings, using only facts from the task?
+      - Does it avoid stating a guess as if it were known, and avoid blaming anyone?
+      - Does the opening for Ms. Pak avoid promising that the rota will lower the bill?
+    hints:
+      - 'Look at what each person said. A shared point is often a belief or a worry that you also hold.'
+      - 'A compliment is not a shared point. Use something you both hold, from the facts.'
+      - 'A guess about a listener can guide you, but do not write it as a fact.'
+      - 'Nobody knows why the bill rose. Do not promise a saving.'
+      - 'Try this start: "Mr. Osei, I agree with you that ..."'

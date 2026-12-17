@@ -473,3 +473,49 @@ added a condition the source does not have (more than 50% likely). The meaning
 is the same, so no version was raised. The name is also used in the u1-06
 writing task and checklist, and in the u3-05 lesson. The u3 flaw example that
 says "more likely than not" is a speaker's own argument, so it stays.
+
+## 2026-12-17: The rest of the course: Unit 5 and four more steps
+
+The owner approved the plan for the rest of the course ("Yes to all"). The plan is kept as a local file.
+
+Decision, in order:
+1. **Unit 5, "Persuade honestly," has four lessons in two batches.** Batch A is
+   u5-01 "Start from where your listener stands" and u5-02 "Choose your first
+   point and your words". Batch B is u5-03 "Answer in the moment" and u5-04
+   "Persuade one person". Each batch ships after its checks. The two new skills
+   are adapting to a listener and answering during a talk. Evidence, limits,
+   inconvenient facts and revising a draft come from Units 1 to 4. The limits
+   on honest adapting are recalled briefly in Unit 5, not taught again.
+2. **An AI practice partner on the private page only.** It plays a skeptical
+   manager or interviewer for a few turns, then gives feedback on logic and
+   English against a written checklist. The conversations are not saved. The
+   same privacy rule and the same mounted-page test as "my own problem" apply.
+3. **Spaced review, Import, and the older-version note.** Spaced review on both
+   apps (1, 3, 7 and 21 days), an Import button, and a note when a saved
+   answer was for an earlier version of an item.
+4. **A final review on both apps.** About 12 new mixed flaw items, some of them
+   sound, and two unseen writing tasks. One task walks an invented issue
+   through the Unit 3 steps. It needs a small content-format addition first, so
+   that mixed items can belong to the review and not to a lesson.
+5. **Close-out.** License files, PLAN.md, README, phone and keyboard checks,
+   deep links, and the cases of blocked and full storage. The license is MIT
+   for code and CC BY 4.0 for the lessons. The files are added in this last
+   step.
+
+**Dropped.** The case worksheet and saved real cases are not built.
+
+Why:
+- The promised features that are still missing were listed in PLAN.md. Spaced
+  review helps memory, and the other two small items fix gaps already noticed.
+- The final-review task replaces the worksheet, because it walks a real issue
+  through the same steps. "My own problem" already lets the learner use a real
+  case without saving it, so a saved-cases feature would add a privacy risk for
+  little gain.
+- Unit 5 comes next because it adds practice in adapting an argument to a
+  listener and answering in conversation, and nothing is broken if the work
+  pauses.
+- The lessons teach skills of speaking to a listener. The book's chapter on
+  persuasion is used for ideas only, in original words, with no copied lists,
+  examples or passages.
+- MIT is short and common for code. CC BY 4.0 lets others reuse the lessons
+  if they credit the author.

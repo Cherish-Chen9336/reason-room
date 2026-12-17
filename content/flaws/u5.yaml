@@ -1,0 +1,93 @@
+- id: f-u5-001
+  version: 1
+  lesson: u5-01
+  setting: work
+  difficulty: 2
+  argument: |
+    "I want to ask my manager for one remote day a week. I have never talked
+    with her about it, but I am sure she thinks people at home do not work. So
+    I will open with: 'I know you think home workers slack off, but I will
+    prove you wrong.' At least that is honest."
+  options:
+    - id: f-u5-001-a
+      text: It opens with praise that the speaker does not mean.
+      why: There is no praise in the opening. The problem is a different one.
+    - id: f-u5-001-b
+      text: It states a guess about her view as if it were known, and it opens from the disagreement, so she is likely to become defensive.
+      correct: true
+      why: The speaker has never discussed it with her, so "she thinks" is a guess. The opening also answers nothing she has said. A shared point, such as both wanting the work done well, would answer something she cares about.
+    - id: f-u5-001-c
+      text: "No flaw: being direct about the disagreement is the honest way to open."
+      why: Honesty does not need an accusation. The speaker can state the request clearly and still start from something true that both hold.
+- id: f-u5-002
+  version: 1
+  lesson: u5-01
+  setting: interview
+  difficulty: 2
+  argument: |
+    "Before my interview at a small bakery, I read that the owner says on her
+    website that every worker should know every job. I have worked the till,
+    the ovens and the counter. I want to ask whether I can spend part of my
+    week on cake decorating, where I am strongest. I will say: 'You say every
+    worker should know every job, and I agree. I have done all three jobs, and
+    I would like to ask if part of my week could go to cake decorating.' I do
+    not know what she will answer, so I will ask her."
+  options:
+    - id: f-u5-002-a
+      text: It flatters the owner in order to get a yes.
+      why: It repeats something she said herself, and the speaker has the experience to match it. This is a shared point and not praise.
+    - id: f-u5-002-b
+      text: It hides the request until the end.
+      why: The request, to spend part of the week on cake decorating, is stated clearly in the opening.
+    - id: f-u5-002-c
+      text: "No flaw: it begins with a point the owner has stated and the speaker truly holds, then states the request clearly and treats her answer as unknown."
+      correct: true
+      why: The shared point is known from her website, it is true of the speaker's own record, and the request is in plain words. The speaker does not pretend to know how she will answer.
+- id: f-u5-003
+  version: 1
+  lesson: u5-02
+  setting: work
+  difficulty: 3
+  argument: |
+    "From next month, every purchase over $200 needs a second signature. I will
+    tell two team leaders. The finance lead cares about control, so I will start
+    with the extra check on spending. The project lead cares about her team's
+    budget, so I will start with the protection from billing errors. I will tell
+    the finance lead that approvals may take up to 2 days. I will not tell the
+    project lead, because she is likely to object. Both of my first reasons are
+    true, so this is only adapting."
+  options:
+    - id: f-u5-003-a
+      text: It gives the two leaders different first reasons, and that is not allowed.
+      why: A different first reason for each listener is fair when each reason is true and believed. The fault is elsewhere.
+    - id: f-u5-003-b
+      text: The first reasons are fair, but it tells one leader a fact that could change her decision and does not tell the other.
+      correct: true
+      why: The 2-day delay is a must-tell fact for both leaders. The delay could affect the project lead's decision too, which is why the speaker expects an objection. Only the order and the emphasis may differ between listeners, not the facts each one gets.
+    - id: f-u5-003-c
+      text: "No flaw: both first reasons are true, so the whole plan is adapting."
+      why: True first reasons are not enough. A plan that gives one listener fewer facts than the other has crossed the line, even when every sentence is true.
+- id: f-u5-004
+  version: 1
+  lesson: u5-02
+  setting: daily
+  difficulty: 2
+  argument: |
+    "My neighbor works nights and has told me he worries about leaving his dog
+    alone. My first draft said: 'Your dog is a nuisance and you do not care.'
+    I rewrote it: 'I know the dog is alone while you work, and that you worry
+    about him. Between 6 and 8 a.m. he has barked on 4 mornings this week, and
+    our baby woke each time. Can we find a way to make those hours quieter?'
+    The new version still says what the problem is, and it says nothing I do
+    not believe."
+  options:
+    - id: f-u5-004-a
+      text: It softens the facts by calling the barking a small matter.
+      why: It does not. It gives the hours, the number of mornings and the effect on the baby.
+    - id: f-u5-004-b
+      text: It flatters the neighbor to get what the speaker wants.
+      why: It repeats something he said and that the speaker believes. It is a shared point, not praise, and the request is stated plainly.
+    - id: f-u5-004-c
+      text: "No flaw: it names the problem with counts and not blame, leads with something the neighbor cares about, and keeps the facts true."
+      correct: true
+      why: The label is replaced by what happened, which is 4 mornings, 6 to 8 a.m., and the baby woke. The shared point is real. No fact is changed and none that matters is hidden.

@@ -1,0 +1,108 @@
+lesson: u5-02
+quiz:
+  - id: u5-02-q1
+    version: 1
+    difficulty: 1
+    prompt: >-
+      A housemate often leaves dishes in the sink. Last week there were dishes
+      in the sink on 5 of 7 mornings. Which message names the problem without
+      blaming, and keeps the facts?
+    options:
+      - id: u5-02-q1-a
+        text: You are lazy and never clean up.
+        why: This is a label. "Lazy" and "never" go beyond what was observed. What was observed is dishes in the sink on 5 of 7 mornings.
+      - id: u5-02-q1-b
+        text: On 5 of 7 mornings last week there were dishes in the sink. Can we agree on a time each evening to clear it?
+        correct: true
+        why: It says what happened, with the real count, and asks for a plan. It does not call anyone a name.
+      - id: u5-02-q1-c
+        text: Some people in this house do not care about others.
+        why: This is blame in vague words. It gives no fact and no request, and it will feel like an attack.
+  - id: u5-02-q2
+    version: 1
+    difficulty: 2
+    prompt: >-
+      You want your manager to approve a new $900 label printer. You measured
+      that it saves about 5 minutes per print job. You also hope it will cut
+      ink costs, but you have no figures and you are not sure. Your manager
+      says she cares most about her team's time. Which plan stays on the
+      honest side of the line?
+    options:
+      - id: u5-02-q2-a
+        text: Lead with the 5 minutes saved per job, which you measured and she cares about. State the real price, $900. Leave out the ink hope or say that it is not shown.
+        correct: true
+        why: It changes the order to suit her, and every fact stays true. The ink idea is a hope without figures, so it is not used as a reason.
+      - id: u5-02-q2-b
+        text: Lead with ink savings of about $150 a year, because managers like cost cuts.
+        why: You have no figures for ink. Presenting an unmeasured $150 saving as if it were established invents evidence. A hope may be called a hope, but not given a figure.
+      - id: u5-02-q2-c
+        text: Say the printer costs "under $700", because that sounds easier to approve.
+        why: The price is $900. Changing a number is changing a fact, not adapting.
+  - id: u5-02-q3
+    version: 1
+    difficulty: 3
+    prompt: >-
+      A tutoring center will raise its price from $20 to $25 an hour in March.
+      It will also add a free 10-minute progress note after every lesson. You
+      write to two parents. Parent A cares most about seeing progress. Parent
+      B cares most about price. Which plan uses the lesson best?
+    options:
+      - id: u5-02-q3-a
+        text: Tell Parent A about the progress notes first and Parent B about the price first. Give both the full facts, including the rise from $20 to $25.
+        correct: true
+        why: Each message leads with what that parent cares about, and both parents get every fact that could change their decision. Only the order and the emphasis change.
+      - id: u5-02-q3-b
+        text: Tell Parent A about the progress notes first, and call the price change "a small update". Tell Parent B the exact new price.
+        why: A rise from $20 to $25 is $5 an hour, or 25%. Calling it a small update gives Parent A less than Parent B, and softens a number.
+      - id: u5-02-q3-c
+        text: Start both messages with the progress notes, because they are the best news, and give both the same facts.
+        why: The facts are equal, but the lead is the same for both although their concerns differ. Parent B would have to read past what matters least to find the price.
+writing:
+  - id: u5-02-w1
+    version: 1
+    task: |
+      You applied for a data analyst job at a delivery company. The hiring
+      manager, Mr. Adeyemi, wrote: "Your CV shows you left your last job after
+      five months. Please explain." His team sends reports to the company board
+      every month, so the job needs accurate reports. The job advert says the
+      company wants someone who will stay.
+      Your blunt draft says: "I left because my manager was bad and the job
+      was nothing like the advert. I am better than that job."
+      Part 1. Rewrite it as a reply of about 90 to 120 words for Mr. Adeyemi.
+      Part 2. Ms. Singh is a senior analyst on the team. In the interview she
+      asked: "What kind of work do you want to do?" Write only the first
+      sentence of your answer to her.
+      Use only the true facts below. This is practice.
+      The facts: the advert for your old job said "data analyst", but in 4 days
+      out of 5 the work was data entry. You asked twice for analysis work, and
+      the answer was no both times. You left after five months. You want to
+      work in analysis, and you plan to stay at least two years. On the one day
+      in five that was not data entry, you built charts from sales data, and
+      you enjoyed that most. In your three-month review you were told that 4 of
+      your 12 weekly reports had errors in the totals. That was not why you
+      left. After the review you added a checking step, and the next 6 weekly
+      reports had no errors.
+    model_answer: |
+      Part 1: I want to stay at least two years in my next role. I left my
+      last job after five months because I wanted work focused on analysis.
+      The advert said data analyst, but in 4 days out of 5 the work was data
+      entry. I asked twice for analysis work, and the answer was no both times.
+      You should also know that in my three-month review I was told that 4 of
+      my 12 weekly reports had errors in the totals. That was not why I left.
+      I added a checking step, and the next 6 weekly reports had no errors.
+
+      Part 2: I want to spend most of my time on analysis, like the sales
+      charts I built on the one day in five when I was not doing data entry.
+    checklist:
+      - Part 1 - Does it lead with staying at least two years, and still answer why you left straight away?
+      - Part 1 - Does it state the problem without blaming the old manager or the company, and describe the job as the facts do (4 days out of 5 data entry)?
+      - Part 1 - Does it keep every number and date as given (five months, 4 days out of 5, 4 of 12, 6)?
+      - Part 1 - Does it state the review fact plainly, with no softening such as "a few" or "minor", and not buried at the end?
+      - Part 1 - Does it use only reasons the writer holds, and add no facts that are not in the task?
+      - Part 2 - Is it one sentence that answers what Ms. Singh asked, with a different first reason from Part 1 and only facts from the task?
+    hints:
+      - 'Ask: which fact could change his decision about someone who will write the board reports?'
+      - 'You may change the order and the words. You may not change a number, or leave out that fact.'
+      - 'Describe the job, not the manager. "In 4 days out of 5 the work was data entry" is a fact. "My manager was bad" is a judgment.'
+      - 'Ms. Singh asked about the kind of work. Which fact answers that best?'
+      - 'Try this start for Part 1: "I want to stay at least two years in my next role. I left my last job after five months because ..."'
