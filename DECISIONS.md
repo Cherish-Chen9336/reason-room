@@ -581,3 +581,105 @@ Known limits:
   see writes the recorders don't watch (for example IndexedDB). It proves nothing
   about text she copies by hand from the screen.
 
+## 2026-12-17: Daily review, Import, and notes about earlier versions
+
+The owner approved this step ("Yes to all").
+
+Daily review, in both apps. A question comes back after 1, 3, 7 and 21 days.
+The schedule is worked out from the saved answers each time, and never stored.
+The saved format did not change (still format 1), and the stores did not change.
+- For each question, only answers to the current version count, oldest first.
+  Answers dated later than now are ignored.
+- The first answer, right or wrong, brings it back 1 day later.
+- A right answer on or after the day it was due moves it to the next step,
+  counted from the day of that answer. A right answer at the 21-day step ends
+  the review of that question.
+- A right answer before the due day changes nothing. A same-day "Try again" is
+  not proof that she remembers.
+- A wrong answer, at any time, even after the review ended, goes back to 1 day.
+- Days are local calendar days, so an evening answer is due the next morning.
+  Dates move forward with date arithmetic, not 24-hour blocks, so clock changes
+  and month ends are right.
+- Outdated answers do not count. A question with only outdated answers is not in
+  the review until it is answered again. Retired and unknown questions never
+  appear.
+
+Rounds. A round has at most 10 questions: the most overdue first, then ordered
+so two from one lesson are not next to each other when that can be avoided. The
+list is fixed when the round starts. One question at a time, no earlier choice
+shown, no "Try again". After an answer she sees the same explanations as in the
+lesson, and when the question comes back. The round lives in the open page only.
+After a reload, questions already answered are no longer ready. The screen stays
+mounted when she moves around, so a half-done round is kept. The page checks the
+date again when it is shown again, so a tab left open overnight is right. The
+contents show "Daily review (7 ready)", and the header shows a button while
+questions are ready and the screen is not open. The name differs from the
+"Final review" planned for step 4.
+
+Known limits:
+- A right answer given inside the lesson on or after the due day also counts.
+- The schedule is the same on every device only if the answers are the same. An
+  answer saved on another device counts after it has been loaded.
+- The review shows no streaks and says nothing about being late.
+
+Each question now has its own radio group name. The same question can be on the
+page twice (in the lesson and in the review), and one shared name would make
+answering in one clear the other. A page test mounts both.
+
+Import (private page only, next to Export). "Import progress" opens a file
+picker. A preview says how many answers and writing answers are not here yet.
+Nothing is saved before "Add them". Only missing records are added, in one save.
+Nothing is replaced or removed.
+- The records show in the app only after the store confirms them, and "Added"
+  shows only then. If the save fails, the screen says "Not saved yet", keeps the
+  records waiting in the store, and offers "Add them" again. Choosing the same
+  file again still offers them. The next normal answer saves them too, and then
+  they show in the app, so importing again adds nothing twice.
+- Each choice of a file has its own number, so a slow read or save can never
+  change what a later choice shows. "Import progress" is closed while saving.
+- The lessons already on screen keep what they show, because remounting would
+  destroy half-written text, so the screen says to reload the page.
+- The file is read in the page. It is never sent to the AI, and its text is
+  shown only as counts.
+- Reading is strict. A file over 5 MB is refused. Windows line endings are
+  accepted. A wrong file, damaged data and a newer format each get a plain
+  message. Each record is rebuilt from the known fields only. A record is left
+  out, and counted, when its writing is over the limit, an id or release is over
+  100 characters, it has more than 50 ticks, its time is not exactly the form the
+  app writes, or its time is more than a day ahead. Reason: one record too big for
+  a claude.ai document would stay waiting and block every later save.
+- The public site has no Import code.
+
+Order of the options. The content files list the right answer first for 141 of
+the 171 live questions (5 of the 176 in the files are retired), but
+docs/content-format.md says options are shuffled, and the app showed them in
+file order. Until this change the right answer was usually first,
+so earlier quiz results can look better than they were. The app now mixes them.
+A small function gives a repeatable order from a seed text, so the order does not
+change while a question is on screen, in StrictMode, or after a reload. In the
+lessons the seed is the question ID. In the daily review it also holds the local
+day and the round number, so the place changes between reviews. Answers are still
+saved by option ID. The content files did not change. Measured over all 176
+questions in the files (retired ones included), the right answer is in each of
+the three places for 27% to 40% of the questions, for the lesson seeds and for four review seeds. A test keeps it between
+25% and 42%.
+
+Answers to an earlier version. A question or flaw item that was answered before
+it changed shows "You answered an earlier version of this question on <date>."
+and is answered again. The old choice is not shown. A writing task shows the same
+kind of note and a closed "Your earlier answer" with the old text as plain text.
+The box starts empty. The note is not shown in "my own problem". It goes away
+once the current version is answered or saved. The old answers stay in storage.
+
+Public build check. `npm run build` ends with `scripts/check-public.ts`. It fails
+if any file in `dist/` holds one of the listed marker texts of the practice partner
+or Import, and fails if a marker is missing from `dist-private/`, so the check
+cannot go blind after a rename. What it proves is only this: those listed texts
+are absent from the public files. It does not prove that no private code at all
+is in them. The tests that the shared sources never mention the partner or
+import the private folder cover the rest. CI runs the check as part of the build.
+The sentence "the built public files are searched for partner text before
+release" (2026-12-17, practice partner) is true in this narrow sense.
+
+After a failed partner call, "Your text is still in the box." shows only while the
+box has text, and "Try again" is closed while the box is empty.

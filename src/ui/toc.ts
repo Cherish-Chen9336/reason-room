@@ -87,7 +87,7 @@ export function lessonSections(lesson: Lesson, flaws: FlawItem[] = []): Section[
   })
 }
 
-/** The screens in reading order: one per lesson, then the extra screen if there is one. */
-export function pages(lessons: Lesson[], extra?: Page): Page[] {
-  return [...lessons.map((l) => ({ id: l.id, label: l.title })), ...(extra ? [extra] : [])]
+/** The screens in reading order: one per lesson, then the daily review and the extra screen if there are any. */
+export function pages(lessons: Lesson[], extra?: Page, review?: Page): Page[] {
+  return [...lessons.map((l) => ({ id: l.id, label: l.title })), ...(review ? [review] : []), ...(extra ? [extra] : [])]
 }

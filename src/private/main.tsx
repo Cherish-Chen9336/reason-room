@@ -15,6 +15,7 @@ import { capability, describeError } from './claude.ts'
 import { feedbackPrompt, looksLikeFeedback, ownProblemPrompt } from './feedback.ts'
 import { makePartnerAsk } from './partner-ai.ts'
 import { PARTNER_LABEL, PARTNER_SCREEN_ID } from './partner-situations.ts'
+import { ImportTool } from './ImportView.tsx'
 import { PartnerScreen } from './PartnerView.tsx'
 
 const root = createRoot(document.getElementById('root')!)
@@ -74,6 +75,9 @@ async function start() {
       }
     }
   }
+
+  // Import needs no AI and no download: it only reads a file the learner picks.
+  extras.importTool = (api) => <ImportTool progress={api.progress} add={api.add} />
 
   root.render(
     <StrictMode>

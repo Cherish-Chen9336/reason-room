@@ -201,11 +201,12 @@ export function PartnerScreen({ deps }: { deps: Pick<PartnerDeps, 'askPartner' |
           <p className="note">Up to {PARTNER_TURN_MAX} characters.</p>
           {s.request.state === 'error' && (
             <p className="problem" role="alert">
-              The partner could not answer: {s.request.error} Your text is still in the box.
+              The partner could not answer: {s.request.error}
+              {s.draft.trim() !== '' && ' Your text is still in the box.'}
             </p>
           )}
           {s.request.state === 'error' ? (
-            <button type="button" ref={retryRef} onClick={c.send}>
+            <button type="button" ref={retryRef} disabled={s.draft.trim() === ''} onClick={c.send}>
               Try again
             </button>
           ) : (

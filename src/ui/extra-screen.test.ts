@@ -45,7 +45,9 @@ describe('the public app', () => {
     expect(document.body.textContent).not.toMatch(/practice partner|Claude plays/i)
     expect(document.getElementById('practice-partner')).toBeNull()
     const entries = [...document.querySelectorAll('nav.toc > ol > li > button.toc-link')].map((b) => b.textContent)
-    expect(entries).toHaveLength(bundle.units.flatMap((u) => u.lessons).filter((id) => !bundle.lessons.find((l) => l.id === id)!.retired).length)
+    // One entry per lesson, then the daily review (both apps have it). Nothing else.
+    expect(entries).toHaveLength(bundle.units.flatMap((u) => u.lessons).filter((id) => !bundle.lessons.find((l) => l.id === id)!.retired).length + 1)
+    expect(entries.at(-1)).toBe('Daily review')
   })
 
   it('has no partner code: nothing in the shared or public sources mentions it or imports from private', () => {

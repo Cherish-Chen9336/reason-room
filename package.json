@@ -6,7 +6,7 @@
   "scripts": {
     "content": "node scripts/build-content.ts",
     "dev": "npm run content && vite",
-    "build": "npm run content && tsc -b && vite build && vite build --mode private && node scripts/artifact-page.ts",
+    "build": "npm run content && tsc -b && vite build && vite build --mode private && node scripts/artifact-page.ts && node scripts/check-public.ts",
     "lint": "oxlint",
     "preview": "vite preview",
     "test": "npm run content && vitest run"

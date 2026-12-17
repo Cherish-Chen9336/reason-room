@@ -58,7 +58,8 @@ Rules:
 - **Every question and flaw item has its own `version`.**
   - Raise it for a change in meaning (a new correct answer, a changed
     prompt). Saved answers to older versions are not counted as current
-    mastery. (Showing them as "answered an earlier version" comes in step 5.)
+    mastery. (Both apps show a note, "You answered an earlier version",
+    and ask the question again.)
   - Typo and wording fixes that keep the meaning don't raise it.
   - If the question asks something different now, retire it and add a new ID
     instead.

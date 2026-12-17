@@ -2,7 +2,7 @@
 // raw saved data at the end so a later Import can load it back exactly.
 
 import type { Answerable, ContentBundle, FlawItem, QuizItem } from '../content/types.ts'
-import { answerStatus, indexItems, parseProgress, type Progress, type SavedAnswer, type SavedWriting } from './model.ts'
+import { answerStatus, emptyProgress, indexItems, MAX_WRITING_CHARS, parseProgress, PROGRESS_FORMAT, type Progress, type SavedAnswer, type SavedWriting } from './model.ts'
 
 const BACKUP_HEADING = '## Backup data'
 
@@ -83,4 +83,75 @@ export function readBackup(markdown: string): Progress {
   const m = /^(`{3,})json\n([\s\S]*?)\n\1$/m.exec(markdown.slice(start))
   if (!m) throw new Error('the backup data in this file is damaged')
   return parseProgress(JSON.parse(m[2]))
+}
+
+// --- Import: a strict reader for files from outside -----------------------------
+
+export const MAX_IMPORT_BYTES = 5 * 1024 * 1024
+const MAX_ID_CHARS = 100
+const MAX_TICKS = 50
+const DAY_MS = 86_400_000
+const ISO_TIME = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/
+
+export type ImportRead =
+  | { ok: true; progress: Progress; /** Records left out because they could not be used. */ skipped: number }
+  | { ok: false; message: string }
+
+const isRecord = (x: unknown): x is Record<string, unknown> => typeof x === 'object' && x !== null && !Array.isArray(x)
+const shortText = (x: unknown): x is string => typeof x === 'string' && x.length <= MAX_ID_CHARS
+const isVersion = (x: unknown): x is number => Number.isInteger(x) && (x as number) >= 1 && (x as number) <= 1_000_000
+
+/** The time exactly as the app writes it, and not more than a day ahead. */
+const isOurTime = (x: unknown, now: Date): x is string =>
+  typeof x === 'string' && ISO_TIME.test(x) && !Number.isNaN(Date.parse(x)) && new Date(x).toISOString() === x && Date.parse(x) <= now.getTime() + DAY_MS
+
+/** A record rebuilt from the known fields only, or undefined if it can't be used. */
+function cleanAnswer(x: unknown, now: Date): SavedAnswer | undefined {
+  if (!isRecord(x)) return undefined
+  if (!shortText(x.item) || !shortText(x.chose) || !shortText(x.release) || !isVersion(x.item_version) || typeof x.correct !== 'boolean' || !isOurTime(x.at, now)) return undefined
+  return { item: x.item, item_version: x.item_version, chose: x.chose, correct: x.correct, at: x.at, release: x.release }
+}
+
+function cleanWriting(x: unknown, now: Date): SavedWriting | undefined {
+  if (!isRecord(x)) return undefined
+  if (!shortText(x.task) || !shortText(x.release) || !isVersion(x.task_version) || !isOurTime(x.at, now)) return undefined
+  if (typeof x.text !== 'string' || x.text.length > MAX_WRITING_CHARS) return undefined
+  if (!Array.isArray(x.ticked) || x.ticked.length > MAX_TICKS || !x.ticked.every((i) => Number.isInteger(i) && i >= 0 && i < 1000)) return undefined
+  return { task: x.task, task_version: x.task_version, text: x.text, ticked: [...(x.ticked as number[])], at: x.at, release: x.release }
+}
+
+/**
+ * Reads an exported file from outside, carefully. Every problem gives a plain
+ * message, never a raw error. Records that can't be used are left out and counted.
+ */
+export function readBackupStrict(markdown: string, now = new Date()): ImportRead {
+  if (markdown.length > MAX_IMPORT_BYTES) return { ok: false, message: 'This file is too big. A Reason Room progress file is much smaller.' }
+  const text = markdown.replace(/\r\n?/g, '\n')
+  const headings = [...text.matchAll(new RegExp(`^${BACKUP_HEADING}$`, 'gm'))]
+  if (headings.length === 0) return { ok: false, message: 'This is not a Reason Room progress file.' }
+  const damaged = { ok: false as const, message: 'The saved data in this file is damaged, so nothing was read.' }
+  const m = /^(`{3,})json\n([\s\S]*?)\n\1$/m.exec(text.slice(headings[headings.length - 1].index))
+  if (!m) return damaged
+  let raw: unknown
+  try {
+    raw = JSON.parse(m[2])
+  } catch {
+    return damaged
+  }
+  if (!isRecord(raw) || typeof raw.progress_format !== 'number') return { ok: false, message: 'This is not a Reason Room progress file.' }
+  if (raw.progress_format > PROGRESS_FORMAT) return { ok: false, message: 'This file was saved by a newer version of Reason Room. Please open it with the newer version.' }
+  if ((raw.answers !== undefined && !Array.isArray(raw.answers)) || (raw.writing !== undefined && !Array.isArray(raw.writing))) return damaged
+  const progress = emptyProgress()
+  let skipped = 0
+  for (const x of (raw.answers ?? []) as unknown[]) {
+    const a = cleanAnswer(x, now)
+    if (a) progress.answers.push(a)
+    else skipped++
+  }
+  for (const x of (raw.writing ?? []) as unknown[]) {
+    const w = cleanWriting(x, now)
+    if (w) progress.writing.push(w)
+    else skipped++
+  }
+  return { ok: true, progress, skipped }
 }

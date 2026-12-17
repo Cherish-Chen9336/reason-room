@@ -1,14 +1,19 @@
 // The bare-bones screens shared by both apps (step 1b: proves the content
 // contract works; the real design comes in step 4).
 
-import { useEffect, useMemo, useState, type ReactNode } from 'react'
+import { useEffect, useMemo, useReducer, useState, type ReactNode } from 'react'
 import Markdown from 'react-markdown'
+import { Choice } from './Choice.tsx'
 import { OwnProblemView, OwnSwitch } from './OwnProblem.tsx'
 import { useOwnProblem, type AskOwn } from './own-problem-state.ts'
 import { ReadInBookBox } from './ReadInBook.tsx'
+import { REVIEW_ID, ReviewView } from './Review.tsx'
 import type { Answerable, ContentBundle, FlawItem, Lesson, WritingTask } from '../content/types.ts'
-import { emptyProgress, indexItems, latestCurrent, latestWriting, MAX_WRITING_CHARS, mergeProgress, recordAnswer, type Progress, type SavedWriting } from '../progress/model.ts'
+import { earlierAnswerTimes, earlierWritings, EARLIER_NOTE } from '../progress/earlier.ts'
+import { indexItems, latestCurrent, latestWriting, MAX_WRITING_CHARS, recordAnswer, type Progress, type SavedWriting } from '../progress/model.ts'
+import { dueNow, nextDueDay, reviewStates } from '../progress/review.ts'
 import { toProgress, type NewRecords, type ProgressStore } from '../progress/store.ts'
+import { progressReducer, startState } from './progress-state.ts'
 import { flawsFor, lessonSections, pages, type Page, type Section } from './toc.ts'
 
 /** An extra screen after the lessons. The page only draws it; what it does is none of the page's business. */
@@ -28,28 +33,55 @@ export interface Extras {
   aiFeedbackOwn?: AskOwn
   /** Private page only: save all progress as a file. */
   exportProgress?: (p: Progress) => Promise<void>
+  /**
+   * Private page only: a tool for loading an exported progress file back in. It gets the progress and a way to
+   * add records. These records show in the app only after the store confirms them, so a failed save can be tried again.
+   */
+  importTool?: (api: { progress: Progress; add: (records: NewRecords) => Promise<void> }) => ReactNode
 }
+
+/** The time of an answer. */
+const currentTime = () => new Date()
 
 type Status = { kind: 'loading' } | { kind: 'ready' } | { kind: 'error'; message: string }
 
 export function App({ bundle, store, extras = {} }: { bundle: ContentBundle; store: ProgressStore; extras?: Extras }) {
-  const [progress, setProgress] = useState<Progress>(emptyProgress)
+  const [{ progress }, dispatch] = useReducer(progressReducer, undefined, startState)
   const [status, setStatus] = useState<Status>({ kind: 'loading' })
   const [saveProblem, setSaveProblem] = useState<string | null>(null)
   const [unreadable, setUnreadable] = useState(0)
   const [place, setPlace] = useState(readPlace)
   const [scrollTo, setScrollTo] = useState<{ id: string } | null>(null)
+  // "Today" for the daily review. Refreshed when the page is shown again, so a tab left open overnight is right.
+  const [now, setNow] = useState(() => new Date())
   const items = useMemo(() => indexItems(bundle), [bundle])
   const lessons = useMemo(
     () => bundle.units.flatMap((u) => u.lessons.map((id) => bundle.lessons.find((l) => l.id === id)!)).filter((l) => !l.retired),
     [bundle],
   )
   const sectionsOf = useMemo(() => new Map(lessons.map((l) => [l.id, lessonSections(l, bundle.flaws)])), [lessons, bundle])
+  /** The lesson each live question or flaw item belongs to. */
+  const lessonOfItem = useMemo(() => {
+    const m = new Map<string, string>()
+    for (const l of lessons) {
+      for (const q of l.quiz) m.set(q.id, l.id)
+      for (const f of flawsFor(l, bundle.flaws)) m.set(f.id, l.id)
+    }
+    return m
+  }, [lessons, bundle])
+
+  useEffect(() => {
+    const refresh = () => {
+      if (document.visibilityState !== 'hidden') setNow(new Date())
+    }
+    document.addEventListener('visibilitychange', refresh)
+    return () => document.removeEventListener('visibilitychange', refresh)
+  }, [])
 
   useEffect(() => {
     store.load().then(
       (r) => {
-        setProgress(r.progress)
+        dispatch({ type: 'load', progress: r.progress })
         setUnreadable(r.rejected)
         if (r.problem) setSaveProblem(r.problem)
         setStatus({ kind: 'ready' })
@@ -70,9 +102,12 @@ export function App({ bundle, store, extras = {} }: { bundle: ContentBundle; sto
 
   /** Shows new records at once, and resolves only when the store confirms they are saved. */
   const add = (records: NewRecords): Promise<void> => {
-    setProgress((p) => mergeProgress(p, toProgress(records)))
+    dispatch({ type: 'show', records: toProgress(records) })
     return store.add(records).then(
-      () => setSaveProblem(null),
+      () => {
+        dispatch({ type: 'flush' }) // the store saves every record still waiting, with this one
+        setSaveProblem(null)
+      },
       (e: Error) => {
         setSaveProblem(e.message)
         throw e
@@ -80,20 +115,53 @@ export function App({ bundle, store, extras = {} }: { bundle: ContentBundle; sto
     )
   }
 
+  /** Like `add`, but the records show in the app only after the store confirms them. */
+  const addConfirmed = (records: NewRecords): Promise<void> =>
+    store.add(records).then(
+      () => {
+        dispatch({ type: 'show', records: toProgress(records) })
+        dispatch({ type: 'flush' })
+        setSaveProblem(null)
+      },
+      (e: Error) => {
+        dispatch({ type: 'wait', records: toProgress(records) })
+        setSaveProblem(e.message)
+        throw e
+      },
+    )
+
   const answer = (item: Answerable, optionId: string) => {
-    add({ answers: [recordAnswer(item, optionId, bundle.content_release)] }).catch(() => {}) // shown in the header
+    const at = currentTime()
+    setNow(at) // the new answer is never "in the future" for the review
+    add({ answers: [recordAnswer(item, optionId, bundle.content_release, at)] }).catch(() => {}) // shown in the header
   }
 
   const saveWriting = (w: SavedWriting) => add({ writing: [w] })
+
+  // Worked out once per change of progress, items or time, and not on every draw.
+  const states = useMemo(
+    () => new Map([...reviewStates(progress, items, now)].filter(([id]) => lessonOfItem.has(id))), // only questions still in the course
+    [progress, items, now, lessonOfItem],
+  )
+  const due = useMemo(() => dueNow(states, now), [states, now])
+  const earlierQuestions = useMemo(() => earlierAnswerTimes(progress, items), [progress, items])
+  const earlierTasks = useMemo(() => earlierWritings(progress, lessons.flatMap((l) => l.writing)), [progress, lessons])
 
   if (status.kind === 'loading') return <p className="note">Loading your progress…</p>
   if (status.kind === 'error') return <p className="problem">Couldn't load your progress: {status.message}</p>
 
   const latest = latestCurrent(progress, items)
+  const review: Page = { id: REVIEW_ID, label: due.length > 0 ? `Daily review (${due.length} ready)` : 'Daily review' }
   const extra = usableExtra(extras.extraScreen, lessons, sectionsOf)
-  const screens = pages(lessons, extra)
+  const screens = pages(lessons, extra, review)
   const index = Math.max(0, screens.findIndex((p) => p.id === place))
   const current: Page | undefined = screens[index]
+  const openLessonFor = (item: string) => {
+    const lesson = lessonOfItem.get(item)
+    if (!lesson) return
+    const kind = bundle.flaws.some((f) => f.id === item) ? 'flaws' : 'quiz'
+    go(lesson, sectionsOf.get(lesson)?.find((s) => s.kind === kind)?.id)
+  }
   /** Shows a screen, then brings it (or one of its sections) into view. */
   const go = (pageId: string, sectionId?: string) => {
     setPlace(pageId)
@@ -103,7 +171,7 @@ export function App({ bundle, store, extras = {} }: { bundle: ContentBundle; sto
 
   return (
     <div className="layout">
-    <Contents lessons={lessons} sectionsOf={sectionsOf} extra={extra} current={current} onGo={go} />
+    <Contents lessons={lessons} sectionsOf={sectionsOf} review={review} extra={extra} current={current} onGo={go} />
     <main>
       <header>
         <h1>Reason Room</h1>
@@ -117,17 +185,37 @@ export function App({ bundle, store, extras = {} }: { bundle: ContentBundle; sto
           </p>
         )}
         {saveProblem && <p className="problem" role="alert">Not saved: {saveProblem}</p>}
+        {due.length > 0 && current?.id !== REVIEW_ID && (
+          <button type="button" onClick={() => go(REVIEW_ID)}>
+            Daily review: {due.length} ready
+          </button>
+        )}
         {extras.exportProgress && (
           <button type="button" onClick={() => extras.exportProgress!(progress).catch((e: Error) => setSaveProblem(e.message))}>
             Export my progress
           </button>
         )}
+        {extras.importTool?.({ progress, add: addConfirmed })}
       </header>
       {/* Every lesson stays mounted and only the current one is shown, so a
           half-written answer or open feedback survives moving around. */}
       {lessons.map((lesson) => (
-        <LessonView key={lesson.id} lesson={lesson} sections={sectionsOf.get(lesson.id)!} shown={current?.id === lesson.id} latest={latest} flaws={bundle.flaws} progress={progress} onAnswer={answer} onWriting={saveWriting} release={bundle.content_release} extras={extras} />
+        <LessonView key={lesson.id} lesson={lesson} sections={sectionsOf.get(lesson.id)!} shown={current?.id === lesson.id} latest={latest} flaws={bundle.flaws} earlierQuestions={earlierQuestions} earlierTasks={earlierTasks} progress={progress} onAnswer={answer} onWriting={saveWriting} release={bundle.content_release} extras={extras} />
       ))}
+      <article id={REVIEW_ID} tabIndex={-1} hidden={current?.id !== REVIEW_ID}>
+        <h2>Daily review</h2>
+        <ReviewView
+          shown={current?.id === REVIEW_ID}
+          items={items}
+          states={states}
+          due={due}
+          nextDay={nextDueDay(states, now)}
+          now={now}
+          lessonOf={(id) => lessonOfItem.get(id) ?? ''}
+          onAnswer={answer}
+          onOpenLesson={openLessonFor}
+        />
+      </article>
       {extra && (
         <article id={extra.id} tabIndex={-1} hidden={current?.id !== extra.id}>
           <h2>{extra.label}</h2>
@@ -144,6 +232,7 @@ export function App({ bundle, store, extras = {} }: { bundle: ContentBundle; sto
 function usableExtra(screen: ExtraScreen | undefined, lessons: Lesson[], sectionsOf: Map<string, Section[]>): Page | undefined {
   if (!screen) return undefined
   const taken = new Set([...lessons.map((l) => l.id), ...[...sectionsOf.values()].flat().map((s) => s.id)])
+  taken.add(REVIEW_ID)
   return taken.has(screen.id) ? undefined : { id: screen.id, label: screen.label }
 }
 
@@ -169,11 +258,12 @@ function rememberPlace(id: string) {
 function Contents(props: {
   lessons: Lesson[]
   sectionsOf: Map<string, Section[]>
+  review: Page
   extra?: Page
   current?: Page
   onGo: (pageId: string, sectionId?: string) => void
 }) {
-  const { lessons, sectionsOf, extra, current, onGo } = props
+  const { lessons, sectionsOf, review, extra, current, onGo } = props
   return (
     <nav className="toc" aria-label="Contents">
       <p className="toc-title">Contents</p>
@@ -197,6 +287,11 @@ function Contents(props: {
             </li>
           )
         })}
+        <li key={review.id} className={current?.id === review.id ? 'open' : undefined}>
+          <button type="button" className="toc-link" aria-current={current?.id === review.id ? 'page' : undefined} onClick={() => onGo(review.id)}>
+            {review.label}
+          </button>
+        </li>
         {extra && (
           <li key={extra.id} className={current?.id === extra.id ? 'open' : undefined}>
             <button type="button" className="toc-link" aria-current={current?.id === extra.id ? 'page' : undefined} onClick={() => onGo(extra.id)}>
@@ -238,6 +333,8 @@ function LessonView(props: {
   latest: Map<string, { chose: string }>
   flaws: FlawItem[]
   progress: Progress
+  earlierQuestions: Map<string, string>
+  earlierTasks: Map<string, SavedWriting>
   onAnswer: (item: Answerable, optionId: string) => void
   onWriting: (w: SavedWriting) => Promise<void>
   release: string
@@ -267,19 +364,19 @@ function LessonView(props: {
             <>
               <h2>Quiz</h2>
               {lesson.quiz.filter((q) => !q.retired).map((q) => (
-                <Choice key={q.id} item={q} prompt={q.prompt} chosen={props.latest.get(q.id)?.chose} onAnswer={props.onAnswer} />
+                <Choice key={q.id} item={q} prompt={q.prompt} chosen={props.latest.get(q.id)?.chose} earlierAt={props.earlierQuestions.get(q.id)} seed={q.id} onAnswer={props.onAnswer} />
               ))}
             </>
           )}
           {s.kind === 'writing' &&
             lesson.writing.filter((t) => !t.retired).map((t) => (
-              <Writing key={t.id} task={t} saved={latestWriting(props.progress, t)} onSave={props.onWriting} release={props.release} aiFeedback={props.extras.aiFeedback} aiFeedbackOwn={props.extras.aiFeedbackOwn} />
+              <Writing key={t.id} task={t} saved={latestWriting(props.progress, t)} earlier={props.earlierTasks.get(t.id)} onSave={props.onWriting} release={props.release} aiFeedback={props.extras.aiFeedback} aiFeedbackOwn={props.extras.aiFeedbackOwn} />
             ))}
           {s.kind === 'flaws' && (
             <>
               <h2>Spot the flaw</h2>
               {flawsFor(lesson, props.flaws).map((f) => (
-                <Choice key={f.id} item={f} prompt={f.argument} chosen={props.latest.get(f.id)?.chose} onAnswer={props.onAnswer} />
+                <Choice key={f.id} item={f} prompt={f.argument} chosen={props.latest.get(f.id)?.chose} earlierAt={props.earlierQuestions.get(f.id)} seed={f.id} onAnswer={props.onAnswer} />
               ))}
             </>
           )}
@@ -290,47 +387,10 @@ function LessonView(props: {
   )
 }
 
-function Choice({ item, prompt, chosen, onAnswer }: { item: Answerable; prompt: string; chosen?: string; onAnswer: (item: Answerable, optionId: string) => void }) {
-  const [picked, setPicked] = useState<string | undefined>(chosen)
-  return (
-    <fieldset className="choice">
-      <legend>
-        <Markdown skipHtml>{prompt}</Markdown>
-      </legend>
-      {item.options.map((o) => {
-        const revealed = picked !== undefined
-        return (
-          <div key={o.id} className={revealed ? (o.correct ? 'opt right' : o.id === picked ? 'opt wrong' : 'opt') : 'opt'}>
-            <label>
-              <input
-                type="radio"
-                name={item.id}
-                checked={picked === o.id}
-                disabled={revealed}
-                onChange={() => {
-                  setPicked(o.id)
-                  onAnswer(item, o.id)
-                }}
-              />{' '}
-              {o.text}
-            </label>
-            {revealed && <p className="why">{o.correct ? 'Correct. ' : ''}{o.why}</p>}
-          </div>
-        )
-      })}
-      {picked !== undefined && (
-        <button type="button" onClick={() => setPicked(undefined)}>
-          Try again
-        </button>
-      )}
-    </fieldset>
-  )
-}
-
 /** The same text and the same ticks count as the same answer. */
 const answerKey = (text: string, ticked: number[]) => JSON.stringify([text, [...ticked].sort((a, b) => a - b)])
 
-export function Writing({ task, saved, onSave, release, aiFeedback, aiFeedbackOwn }: { task: WritingTask; saved?: SavedWriting; onSave: (w: SavedWriting) => Promise<void>; release: string; aiFeedback?: Extras['aiFeedback']; aiFeedbackOwn?: Extras['aiFeedbackOwn'] }) {
+export function Writing({ task, saved, earlier, onSave, release, aiFeedback, aiFeedbackOwn }: { task: WritingTask; saved?: SavedWriting; earlier?: SavedWriting; onSave: (w: SavedWriting) => Promise<void>; release: string; aiFeedback?: Extras['aiFeedback']; aiFeedbackOwn?: Extras['aiFeedbackOwn'] }) {
   // A saved answer is shown again after a reload, with its ticks and the model answer.
   const [text, setText] = useState(saved?.text ?? '')
   const [shown, setShown] = useState(saved !== undefined)
@@ -364,6 +424,15 @@ export function Writing({ task, saved, onSave, release, aiFeedback, aiFeedbackOw
       <h2>Writing task</h2>
       {own.available && <OwnSwitch own={own} />}
       <Markdown skipHtml>{task.task}</Markdown>
+      {earlier && !saved && (
+        <>
+          <p className="note">{EARLIER_NOTE(earlier.at, 'task')}</p>
+          <details>
+            <summary>Your earlier answer</summary>
+            <p className="pre-line">{earlier.text}</p>
+          </details>
+        </>
+      )}
       {loaded && key === answerKey(loaded.text, loaded.ticked) && (
         <p className="note">Your saved answer from {new Date(loaded.at).toLocaleString()}. Edit it and save again if you like.</p>
       )}
