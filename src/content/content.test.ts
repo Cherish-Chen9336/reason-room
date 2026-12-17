@@ -236,6 +236,13 @@ describe('own_problem block', () => {
     expect(task(real).own_problem?.checklist).toHaveLength(6)
     expect(task(real).version).toBe(2)
   })
+  it('is on u5-04-w1 with general wording only: no names, numbers or facts from its case', () => {
+    const u5 = real.lessons.flatMap((l) => l.writing).find((t) => t.id === 'u5-04-w1')!
+    expect(u5.own_problem?.checklist.length).toBeGreaterThan(0)
+    const text = JSON.stringify(u5.own_problem)
+    expect(text).not.toMatch(/\d/)
+    expect(text).not.toMatch(/farah|ticket|commute|home|complain|interview|support job|senior/i)
+  })
   it('accepts a valid block', () => {
     expect(check((t) => (t.own_problem = { checklist: ['Does it answer?'], hints: ['Start small.'] }))).toBe('')
   })

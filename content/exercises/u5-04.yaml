@@ -1,0 +1,140 @@
+lesson: u5-04
+quiz:
+  - id: u5-04-q1
+    version: 1
+    difficulty: 1
+    prompt: >-
+      You asked your manager to let you work four days a week. She heard your
+      facts and said: "Not yet. Ask me again after the busy season in March."
+      You did not hide anything from her. How should you see this result?
+    options:
+      - id: u5-04-q1-a
+        text: As a failure, because only a yes counts.
+        why: A yes is not the only fair result. She decided with the true facts, and that was your aim.
+      - id: u5-04-q1-b
+        text: As a reason to press her until she says yes today.
+        why: Pressure is not persuasion. She has already named a time to talk again.
+      - id: u5-04-q1-c
+        text: As a fair result. You can agree a day in March to talk again.
+        correct: true
+        why: She knows the facts and has named a time. A next step with a date keeps the talk open.
+  - id: u5-04-q2
+    version: 1
+    difficulty: 2
+    prompt: >-
+      You asked an interviewer, Ms. Lau, to consider you for a team lead role.
+      Your facts: you led a team of 3 for 4 months, and the team met 11 of 11
+      deadlines. You have not led a team through a busy season. Ms. Lau asks:
+      "Four months is short. Why should we trust that?" Which reply is best?
+    options:
+      - id: u5-04-q2-a
+        text: Four months is plenty. I learn fast, and my record speaks for itself.
+        why: This does not say which part of her point is true. It also claims more than the facts show, because 4 months did not include a busy season.
+      - id: u5-04-q2-b
+        text: You are right that it is short. Four months did not include a busy season. In that time my team of 3 met 11 of 11 deadlines, so I ask to be considered, with a review after my first busy season.
+        correct: true
+        why: It says exactly which part is true, gives one fact, and asks for no more than the facts support. The review gives a way to find out.
+      - id: u5-04-q2-c
+        text: You are right. I am not ready, so please forget my application.
+        why: This gives up more than the facts show. The record is short, but 11 of 11 deadlines is a real fact that supports a smaller request.
+  - id: u5-04-q3
+    version: 1
+    difficulty: 3
+    prompt: >-
+      You want your three housemates to switch to a new internet plan. It costs
+      $10 a month less for each person. It has a 24-month contract and a $120
+      fee for leaving early. Dan has said he wants lower bills and dislikes
+      contracts. He plans to move out in 8 months. Which opening to Dan is
+      honest and fits what you know?
+    options:
+      - id: u5-04-q3-a
+        text: Dan, I know you dislike contracts, so I will skip the details. It is $10 cheaper for each of us.
+        why: It leaves out the 24-month contract and the $120 fee. Both could change his decision, because he plans to move out in 8 months.
+      - id: u5-04-q3-b
+        text: Dan, you said you want lower bills, and I do too. This plan saves each of us $10 a month, but it runs for 24 months and costs $120 to leave early. You plan to move out in 8 months, so it may not suit you. Can we go through it together before we decide?
+        correct: true
+        why: It starts from a point he stated and you hold. It tells him the contract, the fee and the link to his move. It does not push for a yes today.
+      - id: u5-04-q3-c
+        text: Dan, this saves $10 a month, so there is no good reason to say no.
+        why: This pressures him and gives him no facts about the contract or the fee. His reason, the contract, is a real one.
+writing:
+  - id: u5-04-w1
+    version: 1
+    task: |
+      You are at the final interview for a customer support job. The hiring
+      manager is Ms. Farah. You want to ask her to let you work from home 2 days
+      a week from your first week.
+      Write your opening (3 to 5 sentences). Then write a reply of 1 to 3
+      sentences to each of her three follow-up questions. Write about 200 to
+      260 words in all. A saved answer may be at most 4,000 characters. A yes is
+      not the only good result: a smaller yes, "not yet", or an informed "no" can
+      also be an honest end. Honest persuasion does not have to end with
+      another meeting. Use only the facts below. This is practice.
+      What Ms. Farah has said: new people learn best by sitting next to a
+      senior colleague. Every customer ticket must get a first answer within one
+      working day. You agree with both points.
+      Your facts: for the last 2 years you have worked from home 2 days a week
+      at your current job. Your manager's records for the last 12 months show
+      you closed an average of 22 tickets a day on home days and 21 on office
+      days. Your manager also keeps the customer complaint records, and you can
+      ask her for them. Without home days, your commute is 90 minutes each way.
+      You would prefer home days, and you would still take the job without them.
+      One fact that goes against your request: in your first 3 months at your
+      current job you worked on site every day. You have never started a new job
+      from home.
+      Her three questions:
+      1. "Your two years at home began after you knew the job. Does that show
+      you can start from home?"
+      2. "Did customers complain more on your home days?"
+      3. "If we said no to home days, would you still want the job?"
+    model_answer: |
+      Opening: Ms. Farah, I agree that new people learn best next to a senior
+      colleague, and that every ticket needs a first answer within a working
+      day. For two years I have worked from home 2 days a week. In the last
+      12 months I averaged 22 closed tickets a day on home days and 21 on
+      office days, which does not measure first answers. One fact goes against my request: I have never started a
+      new job from home. So I do not ask for home days at the start: I suggest
+      that I am fully on site, that we look together at how I am doing after 8
+      weeks, and that I try 2 home days a week only if you agree then.
+
+      Reply 1: You are right in part. My two years at home began after I had
+      learned the job, so they show how I work once I know it, and not how I
+      would start. That is why I suggest starting fully on site, with a joint look after 8
+      weeks.
+
+      Reply 2: I don't know. My records show tickets closed, not complaints. I
+      will ask my current manager what her complaint records show and whether I
+      may share it, and I will tell you by Friday either way.
+
+      Reply 3: Yes, I would still want the job. I would prefer two home days,
+      because my commute is 90 minutes each way, but it is not a condition. You
+      do not need to decide today.
+    checklist:
+      - Does the opening start from something Ms. Farah said and the writer truly holds, and then state the request clearly?
+      - Does the opening support the request with a fact from the task, without claiming more than that fact shows (tickets closed are not the same as first answers within a working day)?
+      - Does the opening itself tell her the fact that goes against the request?
+      - Does the request go no further than the facts support, so that a smaller yes, "not yet" or an informed "no" would be a fair end?
+      - Does reply 1 say exactly which part of her point is right, and what that changes?
+      - Does reply 2 say plainly "I don't know", say what the writer does know, and say how and when the writer will find out?
+      - Does reply 3 answer the question first and truthfully, using only the facts?
+      - Is the opening 3 to 5 sentences, is each reply 1 to 3 sentences, and is the whole text about 200 to 260 words?
+    hints:
+      - 'Start from something she said that you also hold. Do not praise her.'
+      - 'The 22 and 21 tickets show how you work once you know the job. Do they show how you would start?'
+      - 'Tell her the fact that goes against you in the opening, before she asks.'
+      - 'Ask for what your facts support. A smaller first step is a fair request.'
+      - 'You do not have the complaint figures. Say so, and say how and when you will find out.'
+    own_problem:
+      checklist:
+        - Does the opening start from something your listener has said or holds, which you also truly hold, and then state your request clearly?
+        - Does the opening support your request with one of your own facts, without claiming more than that fact shows?
+        - Does the opening itself tell your listener the fact that goes against your request?
+        - Does your request go no further than your facts support, so that a smaller yes, "not yet" or an informed "no" would be a fair end?
+        - Does each reply answer its question first, in one to three sentences?
+        - If your listener may be partly right, does a reply say exactly which part is right and what it changes?
+        - If a question cannot be answered from your facts, does the reply say plainly "I don't know", say what you do know, and say how and when you will find out?
+      hints:
+        - 'Write your listener, what they have said, the follow-up questions you expect, and your facts in the first box. Keep them short.'
+        - 'Find the one fact that goes against your request. Say it in your opening, before your listener finds it.'
+        - 'Ask yourself: if the answer is "not yet", a smaller yes, or "no", would that still be a fair end?'
+        - 'If you cannot answer a question from your facts, say so, say what you do know, and say when you will find out.'

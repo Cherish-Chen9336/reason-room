@@ -86,8 +86,102 @@
       why: It does not. It gives the hours, the number of mornings and the effect on the baby.
     - id: f-u5-004-b
       text: It flatters the neighbor to get what the speaker wants.
-      why: It repeats something he said and that the speaker believes. It is a shared point, not praise, and the request is stated plainly.
+      why: It repeats a concern he stated himself. That is not praise, and the request is stated plainly.
     - id: f-u5-004-c
       text: "No flaw: it names the problem with counts and not blame, leads with something the neighbor cares about, and keeps the facts true."
       correct: true
-      why: The label is replaced by what happened, which is 4 mornings, 6 to 8 a.m., and the baby woke. The shared point is real. No fact is changed and none that matters is hidden.
+      why: The label is replaced by what happened, which is 4 mornings, 6 to 8 a.m., and the baby woke. It uses the neighbor's own stated concern accurately. No fact is changed and none that matters is hidden.
+- id: f-u5-005
+  version: 1
+  lesson: u5-03
+  setting: interview
+  difficulty: 2
+  argument: |
+    "In my interview, the manager may ask what my team's order error rate was
+    last year. I do not remember it at all, and I have no idea what it was. I
+    will say 'about 2 percent.' Saying 'I don't know' would make me look
+    unprepared, and a number sounds better than a gap. I will not say that it
+    is a guess."
+  options:
+    - id: f-u5-005-a
+      text: It gives a number when the question needs a longer story.
+      why: A short answer with a number is fine. The problem is where the number comes from.
+    - id: f-u5-005-b
+      text: It states a guess as if it were known, to avoid saying "I don't know".
+      correct: true
+      why: The speaker has no basis for the number. If it is wrong, the manager may stop trusting the rest. A plain "I don't know", with what is known and a day to find out, is the honest answer.
+    - id: f-u5-005-c
+      text: "No flaw: a number is more useful in an interview than an admission that you do not know."
+      why: A number helps only when there is evidence behind it, or when it is clearly marked as a guess. Here the number has no evidence behind it and is presented as known.
+- id: f-u5-006
+  version: 1
+  lesson: u5-03
+  setting: work
+  difficulty: 3
+  argument: |
+    "My manager asked: 'Did the new shelf layout cut picking time?' The log
+    shows the average time per order fell from 6.0 to 5.5 minutes in the two
+    weeks after the change. Those two weeks also had fewer orders than usual. I
+    said: 'Picking time fell, from 6.0 to 5.5 minutes, in the two weeks after
+    the change. I cannot yet say the layout caused it, because those weeks had
+    fewer orders than usual. I will compare the same two weeks last year and
+    tell you on Thursday.'"
+  options:
+    - id: f-u5-006-a
+      text: It claims that the layout caused the faster picking.
+      why: It does not. The reply says plainly that the cause is not yet known.
+    - id: f-u5-006-b
+      text: It does not answer the question, because it promises a later answer.
+      why: It answers first, with the figures. The later comparison is only about the part that is still unknown.
+    - id: f-u5-006-c
+      text: "No flaw: it answers first with the figures, says what it cannot yet say and why, and gives a next step with a day."
+      correct: true
+      why: Each statement is true of the log. The speaker does not claim a cause, does not guess, and gives the manager a day when more will be known.
+- id: f-u5-007
+  version: 1
+  lesson: u5-04
+  setting: daily
+  difficulty: 2
+  argument: |
+    "I want to ask my sister to lend me $500 for a used bike. She has said she
+    wants to keep at least $1,000 in savings. My job ends in 3 months, and I
+    have no new job yet. I will open with: 'You said you want to keep $1,000 in
+    savings, and I do not want you to touch that. I can repay $100 a month from
+    my pay.' Every word of that is true. If she asks about my job, I will tell
+    her then."
+  options:
+    - id: f-u5-007-a
+      text: Every sentence is true, but it leaves out a fact that could change her decision, and it will be told only if she asks.
+      correct: true
+      why: The job ends in 3 months, so repayments from pay may stop before $500 is repaid. This could change her decision, so she should hear it from the speaker first.
+    - id: f-u5-007-b
+      text: It starts from something the sister said, which is flattery.
+      why: It repeats a point she stated herself, and the speaker truly holds it. That is a shared point and not flattery.
+    - id: f-u5-007-c
+      text: "No flaw: every statement is true, so nothing is hidden."
+      why: True sentences can still hide a fact. A fact that could change the decision belongs in the opening.
+- id: f-u5-008
+  version: 1
+  lesson: u5-04
+  setting: work
+  difficulty: 3
+  argument: |
+    "I asked my manager, Mr. Rios, whether I could present our quarterly
+    numbers to the board. He had said he wants board talks to be calm and
+    accurate. I said I want that too. I told him I had presented to my own team
+    5 times and had never presented to anyone senior. I asked to present only
+    the first 10 minutes, with him in the room. He said: 'Not yet. Ask me after
+    the next two team reviews.' I said I would ask on the day of the second
+    review, and I wrote that date in my diary. I did not get a yes, but he has
+    all the facts and we have a date."
+  options:
+    - id: f-u5-008-a
+      text: "It fails, because the speaker did not get a yes."
+      why: A yes is not the only fair result. A smaller yes, "not yet", or a no after hearing the true facts is also fair. Here Mr. Rios decided with the true facts, and a day to talk again is agreed.
+    - id: f-u5-008-b
+      text: It hides how little experience the speaker has with senior listeners.
+      why: It does not. The speaker says plainly that they have never presented to anyone senior.
+    - id: f-u5-008-c
+      text: "No flaw: it starts from a point he stated, tells him the fact against the request, asks for a small first step, and accepts not yet with a date."
+      correct: true
+      why: Each part of the speaker's honest persuasion is there, and the end is fair. The request was small enough for the facts to support.
