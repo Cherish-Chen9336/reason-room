@@ -171,6 +171,13 @@ describe('the validator catches', () => {
     expect(validate(b, { registry })).toEqual([])
   })
 
+  it('the retired public ID u4-03-q2 used again', () => {
+    const b = copy()
+    const lesson = b.lessons.find((l) => l.id === 'u4-03')!
+    lesson.quiz[lesson.quiz.length - 1].id = 'u4-03-q2'
+    expect(validate(b, { registry: loadRegistry(root) }).join('\n')).toMatch(/can't come back/)
+  })
+
   it('a version that goes down after release', () => {
     const b = copy()
     b.lessons[0].quiz[0].version = 2

@@ -39,7 +39,8 @@ questions, options, flaw items, writing tasks, and worksheet steps.
 
 Rules:
 - **IDs freeze at the first public release.** Until then they may change.
-  Publishing runs `npm run content -- --register`, which records in
+  After the last content fix, and before the final check and the commit, run
+  `npm run content -- --register`. It records in
   `content/id-registry.json` every ID, the highest version of each lesson,
   question, writing task, and flaw item, and which ones are retired. From then
   on, the validator refuses to build if a recorded ID is missing, a version

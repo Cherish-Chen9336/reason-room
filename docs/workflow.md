@@ -11,6 +11,14 @@ These steps apply to every task in this project.
    - `npx vitest run`
    - `npm run lint`
    - `npx tsc -b`
+
+   When a task adds or changes anything in `content/`, run
+   `npm run content -- --register` after the last content fix and before the
+   final check. Commit `content/id-registry.json` with the change. If an item
+   that was never published has to be removed after registering, restore the
+   registry file from the last pushed commit, put back any "retired" entry
+   added by hand since that commit, and register again. Never remove an ID
+   that has been published.
 3. **Codex review.** Use Node 20. Run:
 
    ```
@@ -31,9 +39,10 @@ These steps apply to every task in this project.
    Vorenus is read-only.
 5. **Records.** Posca records the result and checks the ledger rules.
 6. **Commit.** Commit only after the plan is approved (step 1), the Codex
-   review is done (step 3), and Vorenus has verified (step 4). Use the trailer
-   `Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>`. Never commit
-   `.cc-suite/audits/`, `.team/`, `.claude/agents/`, or
+   review is done (step 3), and Vorenus has verified (step 4). The trailer
+   names the model that made the change, in the form
+   `Co-Authored-By: Claude <model name and version> <noreply@anthropic.com>`.
+   Never commit `.cc-suite/audits/`, `.team/`, `.claude/agents/`, or
    `.claude/settings.local.json`.
 7. **Push.** Push once steps 2 to 6 have passed, with the final check after the
    last fix: the four step-2 checks, Vorenus, and the Codex recheck, all run

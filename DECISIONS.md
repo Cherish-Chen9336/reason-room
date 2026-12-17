@@ -410,3 +410,31 @@ Decision:
 Why: saving personal text is a larger and riskier job (a separate store, IDs,
 mixed old and new pages). Copying it out is small, and her text is stored
 nowhere. Add saving later only if she misses it.
+
+## 2026-12-17: Public IDs are registered; retire, don't delete; commit trailer names the model
+
+The owner approved the recommendations.
+
+Decision:
+- **The ID registry is filled.** `content/id-registry.json` now lists every ID
+  that is already public (units, lessons, questions, options, writing tasks,
+  flaw items), with the current version of each item. The content checker now
+  protects them.
+- **What that means.** A published item is retired, never deleted. A deleted
+  ID makes the build fail with "is missing". A version can only go up. A
+  retired ID can't come back.
+- **u4-03-q2 is listed only as retired.** It was public for a few days and
+  then deleted outright. Listing it only in "retired" stops anyone reusing the
+  ID, and the build still passes because nothing is missing. It is not in
+  "ids" or "versions" because no item holds it now. Its three options,
+  u4-03-q2-a, -b and -c, were published and deleted too. They need no entry of
+  their own: the checker requires an option ID to be its question's ID plus
+  one letter, so they can't come back without the question.
+- **New build rule.** After the last content fix, run
+  `npm run content -- --register` and commit the registry with the change
+  (see `docs/workflow.md`, step 2).
+- **Commit trailer.** The `Co-Authored-By` line now names the model that made
+  the change, not a fixed model.
+
+Why: without the registry, nothing stopped a public ID from being deleted or
+reused, which would break saved progress.
