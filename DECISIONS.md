@@ -438,3 +438,29 @@ Decision:
 
 Why: without the registry, nothing stopped a public ID from being deleted or
 reused, which would break saved progress.
+
+## 2026-12-17: A simulated browser (jsdom) for one page test, tests only
+
+**What was added.** Three dev tools, for tests only: `jsdom` (a simulated
+browser that runs in Node), `@testing-library/dom` (finds buttons and boxes the
+way a person would), and `@testing-library/user-event` (types and clicks like
+a person). Nothing was added to "dependencies", so none of it reaches the
+built pages.
+
+**Why.** The promise "your own-problem text is never saved" was checked on the
+logic and on the drawn HTML, but nothing clicked through the mounted page. The
+new test `src/private/own-problem-page.test.ts` loads the real private page,
+types into "My own problem", presses "Get AI feedback" and "Copy my text", then
+does things that really save. It records every place the page could save or
+send, and fails if her text appears anywhere but the AI request and the
+clipboard.
+
+**Scope.** Only that test file uses jsdom (a comment at the top turns it on).
+All other tests run in Node as before.
+
+**What it can't show.** jsdom is not a real browser. It does not test
+layout, real scrolling, the real clipboard, real storage limits, or the real
+claude.ai runtime (`window.claude` is a fake that records calls). It does not
+see writes the recorders don't watch (for example IndexedDB or WebSocket). It
+checks the page's behavior, not the browser's. The tool also proves nothing
+about text she copies by hand from the screen.
