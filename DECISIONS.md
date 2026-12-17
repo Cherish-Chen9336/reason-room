@@ -519,3 +519,65 @@ Why:
   examples or passages.
 - MIT is short and common for code. CC BY 4.0 lets others reuse the lessons
   if they credit the author.
+
+## 2026-12-17: The practice partner, on the private page only, never saved
+
+The owner approved the plan for the rest of the course ("Yes to all"). This is
+step 2 of it. The design is a local design file.
+
+What was built:
+- **An extra screen, "Practice partner,"** as the last entry in the contents
+  list. It has its own page with Previous/Next and a remembered place, like a
+  lesson. It shows only when the page can ask the AI.
+- **A practice talk with Claude.** Claude plays a doubtful but fair manager or
+  interviewer. The learner picks one of two invented situations, or writes her
+  own (a listener, a request and facts, up to 2,000 characters). A written
+  checklist of seven Unit 5 skills is shown before the talk.
+- **Three questions, then a decision.** She writes an opening. The partner asks
+  one question at a time. After her answer to the third question, the partner
+  gives a decision in one to three sentences: yes, a smaller yes, not yet, or
+  no, with the reason. The app counts the questions and decides which turn is
+  last, not the AI. She may finish early after answering one question.
+- **Feedback on logic and English, separately,** against the same checklist,
+  from the same two headings as the other AI feedback. It judges only her turns.
+
+Not saved, and why: the talk holds personal text, and the repository is public
+(the same rule as "my own problem," 2026-12-16). Her notes, her turns, the
+partner's replies and the feedback live only in the open page. They are not in
+progress, browser storage, claude.ai storage, the export file, the address or the
+title. Only the name of the screen can be remembered as the last place. The
+text goes to Claude only when she presses Send, Try again, or Finish, and to the
+clipboard only when she presses Copy. The code has no store, save or export. A
+new talk clears everything, after one confirmation if there is text.
+
+A "no" is a fair end. The feedback must not mark her down because the partner
+said no. A fair "no" after the true facts is a good result, as in lesson u5-04.
+
+Partner code only in the private build. The shared app learned one small,
+general thing: an optional extra screen given through its settings. The partner's
+state, prompts, situations and screen are in `src/private/`. The public site
+shows no entry and contains none of this code. The built public files are searched
+for partner text before release.
+
+Moving and finishing:
+- Moving to a lesson and back keeps the talk, like the rest of the page. A reply
+  that arrives while she is on a lesson is added to the talk, and focus stays on
+  the lesson. A late reply is dropped only after a new talk, a finish, or
+  closing or reloading the page. A page test covers this.
+- Finish is closed while the message box holds text (an unsent draft, or an
+  answer whose call failed), so Finish never loses her text. She sends it, or
+  clears the box.
+- The checklist stays available during the talk and the feedback, in a closed
+  "A good talk: the checklist" section.
+
+Known limits:
+- AI feedback can be wrong, and the partner can be unfair or odd. The screen
+  says that Claude plays the person and that feedback can be wrong.
+- A reload clears the talk. She can copy it first.
+- A failed call keeps her text and offers Try again. Nothing is retried by itself.
+- The page test uses jsdom, which is not a real browser. It does not show layout,
+  a real phone screen, real screen-reader speech, the real clipboard, or the real
+  claude.ai runtime (`window.claude` is a fake that records calls). It does not
+  see writes the recorders don't watch (for example IndexedDB). It proves nothing
+  about text she copies by hand from the screen.
+

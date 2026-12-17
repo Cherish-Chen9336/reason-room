@@ -107,3 +107,12 @@ describe('sections', () => {
     expect(pages(real.lessons).map((p) => p.id)).toEqual(real.lessons.map((l) => l.id))
   })
 })
+
+describe('pages with an extra screen', () => {
+  it('puts the extra screen after the lessons, and adds nothing without one', () => {
+    const lessons = real.lessons.slice(0, 2)
+    expect(pages(lessons).map((p) => p.id)).toEqual(lessons.map((l) => l.id))
+    expect(pages(lessons, { id: 'extra-x', label: 'Extra X' }).at(-1)).toEqual({ id: 'extra-x', label: 'Extra X' })
+    expect(pages(lessons, { id: 'extra-x', label: 'Extra X' })).toHaveLength(3)
+  })
+})

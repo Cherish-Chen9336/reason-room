@@ -108,3 +108,10 @@ dd { margin: 0 0 0.5rem; }
 
 .read-in-book ul { padding-left: 1.25rem; }
 
+
+/* The practice partner (private page): the talk as a list, labelled by speaker, not by color. */
+.talk { list-style: none; padding: 0; }
+.turn { margin: 0.5rem 0; padding-left: 0.75rem; border-left: 3px solid var(--line); }
+.turn.you { border-left-color: var(--right); }
+.pre-line { white-space: pre-line; overflow-wrap: anywhere; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

@@ -13,6 +13,9 @@ import '../ui/base.css'
 import { claudeStore, withBrowserCatchUp } from './claude-store.ts'
 import { capability, describeError } from './claude.ts'
 import { feedbackPrompt, looksLikeFeedback, ownProblemPrompt } from './feedback.ts'
+import { makePartnerAsk } from './partner-ai.ts'
+import { PARTNER_LABEL, PARTNER_SCREEN_ID } from './partner-situations.ts'
+import { PartnerScreen } from './PartnerView.tsx'
 
 const root = createRoot(document.getElementById('root')!)
 root.render(<p className="note">Connecting to claude.ai…</p>)
@@ -56,6 +59,11 @@ async function start() {
         throw new Error(describeError(e))
       }
     }
+  }
+  if (sample) {
+    // The practice partner: an extra screen, only when the page can ask the AI. Its talk is kept nowhere.
+    const deps = makePartnerAsk(sample)
+    extras.extraScreen = { id: PARTNER_SCREEN_ID, label: PARTNER_LABEL, render: () => <PartnerScreen deps={deps} /> }
   }
   if (downloads) {
     extras.exportProgress = async (p) => {

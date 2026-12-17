@@ -1,7 +1,7 @@
 // The bare-bones screens shared by both apps (step 1b: proves the content
 // contract works; the real design comes in step 4).
 
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useState, type ReactNode } from 'react'
 import Markdown from 'react-markdown'
 import { OwnProblemView, OwnSwitch } from './OwnProblem.tsx'
 import { useOwnProblem, type AskOwn } from './own-problem-state.ts'
@@ -11,7 +11,17 @@ import { emptyProgress, indexItems, latestCurrent, latestWriting, MAX_WRITING_CH
 import { toProgress, type NewRecords, type ProgressStore } from '../progress/store.ts'
 import { flawsFor, lessonSections, pages, type Page, type Section } from './toc.ts'
 
+/** An extra screen after the lessons. The page only draws it; what it does is none of the page's business. */
+export interface ExtraScreen {
+  /** Must not be the id of a lesson or of a section. If it is, the screen is left out. */
+  id: string
+  label: string
+  render: () => ReactNode
+}
+
 export interface Extras {
+  /** Private page only: one extra screen at the end of the contents list. */
+  extraScreen?: ExtraScreen
   /** Private page only: AI feedback on a writing answer. */
   aiFeedback?: (task: WritingTask, answer: string) => Promise<string>
   /** Private page only: AI feedback on the learner's own problem. Never saved. */
@@ -80,7 +90,8 @@ export function App({ bundle, store, extras = {} }: { bundle: ContentBundle; sto
   if (status.kind === 'error') return <p className="problem">Couldn't load your progress: {status.message}</p>
 
   const latest = latestCurrent(progress, items)
-  const screens = pages(lessons)
+  const extra = usableExtra(extras.extraScreen, lessons, sectionsOf)
+  const screens = pages(lessons, extra)
   const index = Math.max(0, screens.findIndex((p) => p.id === place))
   const current: Page | undefined = screens[index]
   /** Shows a screen, then brings it (or one of its sections) into view. */
@@ -92,7 +103,7 @@ export function App({ bundle, store, extras = {} }: { bundle: ContentBundle; sto
 
   return (
     <div className="layout">
-    <Contents lessons={lessons} sectionsOf={sectionsOf} current={current} onGo={go} />
+    <Contents lessons={lessons} sectionsOf={sectionsOf} extra={extra} current={current} onGo={go} />
     <main>
       <header>
         <h1>Reason Room</h1>
@@ -117,10 +128,23 @@ export function App({ bundle, store, extras = {} }: { bundle: ContentBundle; sto
       {lessons.map((lesson) => (
         <LessonView key={lesson.id} lesson={lesson} sections={sectionsOf.get(lesson.id)!} shown={current?.id === lesson.id} latest={latest} flaws={bundle.flaws} progress={progress} onAnswer={answer} onWriting={saveWriting} release={bundle.content_release} extras={extras} />
       ))}
+      {extra && (
+        <article id={extra.id} tabIndex={-1} hidden={current?.id !== extra.id}>
+          <h2>{extra.label}</h2>
+          {extras.extraScreen!.render()}
+        </article>
+      )}
       {screens.length === 0 ? <p className="note">No lessons yet.</p> : <PrevNext screens={screens} index={index} onGo={go} />}
     </main>
     </div>
   )
+}
+
+/** The extra screen as a page, or nothing if there is none or its id would clash with a lesson or section. */
+function usableExtra(screen: ExtraScreen | undefined, lessons: Lesson[], sectionsOf: Map<string, Section[]>): Page | undefined {
+  if (!screen) return undefined
+  const taken = new Set([...lessons.map((l) => l.id), ...[...sectionsOf.values()].flat().map((s) => s.id)])
+  return taken.has(screen.id) ? undefined : { id: screen.id, label: screen.label }
 }
 
 const PLACE_KEY = 'reason-room:place'
@@ -145,10 +169,11 @@ function rememberPlace(id: string) {
 function Contents(props: {
   lessons: Lesson[]
   sectionsOf: Map<string, Section[]>
+  extra?: Page
   current?: Page
   onGo: (pageId: string, sectionId?: string) => void
 }) {
-  const { lessons, sectionsOf, current, onGo } = props
+  const { lessons, sectionsOf, extra, current, onGo } = props
   return (
     <nav className="toc" aria-label="Contents">
       <p className="toc-title">Contents</p>
@@ -172,6 +197,13 @@ function Contents(props: {
             </li>
           )
         })}
+        {extra && (
+          <li key={extra.id} className={current?.id === extra.id ? 'open' : undefined}>
+            <button type="button" className="toc-link" aria-current={current?.id === extra.id ? 'page' : undefined} onClick={() => onGo(extra.id)}>
+              {extra.label}
+            </button>
+          </li>
+        )}
       </ol>
     </nav>
   )
