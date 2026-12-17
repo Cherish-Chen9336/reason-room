@@ -81,8 +81,7 @@ After the four questions, say how sure you are. Three levels are enough:
 
 - **Sure.** You have no good reason to doubt it. The evidence passes all the
   questions that apply, the method was sound, and nothing good points the other way.
-- **More likely than not.** The evidence makes one view more likely than the
-  other views, and more likely than not, but a real doubt remains.
+- **Probable.** The evidence supports one view better than any other, but a real doubt remains.
 - **Not enough yet.** The evidence is too weak or too thin. Hold off until
   you learn more.
 

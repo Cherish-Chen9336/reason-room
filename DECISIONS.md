@@ -464,3 +464,12 @@ claude.ai runtime (`window.claude` is a fake that records calls). It does not
 see writes the recorders don't watch (for example IndexedDB or WebSocket). It
 checks the page's behavior, not the browser's. The tool also proves nothing
 about text she copies by hand from the screen.
+
+## 2026-12-17: The middle confidence level is called "Probable"
+
+The owner chose "Probable" as the name of the middle level in u1-06, with an
+explanation in our own words. The old text said "more likely than not", which
+added a condition the source does not have (more than 50% likely). The meaning
+is the same, so no version was raised. The name is also used in the u1-06
+writing task and checklist, and in the u3-05 lesson. The u3 flaw example that
+says "more likely than not" is a speaker's own argument, so it stays.

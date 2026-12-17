@@ -102,8 +102,8 @@ found" show how far the claim goes.
 **Do not exaggerate.** Say only what your evidence supports. If it supports a
 small claim, make a small claim. Loud words do not add proof.
 
-**Say how sure you are.** Use the three levels from u1-06: sure, more likely
-than not, or not enough yet. If the evidence is not enough, say that. Then say
+**Say how sure you are.** Use the three levels from u1-06: sure, probable,
+or not enough yet. If the evidence is not enough, say that. Then say
 which way it leans, if it leans.
 
 ## Worked example
