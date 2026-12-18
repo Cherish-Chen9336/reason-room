@@ -139,6 +139,13 @@ export function validate(bundle: ContentBundle, opts: ValidateOptions = {}): str
     checkVersion(lesson.version, where)
     checkFlag(lesson.retired, 'retired', where)
     versioned.set(lesson.id, [lesson.version, lesson.retired === true])
+    const kind = (lesson as { kind?: unknown }).kind
+    if (kind !== undefined && kind !== 'review') errors.push(`${where}: kind must be "review", or left out (an ordinary lesson)`)
+    if (kind === 'review' && lesson.retired !== true) {
+      if (Array.isArray(lesson.quiz) && lesson.quiz.length > 0) errors.push(`${where}: a review lesson has no quiz`)
+      if (!bundle.flaws.some((f) => f.lesson === lesson.id && f.retired !== true)) errors.push(`${where}: a review lesson needs at least one live flaw item`)
+      if (!Array.isArray(lesson.writing) || !lesson.writing.some((t) => t.retired !== true)) errors.push(`${where}: a review lesson needs at least one live writing task`)
+    }
     if (!unitIds.has(lesson.unit)) errors.push(`${where}: unit "${lesson.unit}" does not exist`)
     else if (!lesson.id.startsWith(`${lesson.unit}-`)) errors.push(`${where}: ID must start with its unit "${lesson.unit}-"`)
     const listed = bundle.units.some((u) => u.lessons.includes(lesson.id))

@@ -634,7 +634,9 @@ Nothing is replaced or removed.
   shows only then. If the save fails, the screen says "Not saved yet", keeps the
   records waiting in the store, and offers "Add them" again. Choosing the same
   file again still offers them. The next normal answer saves them too, and then
-  they show in the app, so importing again adds nothing twice.
+  they show in the app, so importing again adds nothing twice. An open "Not
+  saved yet" message turns into "Added" when a later answer saves the waiting
+  records.
 - Each choice of a file has its own number, so a slow read or save can never
   change what a later choice shows. "Import progress" is closed while saving.
 - The lessons already on screen keep what they show, because remounting would
@@ -683,3 +685,69 @@ release" (2026-12-17, practice partner) is true in this narrow sense.
 
 After a failed partner call, "Your text is still in the box." shows only while the
 box has text, and "Try again" is closed while the box is empty.
+
+## 2026-12-17: The final review is one special lesson
+
+The owner approved this step ("Yes to all"). It follows the plan for the rest of
+the course (step 4 of the entry "The rest of the course: Unit 5 and four more
+steps").
+
+Decision. The final review is a lesson, `u6-01`, "Final review", in a new unit
+`u6`. It is not a new kind of screen. Everything that already works for a lesson
+works for it without new code: contents, saving, export, Import, the daily
+review, the notes about earlier versions, AI feedback, and "my own problem".
+
+- **A new optional lesson field, `kind: review`.** Left out means an ordinary
+  lesson. The format version stays 1, because the field is optional. The
+  validator checks that a review has no quiz, at least one live flaw item and at
+  least one live writing task, and that any other value of `kind` is an error.
+  This is documented in `docs/content-format.md`.
+- **Section order and labels.** A review reads: text, then "Mixed arguments" (its
+  flaw items), then "Writing tasks". Ordinary lessons keep their order and labels.
+  Each task in the review has a short heading, "Writing task 1 of 2" and
+  "Writing task 2 of 2", so the two are easy to tell apart. The exported report uses the
+  heading "Mixed arguments" for a review, and "Spot the flaw" for other lessons.
+- **"First try".** When every mixed argument has a current answer, the page says
+  "First try: 9 of 12 right." It counts the oldest current answer to each item, so
+  "Try again" never changes it. Answers to an earlier version of an item, retired
+  items and unknown items are not counted. If two answers have the same time, the
+  wrong one counts first, as in the daily review. It is a count in plain words,
+  with no grade, no praise and no blame.
+- **Twelve new mixed items, `f-u6-001` to `f-u6-012`.** Seven have a flaw and five
+  are sound, in a mixed order. Work is used four times, daily and news three times
+  each, and interview twice. News is used here for the first time. One
+  main skill each: a tiny group turned into a rule, order taken for cause,
+  evidence about one group used for another, only two choices, a weaker version of
+  the other view, an unsaid link that fails in this case, a true account that leaves out the
+  fact the listener needs, and for the sound ones a limited claim, a fair use of an
+  expert, a view revised after a new fact, an honest request that names the fact
+  against it, and a rule with a justified exception. In each flawed item one wrong
+  option is "No flaw: ...". In each sound item the wrong options name flaws that a
+  hurried reader would see. The right option's explanation ends with the title of
+  the lesson to go back to. To avoid clues, the right option is the longest in
+  4 of the 12 items and the shortest in 4, and it is in each of the places a, b
+  and c in 4 items. A test keeps these rules (at most 5 longest, at least 2
+  shortest, each place 3 to 5 times, "No flaw" about the same length right or wrong).
+- **Two unseen writing tasks.** `u6-01-w1` asks for one honest message to one
+  listener from a given set of facts. One number in the set looks helpful and does
+  not support the request. `u6-01-w2` walks one invented issue through the Unit 3
+  steps, with the facts and sources given, in five numbered parts. Only `w2` has an
+  `own_problem` block, a general checklist with no names, numbers or facts from its
+  case. On the private page, its text is never saved, exported or remembered, and
+  the mounted page test for "my own problem" now covers it too.
+- **A late second load of progress.** When the page asks the store for progress
+  twice (for example in development, when every effect runs twice), the second
+  answer may arrive after the learner has answered. A load is now merged into the
+  progress the page holds and never put in its place, so no record is lost and
+  every record in storage is kept and exported. The test proves the records and
+  the export, not what each lesson shows on screen: the effect cleanup already
+  ignores an earlier load, so a load of a replaced store never reaches a ready page. A late
+  failure does not replace a page that is ready with an error.
+- **Not in this step.** Grades, certificates, time limits, locking the review
+  until the lessons are done, and changes to older lessons.
+
+Known limits:
+- The own-problem box for `u6-01-w2` has the same first label as the other tasks
+  ("Your reader, their question, and your facts"), which fits that task less well.
+- The clarity read (check 4 in `docs/reviews/u6-01.md`) is the owner's and is still
+  pending.

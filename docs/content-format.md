@@ -133,6 +133,25 @@ entry needs all five fields:
 
 The repo is public, so this field points to pages and never holds book text.
 
+**`kind` (optional).** Left out, the lesson is an ordinary lesson. `kind: review`
+marks the final review (`u6-01`). It is an optional field, so the format version
+stays 1. Any other value is an error. A review lesson:
+
+- has no quiz;
+- has at least one live (not retired) flaw item that names it in `lesson`, called
+  its mixed arguments;
+- has at least one live writing task.
+
+Its sections read in this order: the lesson text, then "Mixed arguments" (its flaw
+items), then "Writing tasks". When it has more than one live task, each task has
+a heading such as "Writing task 1 of 2". When every mixed argument has a current
+answer, the page says, for example, "First try: 9 of 12 right." It counts the
+oldest current answer to each item, so "Try again" never changes it. Answers to
+an earlier version, and to retired items, are not counted. The line gives a count
+in plain words, with no grade. An ordinary lesson keeps its order (text, Quiz,
+Writing task, Spot the flaw) and its labels. A review normally has no `read_in_book` and no
+key terms, because it teaches nothing new.
+
 ## Exercise file
 
 ```yaml
@@ -178,7 +197,9 @@ control for it.
 ## Spot-the-flaw file
 
 Each item belongs to one lesson (its `lesson` field) and appears at the end of
-that lesson, after the writing task. There is no separate screen.
+that lesson, after the writing task. There is no separate screen. In a lesson
+with `kind: review`, the items are the lesson's "Mixed arguments" and appear
+before its writing tasks.
 
 ```yaml
 - id: f-u1-001
@@ -237,6 +258,9 @@ learner learns to judge, not to hunt for a flaw every time.
 - Options are never retired, and retired lessons are not listed in a unit.
 - Each quiz and flaw item has exactly one correct option, and every option has
   a `why`.
+- `kind`, if present, is `review`. A review lesson has no quiz, at least one live
+  flaw item and at least one live writing task (a retired review is not asked for
+  these).
 - Every link (`lesson`, `unit`) points to a real item.
 - `based_on` names a known book, edition, and chapter.
 - Each `read_in_book` entry has a known book, its edition, a real chapter,

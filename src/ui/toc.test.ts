@@ -116,3 +116,43 @@ describe('pages with an extra screen', () => {
     expect(pages(lessons, { id: 'extra-x', label: 'Extra X' })).toHaveLength(3)
   })
 })
+
+describe('the final review (kind: review)', () => {
+  const review = real.lessons.find((l) => l.kind === 'review')!
+
+  it('reads: text, then Mixed arguments, then Writing tasks, with no Quiz or Spot the flaw', () => {
+    const sections = lessonSections(review, real.flaws)
+    const texts = sections.filter((s) => s.kind === 'text')
+    expect(texts.length).toBeGreaterThan(0)
+    expect(sections.map((s) => s.kind)).toEqual([...texts.map(() => 'text'), 'flaws', 'writing'])
+    expect(sections.slice(-2).map((s) => s.label)).toEqual(['Mixed arguments', 'Writing tasks'])
+    expect(sections.some((s) => s.label === 'Spot the flaw' || s.label === 'Quiz' || s.label === 'Writing task')).toBe(false)
+  })
+
+  it('gives its sections unique ids', () => {
+    const ids = lessonSections(review, real.flaws).map((s) => s.id)
+    expect(new Set(ids).size).toBe(ids.length)
+    expect(ids.slice(-2)).toEqual(['u6-01-mixed-arguments', 'u6-01-writing'])
+  })
+
+  it('leaves out Mixed arguments when no live mixed item is left, and Writing tasks when no live task is left', () => {
+    const noFlaws = real.flaws.map((f) => (f.lesson === review.id ? { ...f, retired: true } : f))
+    expect(lessonSections(review, noFlaws).map((s) => s.label)).not.toContain('Mixed arguments')
+    const noTasks = { ...review, writing: review.writing.map((t) => ({ ...t, retired: true })) }
+    expect(lessonSections(noTasks, real.flaws).map((s) => s.label)).not.toContain('Writing tasks')
+  })
+
+  it('does not change the order or the labels of an ordinary lesson', () => {
+    const ordinary = real.lessons.filter((l) => l.kind === undefined && flawsFor(l, real.flaws).length > 0 && l.quiz.length > 0 && l.writing.length > 0)
+    expect(ordinary.length).toBeGreaterThan(30)
+    for (const l of ordinary) {
+      const tail = lessonSections(l, real.flaws).slice(-3)
+      expect(tail.map((s) => [s.kind, s.label])).toEqual([['quiz', 'Quiz'], ['writing', 'Writing task'], ['flaws', 'Spot the flaw']])
+    }
+  })
+
+  it('is listed once, last, in its own unit', () => {
+    expect(real.units.at(-1)).toMatchObject({ id: 'u6', title: 'Final review', lessons: ['u6-01'] })
+    expect(pages(real.lessons).at(-1)).toEqual({ id: 'u6-01', label: 'Final review' })
+  })
+})

@@ -54,7 +54,7 @@ export function progressReport(progress: Progress, bundle: ContentBundle, now = 
     if (quiz.length + flaws.length + tasks.length === 0) continue
     out.push(`## ${lesson.title}`, '')
     if (quiz.length) out.push('### Quiz', '', ...quiz.map((q: QuizItem) => answerLine(q, q.prompt, answers.get(q.id)!)), '')
-    if (flaws.length) out.push('### Spot the flaw', '', ...flaws.map((f: FlawItem) => answerLine(f, f.argument, answers.get(f.id)!)), '')
+    if (flaws.length) out.push(lesson.kind === 'review' ? '### Mixed arguments' : '### Spot the flaw', '', ...flaws.map((f: FlawItem) => answerLine(f, f.argument, answers.get(f.id)!)), '')
     if (tasks.length) {
       out.push('### Writing', '')
       for (const t of tasks) {

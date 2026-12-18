@@ -78,11 +78,18 @@ export interface FlawItem {
   retired?: boolean
 }
 
+export type LessonKind = 'review'
+
 export interface Lesson {
   id: string
   version: number
   unit: string
   title: string
+  /**
+   * Optional. `review` marks the final review: it has mixed flaw items and writing tasks, no quiz,
+   * and its sections are labelled "Mixed arguments" and "Writing tasks". Left out = an ordinary lesson.
+   */
+  kind?: LessonKind
   minutes: number
   skill: string
   based_on: SourceRef[]

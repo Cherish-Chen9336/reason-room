@@ -68,16 +68,29 @@ export function flawsFor(lesson: Lesson, flaws: FlawItem[]): FlawItem[] {
   return flaws.filter((f) => !f.retired && f.lesson === lesson.id)
 }
 
+/** The labels of the final review's two parts. Ordinary lessons say "Spot the flaw" and "Writing task". */
+export const REVIEW_LABELS = { flaws: 'Mixed arguments', writing: 'Writing tasks' } as const
+
 /**
  * One lesson's sections in reading order: its text sections, then Quiz and
- * Writing task, then Spot the flaw when the lesson has live flaw items. Ids are made unique, so two headings with the same words, or a
+ * Writing task, then Spot the flaw when the lesson has live flaw items.
+ * The final review (`kind: review`) reads: text, then "Mixed arguments" (its flaw items),
+ * then "Writing tasks". Ids are made unique, so two headings with the same words, or a
  * heading called "Quiz", never share an id.
  */
 export function lessonSections(lesson: Lesson, flaws: FlawItem[] = []): Section[] {
   const out = splitBody(lesson.id, lesson.body)
-  if (lesson.quiz.some((q) => !q.retired)) out.push({ id: `${lesson.id}-quiz`, label: 'Quiz', kind: 'quiz' })
-  if (lesson.writing.some((w) => !w.retired)) out.push({ id: `${lesson.id}-writing`, label: 'Writing task', kind: 'writing' })
-  if (flawsFor(lesson, flaws).length > 0) out.push({ id: `${lesson.id}-spot-the-flaw`, label: 'Spot the flaw', kind: 'flaws' })
+  const quiz = lesson.quiz.some((q) => !q.retired)
+  const writing = lesson.writing.some((w) => !w.retired)
+  const hasFlaws = flawsFor(lesson, flaws).length > 0
+  if (quiz) out.push({ id: `${lesson.id}-quiz`, label: 'Quiz', kind: 'quiz' })
+  if (lesson.kind === 'review') {
+    if (hasFlaws) out.push({ id: `${lesson.id}-mixed-arguments`, label: REVIEW_LABELS.flaws, kind: 'flaws' })
+    if (writing) out.push({ id: `${lesson.id}-writing`, label: REVIEW_LABELS.writing, kind: 'writing' })
+  } else {
+    if (writing) out.push({ id: `${lesson.id}-writing`, label: 'Writing task', kind: 'writing' })
+    if (hasFlaws) out.push({ id: `${lesson.id}-spot-the-flaw`, label: 'Spot the flaw', kind: 'flaws' })
+  }
   const seen = new Set<string>()
   return out.map((s) => {
     let id = s.id

@@ -20,7 +20,8 @@ export const startState = (): ProgressState => ({ progress: emptyProgress(), wai
 export function progressReducer(state: ProgressState, action: ProgressAction): ProgressState {
   switch (action.type) {
     case 'load':
-      return { ...state, progress: action.progress }
+      // Merged, never put in place: a late load must not wipe out an answer given while it was slow.
+      return { ...state, progress: mergeProgress(state.progress, action.progress) }
     case 'show':
       return { ...state, progress: mergeProgress(state.progress, action.records) }
     case 'wait':

@@ -1,0 +1,276 @@
+- id: f-u6-001
+  version: 1
+  lesson: u6-01
+  setting: interview
+  difficulty: 2
+  argument: |
+    "This month I had interviews at two hotels. At both, the manager said
+    that new housekeepers start on the early shift, from 5 a.m., for the
+    first year. There are about 40 hotels in this city, so I am sure that
+    all of them do this. I will not ask my third interviewer about later
+    shifts."
+  options:
+    - id: f-u6-001-a
+      text: It makes a rule for 40 hotels from what two hotels do.
+      correct: true
+      why: Two hotels out of about 40 are a small part. The next hotel may work differently, and the speaker has not asked. The speaker can expect early shifts and still ask about later ones. Go back to Too broad, too simple, too soon
+    - id: f-u6-001-b
+      text: It counts one manager's words twice, so the evidence looks bigger than it is.
+      why: The two managers work at different hotels, so these are two separate sources. Nothing is counted twice. The fault is that two is too few.
+    - id: f-u6-001-c
+      text: "No flaw: two managers who say the same thing show what the whole city does."
+      why: Two managers who agree show what two hotels do. They say nothing about the other 38 or so.
+- id: f-u6-002
+  version: 1
+  lesson: u6-01
+  setting: work
+  difficulty: 3
+  argument: |
+    "In the cold store, the delivery sheet had 10, 12 and 11 mix-ups in the
+    three months before we added color-coded labels. In the month after, it
+    had 4. The same two people packed in all four months, and the number of
+    orders stayed about the same. The labels may have helped in the cold
+    store, but one month is too short to be sure. So we keep the labels
+    there and count for three more months. I do not say they will work in
+    the dry store, where I have not tried them."
+  options:
+    - id: f-u6-002-a
+      text: It treats one month of counts as proof that the labels caused the fall.
+      why: The speaker says only that the labels "may have helped", says that one month is too short to be sure, and plans three more months of counts. Nothing is treated as proof.
+    - id: f-u6-002-b
+      text: It spreads a result from the cold store to the dry store, where nothing was tried.
+      why: The speaker says plainly that the dry store has not been tried, and makes no claim about it.
+    - id: f-u6-002-c
+      text: "No flaw: the claim stays provisional, and more counts come before a firm view."
+      correct: true
+      why: The claim names one store and says "may have helped". It rests on three earlier months and one month after, notes that the staff and the orders did not change, and says plainly that one month is too short to be sure. It plans three more months of counts before any firm view. Go back to Show what your evidence proves, and what it does not
+- id: f-u6-003
+  version: 1
+  lesson: u6-01
+  setting: news
+  difficulty: 2
+  argument: |
+    A local news site reports that crashes on Quarry Road fell from 9 in
+    May to 5 in June. A new speed sign went up at the end of May, and the
+    council says the sign made the road safer. The last line of the report
+    says that heavy trucks were banned from the road on June 1.
+  options:
+    - id: f-u6-003-a
+      text: It uses what happened on one road as a rule for every road in the country.
+      why: The council speaks only about Quarry Road. It makes no claim about other roads.
+    - id: f-u6-003-b
+      text: The council takes the order of events as proof of cause, and passes over a change made at the same time.
+      correct: true
+      why: The sign and the truck ban were both in force in June, so either could explain the fall. The report gives no way to tell them apart. Coming first is not the same as causing. Go back to Too broad, too simple, too soon
+    - id: f-u6-003-c
+      text: "No flaw: crashes fell after the sign went up, so the sign must have worked."
+      why: The fall came after the sign, but also after the truck ban. Coming after something does not show that it was the cause.
+- id: f-u6-004
+  version: 1
+  lesson: u6-01
+  setting: daily
+  difficulty: 2
+  argument: |
+    "Our running group has lost three members this year. I think we have two
+    choices. Either we meet every week at the track, or we close the group.
+    I have not asked anyone about other plans, such as meeting twice a month
+    or running in the park. I am sure none of them would work. So it is
+    weekly at the track, or nothing."
+  options:
+    - id: f-u6-004-a
+      text: It turns three lost members into a rule about every running group in the country.
+      why: The three members are only background. The speaker draws no rule about other groups from them.
+    - id: f-u6-004-b
+      text: "No flaw: a group that is losing members needs one firm plan, not many."
+      why: Losing members is a reason to choose a plan with care. It does not show that only one plan exists, and the speaker has not asked anyone.
+    - id: f-u6-004-c
+      text: It offers only two choices and dismisses every other plan without asking anyone.
+      correct: true
+      why: The speaker names two plans and waves the rest away with "I am sure". Asking about meeting less often, or in another place, costs nothing. Go back to Two-choice traps and the crowd
+- id: f-u6-005
+  version: 1
+  lesson: u6-01
+  setting: news
+  difficulty: 3
+  argument: |
+    A news story quotes Dr. Mensah, a river scientist who has measured this
+    river for 20 years. She says the spring flood will probably rise above
+    the town's 4-meter mark, because the snow in the mountains is 40 percent
+    deeper than the 20-year average. She shows her snow readings. The story
+    says that a university pays her, not the town. She did not say which
+    houses should move. A reader writes: "I accept that the flood is likely
+    to be high. I do not take her word on which houses should move. That is
+    a question for the town's planners."
+  options:
+    - id: f-u6-005-a
+      text: "No flaw: the reader trusts her only where she has shown her knowledge."
+      correct: true
+      why: She has measured this river for 20 years, she shows her readings, and the town does not pay her. The reader uses her for the forecast only, and leaves the question of the houses to others. Go back to Errors in the words
+    - id: f-u6-005-b
+      text: It trusts a source whose pay may change what she says, and it does not check her.
+      why: The story says that a university pays her, not the town. Nothing suggests that her pay depends on what she forecasts, and she shows her readings.
+    - id: f-u6-005-c
+      text: It treats the forecast as certain, with no room for doubt.
+      why: She says "probably", and the reader says "likely". Both leave room for doubt.
+- id: f-u6-006
+  version: 1
+  lesson: u6-01
+  setting: work
+  difficulty: 2
+  argument: |
+    Sana: "I would like us to try the new schedule on Tuesdays and
+    Wednesdays for one month. Then we compare late deliveries with the old
+    schedule."
+    Hugo: "So you want to throw away the old schedule and make everyone work
+    nights from now on. That would wreck the team. I will not vote for that."
+  options:
+    - id: f-u6-006-a
+      text: Sana gives no evidence that the new schedule works, so her idea has no support.
+      why: "Sana does not claim that the schedule works. She asks to test it. One could ask her what the test costs, but Hugo does not do that: he answers another plan."
+    - id: f-u6-006-b
+      text: Hugo answers a plan Sana did not make, not the test she proposed.
+      correct: true
+      why: Sana proposed a one-month test on two days. Hugo answers a bigger and harsher plan that she never said. Her own idea gets no reply. Go back to Reacting to others
+    - id: f-u6-006-c
+      text: "No flaw: Hugo is right to warn the team about a risky change to the schedule."
+      why: The risk he warns about belongs to a plan Sana did not make. She proposed two days for one month, with a comparison at the end.
+- id: f-u6-007
+  version: 1
+  lesson: u6-01
+  setting: interview
+  difficulty: 3
+  argument: |
+    "In the interview I may be asked about a time I was wrong. I will say
+    that I first believed customers left our app because it was slow, and I
+    pushed a speed project for two months. Then our exit survey came in. Of
+    212 customers who left and answered, 129 named the price and 19 named
+    the speed. I told my manager that my first view did not fit the survey,
+    and we paused the speed project. I will add that the survey reached only
+    people who answered, so I asked to call ten who did not. I will not say
+    that I now know the whole reason."
+  options:
+    - id: f-u6-007-a
+      text: It says the survey proves that the price is the real reason.
+      why: The speaker says only that the first view did not fit the survey, and that the whole reason is not known.
+    - id: f-u6-007-b
+      text: It drops the first view too fast, on the strength of one survey that not everyone answered.
+      why: The speaker read the counts, named what the survey misses, and planned calls to people who did not answer. A view should change when the counts are against it.
+    - id: f-u6-007-c
+      text: "No flaw: the view changes when the counts require it, and the gaps are named."
+      correct: true
+      why: Only 19 of 212 named the speed, and 129 named the price, so the first view did not fit. The speaker changes it, names the gap in the survey, and has a plan to fill it. Go back to Revise when challenged
+- id: f-u6-008
+  version: 1
+  lesson: u6-01
+  setting: news
+  difficulty: 2
+  argument: |
+    A news report says that 300 students aged 15 and 16 used the Brightpage
+    reading app for one term. A comparison group of 300 similar students did
+    not use it. The app group's reading scores rose 8 points more than the
+    comparison group's. The education minister says the app will raise
+    reading scores for 7-year-olds too, and that every primary school
+    should get it.
+  options:
+    - id: f-u6-008-a
+      text: The evidence is about students of 15 and 16, but the claim is about children of 7, who were not studied.
+      correct: true
+      why: The study shows a gain for students of 15 and 16. Children of 7 read at another level and in another way, so the same gain cannot be assumed. A trial with children of 7 would be needed. Go back to How strong is my evidence?
+    - id: f-u6-008-b
+      text: It says the app caused the gain, from the order of events alone.
+      why: The report has a comparison group of 300 similar students. The gain is measured against them, not read from the order of events.
+    - id: f-u6-008-c
+      text: "No flaw: 300 students and a comparison group make the result true for every age."
+      why: The size and the comparison support a result for students like the ones studied. They say nothing about children of 7, who were not in the study.
+- id: f-u6-009
+  version: 1
+  lesson: u6-01
+  setting: work
+  difficulty: 3
+  argument: |
+    "We want our bike repair stall to earn more. Each tire fix uses $12 of
+    parts. For two weeks last month we charged $15 instead of $20. Nothing
+    else changed, and we had 30 percent more customers: 13 fixes a day,
+    where we usually do 10. So we should charge $15 every day."
+  options:
+    - id: f-u6-009-a
+      text: It says the lower price caused the extra customers, with no proof that it did.
+      why: The speaker says that nothing else changed in those weeks. Even if the price brought every extra customer, the claim would still fail, because of the sums.
+    - id: f-u6-009-b
+      text: "It relies on an unsaid link, that more customers earn more, which fails here."
+      correct: true
+      why: At $20, each fix earns $8 after parts, so 10 fixes earn $80 a day. At $15, each earns $3, so 13 fixes earn $39. The extra customers do not make up for the lower price. Go back to Repair the link
+    - id: f-u6-009-c
+      text: "No flaw: 13 fixes is more than 10, so the stall does better with the lower price."
+      why: More fixes do not mean more money earned. After parts, 13 fixes at $15 earn $39 and 10 fixes at $20 earn $80.
+- id: f-u6-010
+  version: 1
+  lesson: u6-01
+  setting: daily
+  difficulty: 2
+  argument: |
+    "I need someone to feed my cat for a week in August. My neighbor Bram
+    has told me that he likes cats and is home most days. I will say: 'You
+    said you like cats, so I wanted to ask you first. Could you feed Mimi
+    for seven days? One thing you should know: she scratches when she is
+    scared, and she has scratched two visitors. She usually hides under the
+    bed. I will leave gloves and a note. If you would rather not, that is
+    fine, and I will ask a pet sitter.' I do not know what he will say, and
+    I will not push him."
+  options:
+    - id: f-u6-010-a
+      text: It tries to make him feel guilty so that he will say yes.
+      why: There is no guilt and no pressure. The speaker offers him an easy way to say no.
+    - id: f-u6-010-b
+      text: It tells him a fact that he does not need, and this weakens the request.
+      why: A cat that scratches when scared is a fact that could change his answer. He should hear it before he agrees, not after.
+    - id: f-u6-010-c
+      text: "No flaw: it starts from his words, asks plainly, names the fact against it, and accepts a no."
+      correct: true
+      why: He said himself that he likes cats. The request is clear. The speaker tells him the one fact that could change his answer, gives a way to deal with it, and leaves him free to say no. Go back to Persuade one person
+- id: f-u6-011
+  version: 1
+  lesson: u6-01
+  setting: daily
+  difficulty: 2
+  argument: |
+    "I am selling my old scooter to my cousin Reza. He told me he needs one
+    for his 12 km ride to work. I will say: 'It is 3 years old, it starts
+    every time, and I ask $300.' All of that is true. I will not mention
+    that the battery now gives only 7 km on one charge. He will find out
+    when he rides it, and the price is fair for a 3-year-old scooter."
+  options:
+    - id: f-u6-011-a
+      text: It guesses what Reza feels about the long ride and treats the guess as a fact.
+      why: The speaker repeats what Reza himself said about his ride. Nothing about his feelings is guessed.
+    - id: f-u6-011-b
+      text: "True in every sentence, but it hides that the battery cannot cover his ride."
+      correct: true
+      why: The battery gives 7 km, and his ride is 12 km. He would want to know before he pays, not after. A true account that leaves out the fact that decides the matter is not honest. Go back to Choose your first point and your words
+    - id: f-u6-011-c
+      text: "No flaw: every sentence is true, and the price is fair for a scooter of this age."
+      why: True sentences can still hide a fact. A fair price does not change that the scooter cannot cover 12 km.
+- id: f-u6-012
+  version: 1
+  lesson: u6-01
+  setting: work
+  difficulty: 3
+  argument: |
+    "Our team rule is that nobody changes the live price list on the day
+    before a sale. The rule stops last-minute mistakes. Today the supplier
+    told us that the cost of the blue kettle is $24, not $14. At our sale
+    price of $22, we would lose $2 on every kettle, and the sale starts
+    tomorrow. I will change that one price, ask Ines to check it before it
+    goes live, and tell our lead why. The rule stays for every other change.
+    If the lead wants it handled another way, I will do it her way."
+  options:
+    - id: f-u6-012-a
+      text: "No flaw: the exception serves the rule's reason, is checked, and keeps the rule."
+      correct: true
+      why: The rule exists to stop mistakes, and this change corrects one. A colleague checks it, the lead is told, and the rule stays for everything else. Go back to Rules with no exceptions, and no rules at all
+    - id: f-u6-012-b
+      text: It breaks the team rule, so the speaker cannot also support the rule.
+      why: An exception that serves the reason for a rule does not cancel the rule. The change corrects a mistake, a colleague checks it, and the lead is told.
+    - id: f-u6-012-c
+      text: It uses one case as a reason to throw away the rule for good.
+      why: The speaker says that the rule stays for every other change.

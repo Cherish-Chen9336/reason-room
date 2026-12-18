@@ -257,3 +257,220 @@ describe('own_problem block', () => {
     expect(check((t) => (t.own_problem = { checklist: ['<b>x</b>'] }))).toMatch(/HTML tag/)
   })
 })
+
+describe('lesson kind: review', () => {
+  const reviewOf = (b: ContentBundle) => b.lessons.find((l) => l.id === 'u6-01')!
+  const check = (change: (b: ContentBundle) => void) => {
+    const b = copy()
+    change(b)
+    return validate(b).join('\n')
+  }
+
+  it('is set on the final review only, and the real content passes', () => {
+    expect(real.lessons.filter((l) => l.kind === 'review').map((l) => l.id)).toEqual(['u6-01'])
+    expect(real.lessons.find((l) => l.id === 'u6-01')!.quiz).toEqual([])
+    expect(validate(real, { registry: loadRegistry(root) })).toEqual([])
+  })
+
+  it('accepts an ordinary lesson with no kind', () => {
+    expect(real.lessons.filter((l) => l.kind === undefined).length).toBe(real.lessons.length - 1)
+  })
+
+  it('refuses any other kind', () => {
+    expect(check((b) => ((reviewOf(b) as unknown as { kind: string }).kind = 'exam'))).toMatch(/lesson u6-01: kind must be "review"/)
+    expect(check((b) => ((b.lessons[0] as unknown as { kind: string }).kind = 'Review'))).toMatch(/lesson u1-01: kind must be "review"/)
+    expect(check((b) => ((b.lessons[0] as unknown as { kind: null }).kind = null))).toMatch(/kind must be "review"/)
+  })
+
+  it('refuses a review with a quiz', () => {
+    expect(check((b) => reviewOf(b).quiz.push(structuredClone(b.lessons[0].quiz[0])))).toMatch(/u6-01: a review lesson has no quiz/)
+  })
+
+  it('refuses a review with no live flaw item', () => {
+    expect(check((b) => b.flaws.filter((f) => f.lesson === 'u6-01').forEach((f) => (f.retired = true)))).toMatch(/u6-01: a review lesson needs at least one live flaw item/)
+    expect(check((b) => b.flaws.forEach((f) => f.lesson === 'u6-01' && (f.lesson = 'u5-04')))).toMatch(/needs at least one live flaw item/)
+    // One live item is enough.
+    expect(check((b) => b.flaws.filter((f) => f.lesson === 'u6-01').slice(1).forEach((f) => (f.retired = true)))).toBe('')
+  })
+
+  it('refuses a review with no live writing task', () => {
+    expect(check((b) => reviewOf(b).writing.forEach((t) => (t.retired = true)))).toMatch(/u6-01: a review lesson needs at least one live writing task/)
+    expect(check((b) => (reviewOf(b).writing = []))).toMatch(/needs at least one live writing task/)
+    expect(check((b) => reviewOf(b).writing.slice(1).forEach((t) => (t.retired = true)))).toBe('')
+  })
+
+  it('does not ask a retired review for anything', () => {
+    const b = copy()
+    const r = reviewOf(b)
+    r.retired = true
+    b.units.forEach((u) => (u.lessons = u.lessons.filter((id) => id !== r.id)))
+    b.flaws.filter((f) => f.lesson === r.id).forEach((f) => (f.retired = true))
+    r.writing.forEach((t) => (t.retired = true))
+    expect(validate(b).join('\n')).toBe('')
+  })
+
+  it('asks for the same from an ordinary lesson turned into a review', () => {
+    // u1-01 has a quiz and no mixed items of its own: three rules break at once.
+    const text = check((b) => ((b.lessons[0] as unknown as { kind: string }).kind = 'review'))
+    expect(text).toMatch(/u1-01: a review lesson has no quiz/)
+  })
+})
+
+describe('the final review: its twelve mixed arguments', () => {
+  const items = real.flaws.filter((f) => f.lesson === 'u6-01')
+  const titles = real.lessons.map((l) => l.title)
+  const correct = (f: (typeof items)[number]) => f.options.find((o) => o.correct)!
+  const isSound = (f: (typeof items)[number]) => /^No flaw/.test(correct(f).text)
+
+  it('are twelve live items with IDs f-u6-001 to f-u6-012, three options each', () => {
+    expect(items.map((f) => f.id)).toEqual(Array.from({ length: 12 }, (_, i) => `f-u6-${String(i + 1).padStart(3, '0')}`))
+    expect(items.every((f) => !f.retired && f.version === 1 && f.options.length === 3)).toBe(true)
+  })
+
+  it('are seven flawed and five sound, in a mixed order', () => {
+    expect(items.filter(isSound)).toHaveLength(5)
+    expect(items.filter((f) => !isSound(f))).toHaveLength(7)
+    // No three in a row of one kind.
+    const kinds = items.map(isSound)
+    for (let i = 2; i < kinds.length; i++) expect(kinds[i] === kinds[i - 1] && kinds[i] === kinds[i - 2]).toBe(false)
+  })
+
+  it('use all four settings at least twice, and difficulty 2 or 3', () => {
+    for (const setting of ['work', 'interview', 'daily', 'news']) expect(items.filter((f) => f.setting === setting).length).toBeGreaterThanOrEqual(2)
+    expect(items.every((f) => f.difficulty === 2 || f.difficulty === 3)).toBe(true)
+  })
+
+  it('offer a "No flaw" option in every flawed item, and none as a wrong option in a sound one', () => {
+    for (const f of items) {
+      const noFlaw = f.options.filter((o) => /^No flaw: /.test(o.text))
+      expect(noFlaw, f.id).toHaveLength(1)
+      expect(noFlaw[0].correct === true, f.id).toBe(isSound(f))
+    }
+  })
+
+  it('end the right "why" with the title of the lesson to go back to', () => {
+    for (const f of items) {
+      const why = correct(f).why
+      const title = titles.find((t) => why.endsWith(` ${t}`))
+      expect(title, f.id).toBeTruthy()
+      expect(why, f.id).toMatch(/Go back to /)
+    }
+  })
+
+  it('do not make the right option the longest too often, and make it the shortest at least twice', () => {
+    let longest = 0
+    let shortest = 0
+    for (const f of items) {
+      const lens = f.options.map((o) => o.text.length)
+      const right = correct(f).text.length
+      expect(new Set(lens).size, `${f.id}: two options have the same length`).toBe(3)
+      if (right === Math.max(...lens)) longest++
+      if (right === Math.min(...lens)) shortest++
+    }
+    expect(longest).toBeLessThanOrEqual(5)
+    expect(shortest).toBeGreaterThanOrEqual(2)
+  })
+
+  it('keep "No flaw" about the same length whether it is right or wrong', () => {
+    const avg = (xs: number[]) => xs.reduce((a, b) => a + b, 0) / xs.length
+    const noFlaw = items.map((f) => ({ right: isSound(f), len: f.options.find((o) => /^No flaw/.test(o.text))!.text.length }))
+    const diff = Math.abs(avg(noFlaw.filter((n) => n.right).map((n) => n.len)) - avg(noFlaw.filter((n) => !n.right).map((n) => n.len)))
+    expect(diff).toBeLessThanOrEqual(12)
+  })
+
+  it('put the right option in each place a, b and c three to five times, never three in a row in the same place', () => {
+    const places = items.map((f) => f.options.findIndex((o) => o.correct))
+    for (const p of [0, 1, 2]) {
+      const n = places.filter((x) => x === p).length
+      expect(n).toBeGreaterThanOrEqual(3)
+      expect(n).toBeLessThanOrEqual(5)
+    }
+    for (let i = 2; i < places.length; i++) expect(places[i] === places[i - 1] && places[i] === places[i - 2]).toBe(false)
+  })
+
+  it('every option explains itself, and the item IDs of the options follow their order', () => {
+    for (const f of items) {
+      expect(f.options.map((o) => o.id)).toEqual(['a', 'b', 'c'].map((l) => `${f.id}-${l}`))
+      expect(f.options.every((o) => o.why.trim().length > 20)).toBe(true)
+    }
+  })
+
+  it('do not use the names of the error types in the lesson text', () => {
+    const body = real.lessons.find((l) => l.id === 'u6-01')!.body.toLowerCase()
+    for (const term of ['straw man', 'hasty', 'false dilemma', 'order trap', 'generalization', 'oversimpl', 'double standard', 'non sequitur', 'false analogy']) {
+      expect(body).not.toContain(term)
+    }
+  })
+})
+
+describe('the final review: its two writing tasks', () => {
+  const tasks = real.lessons.find((l) => l.id === 'u6-01')!.writing
+  const words = (t: string) => t.trim().split(/\s+/).length
+
+  it('are u6-01-w1 and u6-01-w2, each with a model answer, a checklist and hints', () => {
+    expect(tasks.map((t) => t.id)).toEqual(['u6-01-w1', 'u6-01-w2'])
+    for (const t of tasks) {
+      expect(t.version).toBe(1)
+      expect(t.checklist.length).toBeGreaterThanOrEqual(6)
+      expect(t.hints!.length).toBeGreaterThanOrEqual(5)
+    }
+  })
+
+  it('have model answers of about the asked length', () => {
+    expect(words(tasks[0].model_answer)).toBeGreaterThanOrEqual(150)
+    expect(words(tasks[0].model_answer)).toBeLessThanOrEqual(200)
+    expect(words(tasks[1].model_answer)).toBeGreaterThanOrEqual(200)
+    expect(words(tasks[1].model_answer)).toBeLessThanOrEqual(250)
+  })
+
+  it('only u6-01-w2 has an own-problem block, and it holds no names, numbers or facts from its case', () => {
+    expect(tasks[0].own_problem).toBeUndefined()
+    const block = tasks[1].own_problem!
+    expect(block.checklist.length).toBeGreaterThan(0)
+    const text = JSON.stringify(block)
+    expect(text).not.toMatch(/\d/)
+    expect(text).not.toMatch(/ashby|dog|lead\b|park|vet\b|keeper|poll|complaint|walkers|pond|council|child|saturday/i)
+  })
+
+  it('take their numbers from the task text, so changing one fact breaks the test', () => {
+    const nums = (text: string, re: RegExp) => {
+      const m = re.exec(text.replace(/\s+/g, ' '))
+      expect(m, String(re)).not.toBeNull()
+      return m!.slice(1).map(Number)
+    }
+    const avg = (xs: number[]) => xs.reduce((a, b) => a + b, 0) / xs.length
+    // u6-01-w1: the counts are in the task; the model quotes their averages and the share.
+    const served = nums(tasks[0].task, /pantry served (\d+), (\d+), (\d+) and (\d+) people/)
+    const left = nums(tasks[0].task, /before they were served: (\d+), (\d+), (\d+) and (\d+)\./)
+    expect(nums(tasks[0].task, /Four volunteers can work evenings, and one of them is away for (\d+) of the (\d+) weeks/)).toEqual([3, 8])
+    expect(nums(tasks[0].task, /Would you come on a Thursday evening\?" (\d+) of the (\d+) people who answered said yes/)).toEqual([46, 60])
+    expect(nums(tasks[0].task, /needs (\d+) volunteers/)).toEqual([3])
+    const m1 = tasks[0].model_answer.replace(/\s+/g, ' ')
+    expect(m1).toContain(`an average of ${avg(left)} people joined`)
+    expect(m1).toContain(`next to ${avg(served)} who were served`)
+    expect(m1).toContain(`about 1 in ${Math.round((avg(served) + avg(left)) / avg(left))} of those who came`)
+    expect(avg(left) / (avg(served) + avg(left))).toBeCloseTo(1 / 9, 10)
+    expect(m1).toContain('46 yes answers out of 60')
+    expect(m1).toContain('for 3 of the 8 weeks only 3 volunteers are free')
+    // u6-01-w2: the counts are in the task; the model quotes them.
+    const [dogs, off] = nums(tasks[1].task, /I counted (\d+) dogs in the park\. (\d+) were off the lead/)
+    const [all, offLead, onLead] = nums(tasks[1].task, /lists (\d+) complaints about dogs: (\d+) about dogs off the lead and (\d+) about dogs on the lead/)
+    expect([dogs, off, all, offLead, onLead]).toEqual([40, 31, 9, 6, 3])
+    expect(offLead + onLead).toBe(all)
+    expect(nums(tasks[1].task, /last (\d+) months/)).toEqual([12])
+    const m2 = tasks[1].model_answer.replace(/\s+/g, ' ')
+    expect(m2).toContain(`${off} of the ${dogs} dogs`)
+    expect(m2).toContain('Six of the nine complaints in 12 months')
+    expect(m2).toMatch(/one morning/)
+    expect(m2).toMatch(/cannot be compared as if they matched/)
+  })
+
+  it('give the model of u6-01-w2 a clear view on the issue, a level, and what moves it each way', () => {
+    const m = tasks[1].model_answer.replace(/\s+/g, ' ')
+    expect(m).toMatch(/whether the park should change its rule or keep it/)
+    expect(m).toMatch(/My level is not enough yet/)
+    expect(m).toMatch(/lean toward keeping the rule/)
+    expect(m).toMatch(/lean toward changing it/)
+    expect(tasks[1].task.replace(/\s+/g, ' ')).toMatch(/park rule today is that dogs must stay on the lead/)
+  })
+})

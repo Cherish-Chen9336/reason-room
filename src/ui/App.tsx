@@ -13,8 +13,9 @@ import { earlierAnswerTimes, earlierWritings, EARLIER_NOTE } from '../progress/e
 import { indexItems, latestCurrent, latestWriting, MAX_WRITING_CHARS, recordAnswer, type Progress, type SavedWriting } from '../progress/model.ts'
 import { dueNow, nextDueDay, reviewStates } from '../progress/review.ts'
 import { toProgress, type NewRecords, type ProgressStore } from '../progress/store.ts'
+import { firstTry, firstTryLine } from './first-try.ts'
 import { progressReducer, startState } from './progress-state.ts'
-import { flawsFor, lessonSections, pages, type Page, type Section } from './toc.ts'
+import { flawsFor, lessonSections, pages, REVIEW_LABELS, type Page, type Section } from './toc.ts'
 
 /** An extra screen after the lessons. The page only draws it; what it does is none of the page's business. */
 export interface ExtraScreen {
@@ -79,15 +80,25 @@ export function App({ bundle, store, extras = {} }: { bundle: ContentBundle; sto
   }, [])
 
   useEffect(() => {
+    // A load that finishes after its store was replaced (or the page closed) is ignored. A later load
+    // of the current store is merged into what the page already shows, never put in its place, so an
+    // answer given while it was slow is not lost. A late failure does not replace a page that is ready.
+    let current = true
     store.load().then(
       (r) => {
+        if (!current) return
         dispatch({ type: 'load', progress: r.progress })
         setUnreadable(r.rejected)
         if (r.problem) setSaveProblem(r.problem)
         setStatus({ kind: 'ready' })
       },
-      (e: Error) => setStatus({ kind: 'error', message: e.message }),
+      (e: Error) => {
+        if (current) setStatus((s) => (s.kind === 'ready' ? s : { kind: 'error', message: e.message }))
+      },
     )
+    return () => {
+      current = false
+    }
   }, [store])
 
   // After a screen change has been drawn, bring the chosen lesson or section
@@ -200,7 +211,7 @@ export function App({ bundle, store, extras = {} }: { bundle: ContentBundle; sto
       {/* Every lesson stays mounted and only the current one is shown, so a
           half-written answer or open feedback survives moving around. */}
       {lessons.map((lesson) => (
-        <LessonView key={lesson.id} lesson={lesson} sections={sectionsOf.get(lesson.id)!} shown={current?.id === lesson.id} latest={latest} flaws={bundle.flaws} earlierQuestions={earlierQuestions} earlierTasks={earlierTasks} progress={progress} onAnswer={answer} onWriting={saveWriting} release={bundle.content_release} extras={extras} />
+        <LessonView key={lesson.id} lesson={lesson} sections={sectionsOf.get(lesson.id)!} shown={current?.id === lesson.id} latest={latest} flaws={bundle.flaws} earlierQuestions={earlierQuestions} earlierTasks={earlierTasks} progress={progress} items={items} onAnswer={answer} onWriting={saveWriting} release={bundle.content_release} extras={extras} />
       ))}
       <article id={REVIEW_ID} tabIndex={-1} hidden={current?.id !== REVIEW_ID}>
         <h2>Daily review</h2>
@@ -335,12 +346,18 @@ function LessonView(props: {
   progress: Progress
   earlierQuestions: Map<string, string>
   earlierTasks: Map<string, SavedWriting>
+  items: Map<string, Answerable>
   onAnswer: (item: Answerable, optionId: string) => void
   onWriting: (w: SavedWriting) => Promise<void>
   release: string
   extras: Extras
 }) {
   const { lesson } = props
+  const isReview = lesson.kind === 'review'
+  const liveTasks = lesson.writing.filter((t) => !t.retired)
+  const mixed = flawsFor(lesson, props.flaws)
+  // The final review only: how many mixed arguments were right on the first try, once all have a current answer.
+  const first = isReview ? firstTry(props.progress, props.items, mixed.map((f) => f.id)) : undefined
   return (
     <article id={lesson.id} tabIndex={-1} hidden={!props.shown}>
       <h2>{lesson.title}</h2>
@@ -369,15 +386,16 @@ function LessonView(props: {
             </>
           )}
           {s.kind === 'writing' &&
-            lesson.writing.filter((t) => !t.retired).map((t) => (
-              <Writing key={t.id} task={t} saved={latestWriting(props.progress, t)} earlier={props.earlierTasks.get(t.id)} onSave={props.onWriting} release={props.release} aiFeedback={props.extras.aiFeedback} aiFeedbackOwn={props.extras.aiFeedbackOwn} />
+            liveTasks.map((t, i) => (
+              <Writing key={t.id} heading={isReview && liveTasks.length > 1 ? `Writing task ${i + 1} of ${liveTasks.length}` : undefined} task={t} saved={latestWriting(props.progress, t)} earlier={props.earlierTasks.get(t.id)} onSave={props.onWriting} release={props.release} aiFeedback={props.extras.aiFeedback} aiFeedbackOwn={props.extras.aiFeedbackOwn} />
             ))}
           {s.kind === 'flaws' && (
             <>
-              <h2>Spot the flaw</h2>
-              {flawsFor(lesson, props.flaws).map((f) => (
+              <h2>{isReview ? REVIEW_LABELS.flaws : 'Spot the flaw'}</h2>
+              {mixed.map((f) => (
                 <Choice key={f.id} item={f} prompt={f.argument} chosen={props.latest.get(f.id)?.chose} earlierAt={props.earlierQuestions.get(f.id)} seed={f.id} onAnswer={props.onAnswer} />
               ))}
+              {first && <p className="note first-try" role="status">{firstTryLine(first)}</p>}
             </>
           )}
         </div>
@@ -390,7 +408,7 @@ function LessonView(props: {
 /** The same text and the same ticks count as the same answer. */
 const answerKey = (text: string, ticked: number[]) => JSON.stringify([text, [...ticked].sort((a, b) => a - b)])
 
-export function Writing({ task, saved, earlier, onSave, release, aiFeedback, aiFeedbackOwn }: { task: WritingTask; saved?: SavedWriting; earlier?: SavedWriting; onSave: (w: SavedWriting) => Promise<void>; release: string; aiFeedback?: Extras['aiFeedback']; aiFeedbackOwn?: Extras['aiFeedbackOwn'] }) {
+export function Writing({ task, saved, earlier, onSave, release, aiFeedback, aiFeedbackOwn, heading = 'Writing task' }: { heading?: string; task: WritingTask; saved?: SavedWriting; earlier?: SavedWriting; onSave: (w: SavedWriting) => Promise<void>; release: string; aiFeedback?: Extras['aiFeedback']; aiFeedbackOwn?: Extras['aiFeedbackOwn'] }) {
   // A saved answer is shown again after a reload, with its ticks and the model answer.
   const [text, setText] = useState(saved?.text ?? '')
   const [shown, setShown] = useState(saved !== undefined)
@@ -413,7 +431,7 @@ export function Writing({ task, saved, earlier, onSave, release, aiFeedback, aiF
   if (own.active) {
     return (
       <section className="writing">
-        <h2>Writing task</h2>
+        <h2>{heading}</h2>
         <OwnSwitch own={own} />
         <OwnProblemView task={task} own={own} />
       </section>
@@ -421,7 +439,7 @@ export function Writing({ task, saved, earlier, onSave, release, aiFeedback, aiF
   }
   return (
     <section className="writing">
-      <h2>Writing task</h2>
+      <h2>{heading}</h2>
       {own.available && <OwnSwitch own={own} />}
       <Markdown skipHtml>{task.task}</Markdown>
       {earlier && !saved && (
