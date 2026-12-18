@@ -6,14 +6,14 @@ quiz:
     prompt: 'Rosa says: "Our delivery times got slower this month." Her boss says: "Rosa has a bad attitude, so ignore her." What is the weakness?'
     options:
       - id: u2-09-q1-a
-        text: It attacks the person instead of the claim about delivery times.
+        text: It attacks Rosa as a person instead of the claim about delivery times.
         correct: true
         why: Rosa's attitude does not show whether the delivery times got slower. The boss should check the times.
       - id: u2-09-q1-b
         text: It is a straw man, because the boss changed what Rosa said.
         why: The boss did not restate her claim in a weaker form. The boss went after Rosa herself.
       - id: u2-09-q1-c
-        text: No weakness, because a bad attitude is a good reason to ignore someone.
+        text: "No weakness: a bad attitude is a good enough reason to ignore her."
         why: A claim is true or false whatever the speaker's attitude. The facts can be checked.
   - id: u2-09-q2
     version: 1
@@ -21,14 +21,14 @@ quiz:
     prompt: 'Jo says: "Rush hour is shorter on Fridays." Ali asks: "How do you know?" Jo says: "Prove that it is not." What is the weakness?'
     options:
       - id: u2-09-q2-a
-        text: Jo shifts the burden of proof. Jo made the claim and still owes a reason.
+        text: Jo shifts the burden of proof, because Jo made the claim and owes a reason.
         correct: true
         why: Whoever makes a claim must support it when asked. Jo asked Ali to disprove it instead. This does not show the claim is false.
       - id: u2-09-q2-b
-        text: Ali should have proved the claim false before asking.
+        text: Ali should have proved the claim false before asking Jo.
         why: Ali only asked for a reason. The duty to support the claim stays with Jo.
       - id: u2-09-q2-c
-        text: There is no weakness, because nobody can prove what they did not see.
+        text: There is no weakness, because no one can prove what they did not see happen.
         why: Jo could give a reason, such as traffic counts or personal trips. Without any reason the claim is only a guess.
   - id: u2-09-q3
     version: 1
@@ -36,14 +36,14 @@ quiz:
     prompt: 'Tia says: "I would like us to start meetings ten minutes later." Omar answers: "So you think we should let people be late all the time." What is the best reply?'
     options:
       - id: u2-09-q3-a
-        text: Say what you actually said, give your reason for the new time, and ask Omar to answer that.
+        text: Restate what you actually said and ask Omar to answer that.
         correct: true
         why: Omar replaced Tia's idea with a weaker one that she did not say. The fix is to restate the real claim and bring the talk back to it.
       - id: u2-09-q3-b
-        text: Agree with Omar to keep the peace.
+        text: Agree with Omar, since it keeps the peace and avoids a fight at the meeting.
         why: Tia would then accept a view she does not hold.
       - id: u2-09-q3-c
-        text: Say Omar is always rude.
+        text: Say that Omar is rude, and ask the others not to listen to him.
         why: This is a personal attack. It does not deal with what Omar did to her claim.
 writing:
   - id: u2-09-w1

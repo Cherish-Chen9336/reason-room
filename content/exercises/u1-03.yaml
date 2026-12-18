@@ -6,14 +6,14 @@ quiz:
     prompt: A coworker says, "Most users find the new login page confusing. That's true for me." You want to decide whether to redesign the page. What is the best first step?
     options:
       - id: u1-03-q1-a
-        text: Ask what could be checked, such as how many users stop at that page, because "most users" is a claim about the world.
+        text: Ask what could be checked, since this is a claim about users.
         correct: true
         why: The coworker's own difficulty may be a fair report. But "most users" goes beyond one person. Other people can test it, for example with counts or a short trial, so ask for that check.
       - id: u1-03-q1-b
-        text: Accept it, because everyone has their own truth.
+        text: Accept it, because everyone sees the page in their own way and has their own truth.
         why: Whether most users are confused is true or false for everyone. Calling it personal avoids the check.
       - id: u1-03-q1-c
-        text: Tell the coworker they did not really find it confusing.
+        text: Tell the coworker that they did not really find the page confusing at all.
         why: The coworker can report their own difficulty honestly. The problem is the step from one person to "most users", not the feeling.
   - id: u1-03-q2
     version: 1
@@ -21,14 +21,14 @@ quiz:
     prompt: A neighbor says, "A car alarm went off for an hour last night." You ask what they saw and heard. They say they woke up at some point, heard a noise, and went back to sleep. Which part is most likely an added detail?
     options:
       - id: u1-03-q2-a
-        text: The length of one hour.
+        text: That the noise lasted a whole hour, from start to finish.
         correct: true
         why: The neighbor was half asleep. Their account does not give a way to know how long the noise lasted, so the hour was probably filled in later.
       - id: u1-03-q2-b
-        text: That they woke up in the night.
+        text: That they woke up at some point in the night.
         why: This is something they report directly from their own experience.
       - id: u1-03-q2-c
-        text: That they heard a noise.
+        text: That they heard a noise at that time.
         why: This is also reported directly. It may be a fair account of what they heard.
   - id: u1-03-q3
     version: 1
@@ -36,14 +36,14 @@ quiz:
     prompt: A manager says, "I told Sam the deadline was Friday. I remember it clearly." Sam says it was Monday. What is the best way to treat both memories?
     options:
       - id: u1-03-q3-a
-        text: Look for something outside both memories, such as an email, a chat message, or the meeting notes.
+        text: Look for an email or notes, since those can show what was said.
         correct: true
         why: Memory can fill gaps and change over time without us noticing. A record that both sides can read is a check someone else can repeat.
       - id: u1-03-q3-b
-        text: Believe the manager, because feeling sure shows the memory is correct.
+        text: Believe the manager. Feeling sure shows that the memory is correct.
         why: The strength of the feeling is not a test. People can feel sure about a memory that has changed.
       - id: u1-03-q3-c
-        text: Decide that both are right, because each person has their own truth.
+        text: Decide both are right, since each has their own truth.
         why: The deadline was set once. Either it was Friday or it was Monday, and a record can show which.
 writing:
   - id: u1-03-w1

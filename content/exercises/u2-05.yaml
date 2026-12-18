@@ -10,8 +10,8 @@ quiz:
         correct: true
         why: The claim rests only on the system being new. Asking what it fixes and what it costs turns the question to the details of this change.
       - id: u2-05-q1-b
-        text: How new is it?
-        why: Being newer does not show that it is better. That is the weak point in the claim.
+        text: How new is the system, and how soon can the shop switch to it?
+        why: Asking how new it is does not show that it is better. Being new is the weak point in the claim.
       - id: u2-05-q1-c
         text: Why does the owner like new things so much?
         why: This is about the person. The better question is about the change.
@@ -21,14 +21,14 @@ quiz:
     prompt: 'A neighbor says: "Do not change the bus route. We have had it for thirty years." What kind of reason is this?'
     options:
       - id: u2-05-q2-a
-        text: A reason from habit. It does not say whether the new route would be better or worse.
+        text: A reason from habit, not from the details of the new route.
         correct: true
         why: Age alone does not show that a route is good. A fair reason would say what the old route does well or what the new route would lose.
       - id: u2-05-q2-b
-        text: A strong reason, because anything old has been proven.
+        text: A strong reason, because thirty years of use proves the route works well.
         why: Long use is not proof of quality. The route may have worked badly all that time.
       - id: u2-05-q2-c
-        text: A strong reason, because most people dislike change.
+        text: A strong reason, because most people dislike change in their daily travel.
         why: Many people disliking change does not tell us about this change. It is also a crowd reason, not a check of the details.
   - id: u2-05-q3
     version: 1
@@ -36,14 +36,14 @@ quiz:
     prompt: 'A club tests a new sign-up form for a month. It is slower and gives more mistakes, so the club keeps the old form. Is this a bias against change?'
     options:
       - id: u2-05-q3-a
-        text: No. The club decided after checking the details of this change.
+        text: No, because the club decided after checking the details of the change.
         correct: true
         why: Bias means deciding from habit or feeling. The club tested the form, looked at the results, and judged by them. A fair check can end in "keep the old way".
       - id: u2-05-q3-b
-        text: Yes, because refusing a change always shows the bias.
+        text: Yes, because rejecting a change shows bias against it.
         why: Refusing a change is fine when the evidence supports it. The error is refusing without looking.
       - id: u2-05-q3-c
-        text: Yes, because they should accept new things to be fair.
+        text: Yes, because a club should accept new things to be fair.
         why: Fairness means following the evidence. It does not mean accepting every new thing.
 writing:
   - id: u2-05-w1

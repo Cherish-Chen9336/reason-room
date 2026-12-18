@@ -474,3 +474,141 @@ describe('the final review: its two writing tasks', () => {
     expect(tasks[1].task.replace(/\s+/g, ' ')).toMatch(/park rule today is that dogs must stay on the lead/)
   })
 })
+
+// ---------------------------------------------------------------------------
+// Option wording (step T45): in the older units the right option must not stand
+// out by length or by other wording. Batch A finished Units 1 and 2. Batch B
+// adds its units by adding one entry to `reworded` below, with the "before"
+// numbers measured on the starting commit of that batch.
+describe('option wording in the reworded units: no clue for the right answer', () => {
+  type Opt = { text: string; why: string; correct?: boolean }
+  type Item = { id: string; lesson: string; kind: 'quiz' | 'flaw'; options: Opt[] }
+  const reworded: {
+    units: number[]
+    // Share of wrong options with an absolute word, measured before the change (34 of 170).
+    absoluteWrongBefore: number
+    gapBefore: Record<string, number>
+    // Mean length gap of "No flaw" options, right minus wrong, before the change.
+    noFlawGapBefore: number
+  }[] = [
+    {
+      units: [1, 2],
+      absoluteWrongBefore: 0.2,
+      // Gap before the change, in points, between the share of right and the share of wrong options with
+      // each clue (measured on the starting commit of the batch, size only).
+      gapBefore: {
+        multi: 18.24,
+        example: 11.76,
+        contrast: 1.76,
+        reason: 21.18,
+        absolute: 3.53,
+        hedge: 2.35,
+        commaAs: 0,
+        commaAnd: 19.41,
+        without: 0.59,
+        anyWord: 1.18,
+        givenThat: 0,
+        just: 0.59,
+      },
+      noFlawGapBefore: 29.5,
+    },
+  ]
+  const unitOf = (lesson: string) => Number(lesson.slice(1, lesson.indexOf('-')))
+  const itemsOf = (units: number[]): Item[] => [
+    ...real.lessons
+      .filter((l) => units.includes(unitOf(l.id)))
+      .flatMap((l) => l.quiz.filter((q) => !q.retired).map((q) => ({ id: q.id, lesson: l.id, kind: 'quiz' as const, options: q.options }))),
+    ...real.flaws.filter((f) => !f.retired && units.includes(unitOf(f.lesson))).map((f) => ({ id: f.id, lesson: f.lesson, kind: 'flaw' as const, options: f.options })),
+  ]
+  const right = (i: Item) => i.options.find((o) => o.correct)!
+  const rank = (i: Item) => {
+    const len = i.options.map((o) => o.text.length)
+    const r = right(i).text.length
+    return r === Math.max(...len) ? 'longest' : r === Math.min(...len) ? 'shortest' : 'middle'
+  }
+  const features: Record<string, (s: string) => boolean> = {
+    multi: (s) => (s.match(/[.!?](\s|$)/g) ?? []).length > 1,
+    example: (s) => /\b(for example|such as|e\.g\.)/i.test(s),
+    contrast: (s) => /\b(but|rather|instead|although|yet)\b/i.test(s),
+    reason: (s) => /\b(because|since|so)\b/i.test(s),
+    absolute: (s) => /\b(always|never|all|every|everyone|nobody|only|completely)\b/i.test(s),
+    hedge: (s) => /\b(may|might|probably|likely|usually|by itself|not always)\b/i.test(s),
+    commaAs: (s) => /, as\b/i.test(s),
+    commaAnd: (s) => /, and\b/i.test(s),
+    without: (s) => /\bwithout\b/i.test(s),
+    anyWord: (s) => /\b(any|anything|whatever)\b/i.test(s),
+    givenThat: (s) => /\bgiven that\b/i.test(s),
+    just: (s) => /\bjust\b/i.test(s),
+  }
+  const share = (opts: Opt[], f: (s: string) => boolean) => (100 * opts.filter((o) => f(o.text)).length) / opts.length
+
+  for (const batch of reworded) {
+    const label = `units ${batch.units.join(', ')}`
+    const all = itemsOf(batch.units)
+
+    it(`${label}: every unit has live items of both kinds, three options each`, () => {
+      expect(all.length).toBeGreaterThan(0)
+      for (const u of batch.units) for (const kind of ['quiz', 'flaw']) expect(all.filter((i) => unitOf(i.lesson) === u && i.kind === kind).length, `u${u} ${kind}`).toBeGreaterThan(0)
+      expect(all.every((i) => i.options.length === 3)).toBe(true)
+    })
+
+    it(`${label}: the right option is the longest, middle and shortest about equally often, per unit and kind`, () => {
+      for (const u of batch.units)
+        for (const kind of ['quiz', 'flaw'] as const) {
+          const group = all.filter((i) => unitOf(i.lesson) === u && i.kind === kind)
+          const n = group.length
+          for (const r of ['longest', 'middle', 'shortest']) {
+            const count = group.filter((i) => rank(i) === r).length
+            expect(count, `u${u} ${kind}: right option ${r} ${count} of ${n}`).toBeGreaterThanOrEqual(Math.floor(n / 3) - 1)
+            expect(count, `u${u} ${kind}: right option ${r} ${count} of ${n}`).toBeLessThanOrEqual(Math.ceil(n / 3) + 1)
+          }
+          expect(group.filter((i) => rank(i) === 'longest').length / n, `u${u} ${kind} longest share`).toBeLessThanOrEqual(0.4)
+          expect(group.filter((i) => rank(i) === 'shortest').length / n, `u${u} ${kind} shortest share`).toBeGreaterThanOrEqual(0.25)
+        }
+    })
+
+    it(`${label}: no two options in one item have the same length`, () => {
+      for (const i of all) expect(new Set(i.options.map((o) => o.text.length)).size, `${i.id}: two options have the same length`).toBe(3)
+    })
+
+    it(`${label}: in a lesson with three or more items, the right option is not the longest in all of them`, () => {
+      const lessons = [...new Set(all.map((i) => i.lesson))]
+      for (const l of lessons) {
+        const group = all.filter((i) => i.lesson === l)
+        if (group.length >= 3) expect(group.every((i) => rank(i) === 'longest'), `${l}: right option longest in every item`).toBe(false)
+        for (const kind of ['quiz', 'flaw'] as const) {
+          const same = group.filter((i) => i.kind === kind)
+          if (same.length >= 3) expect(same.every((i) => rank(i) === 'longest'), `${l} ${kind}: right option longest in every item`).toBe(false)
+        }
+      }
+    })
+
+    it(`${label}: every option has a "why" of more than 20 characters`, () => {
+      for (const i of all) for (const o of i.options) expect(o.why.trim().length, `${i.id}: why too short`).toBeGreaterThan(20)
+    })
+
+    it(`${label}: wrong options use absolute words no more often than before the change`, () => {
+      const wrong = all.flatMap((i) => i.options.filter((o) => !o.correct))
+      expect(wrong.filter((o) => features.absolute(o.text)).length / wrong.length).toBeLessThanOrEqual(batch.absoluteWrongBefore)
+    })
+
+    it(`${label}: no wording clue separates right options from wrong ones by more than 10 points, or by more than before`, () => {
+      const rightOpts = all.map(right)
+      const wrongOpts = all.flatMap((i) => i.options.filter((o) => !o.correct))
+      for (const [name, f] of Object.entries(features)) {
+        const gap = Math.abs(share(rightOpts, f) - share(wrongOpts, f))
+        // At most 10 points, and no larger than before when it was smaller before (0.01 for rounding).
+        expect(gap, `${name}: gap ${gap.toFixed(2)} points, before ${batch.gapBefore[name]}`).toBeLessThanOrEqual(Math.min(10, batch.gapBefore[name]) + 0.01)
+      }
+    })
+
+    it(`${label}: "No flaw" is about as long when it is right as when it is wrong`, () => {
+      const avg = (xs: number[]) => xs.reduce((a, b) => a + b, 0) / xs.length
+      const noFlaw = all.filter((i) => i.kind === 'flaw').map((i) => i.options.find((o) => /^No flaw/.test(o.text))!)
+      expect(noFlaw.length).toBe(all.filter((i) => i.kind === 'flaw').length)
+      const gap = avg(noFlaw.filter((o) => o.correct).map((o) => o.text.length)) - avg(noFlaw.filter((o) => !o.correct).map((o) => o.text.length))
+      expect(Math.abs(gap)).toBeLessThanOrEqual(15)
+      expect(Math.abs(gap)).toBeLessThan(batch.noFlawGapBefore)
+    })
+  }
+})

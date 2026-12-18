@@ -6,14 +6,14 @@ quiz:
     prompt: 'Ana visits one market stall and finds the fruit is rotten. She says: "The whole market sells rotten fruit." What is the fairest claim her evidence supports?'
     options:
       - id: u2-07-q1-a
-        text: One stall I visited had rotten fruit.
+        text: One stall had rotten fruit.
         correct: true
         why: She saw one stall. A claim should be no bigger than the cases behind it.
       - id: u2-07-q1-b
         text: Most stalls in this market sell rotten fruit.
         why: One stall is not enough to say most. The claim is still too broad.
       - id: u2-07-q1-c
-        text: Fruit in markets is never fresh.
+        text: Fruit in markets everywhere is rotten.
         why: This is even broader. One stall cannot support a claim about all markets.
   - id: u2-07-q2
     version: 1
@@ -21,14 +21,14 @@ quiz:
     prompt: 'A club leader says: "Attendance fell only because we moved to a new room." What is the best reply?'
     options:
       - id: u2-07-q2-a
-        text: Ask what other causes there could be, such as the season or other events, and how much each one matters.
+        text: Ask what other causes there could be, and how much each one matters.
         correct: true
         why: A fall in attendance may have several causes. The leader names one, so this reply tests whether there are others.
       - id: u2-07-q2-b
-        text: Agree, because the leader knows the club best.
+        text: Agree, because the leader knows the club and the room best.
         why: Knowing the club well does not show that there is only one cause.
       - id: u2-07-q2-c
-        text: Blame the leader for the fall.
+        text: Blame the leader for the fall in attendance.
         why: This is another one-cause claim, and it has no evidence either.
   - id: u2-07-q3
     version: 1
@@ -36,14 +36,14 @@ quiz:
     prompt: 'Kai starts using a new pen on Monday. His exam grade rises on Tuesday. He says the pen raised the grade. What is wrong with this?'
     options:
       - id: u2-07-q3-a
-        text: The pen came first, but order does not prove cause. Other causes, such as more study, are possible.
+        text: Coming first does not prove that the pen caused the rise.
         correct: true
         why: Coming first is not enough. The grade may have risen by coincidence or for a different reason. This does not prove that the pen did nothing, only that the claim needs more evidence.
       - id: u2-07-q3-b
-        text: Nothing is wrong, because the pen came before the grade.
+        text: Nothing is wrong, because the pen came before the grade rose.
         why: Time order alone cannot show a cause. Many events come before others without causing them.
       - id: u2-07-q3-c
-        text: Nothing is wrong, because the grade went up.
+        text: Nothing is wrong, because the grade went up afterward.
         why: A rise in the grade does not show what caused it.
 writing:
   - id: u2-07-w1

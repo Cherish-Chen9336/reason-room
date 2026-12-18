@@ -6,14 +6,14 @@ quiz:
     prompt: You feel very sure that your view is "obviously right". What does that feeling show?
     options:
       - id: u1-01-q1-a
-        text: Not much by itself. It may only show what you are used to.
+        text: Not much, because it may only come from what you are used to.
         correct: true
         why: A strong feeling can come from your culture or habits. It is a reason to check, not proof.
       - id: u1-01-q1-b
-        text: That the view is probably correct.
+        text: That the view is probably correct. Most people who feel this way are right.
         why: People from other places or times feel just as sure about opposite views. Being sure doesn't make a view true.
       - id: u1-01-q1-c
-        text: That you thought about it carefully.
+        text: That you have thought about it carefully and looked at other views.
         why: Many views feel certain because we never questioned them, not because we did.
   - id: u1-01-q2
     version: 1
@@ -21,11 +21,11 @@ quiz:
     prompt: 'Your team often says, "Users never read anything." What is the best first step before you repeat it?'
     options:
       - id: u1-01-q2-a
-        text: Ask whether anyone has checked it, for example with data on what users click or read.
+        text: Ask whether anyone has checked it, since no one seems to have.
         correct: true
         why: A sentence heard many times can feel like a fact. Asking for a check shows whether it is one.
       - id: u1-01-q2-b
-        text: Accept it, because the whole team agrees.
+        text: Accept it, because the whole team agrees and has worked with users for years.
         why: Many people repeating something is not the same as many people checking it.
       - id: u1-01-q2-c
         text: Reject it, because team sayings are always wrong.
@@ -40,7 +40,7 @@ quiz:
         correct: true
         why: If wanting the job removes all nerves, then anyone who feels nervous must not want it. That second idea is false, and it comes with the first.
       - id: u1-01-q3-b
-        text: That interviews are easy for everyone.
+        text: That interviews are easy for people who prepare well.
         why: The sentence doesn't say this. It links nerves to how much you want the job.
       - id: u1-01-q3-c
         text: It carries no hidden idea. It only gives advice.

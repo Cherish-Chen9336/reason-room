@@ -751,3 +751,93 @@ Known limits:
   ("Your reader, their question, and your facts"), which fits that task less well.
 - The clarity read (check 4 in `docs/reviews/u6-01.md`) is the owner's and is still
   pending.
+
+## 2026-12-18: Reword the answer options of Units 1 to 5 so length does not give the answer (batch A: Units 1 and 2)
+
+**Why.** In the quiz and Spot the flaw items of Units 1 to 5, the right option was
+the longest in 151 of 171 items. A learner could score by picking the longest
+option. The owner approved rewording the options in the older lessons as its own step.
+This entry covers batch A (Units 1 and 2); batch B (Units 3, 4 and 5) adds its own
+numbers under "Batch B".
+
+**What changes, and what does not.** Only the `text` of options in live quiz and
+flaw items, and the `why` of 12 options whose text now needs a new explanation.
+Prompts, arguments, option IDs, which option is right, versions, difficulty,
+settings, retired items, lessons, writing tasks, Unit 6 and the ID registry stay
+the same. The right answers and what each item teaches are unchanged, so versions stay the
+same (see `docs/content-format.md`) and saved answers stay current. Nine wrong
+options in flaw items got a different wrong diagnosis with a new explanation:
+seven that were personal-attack diagnoses, and one each in `f-u1-014` and
+`f-u2-011`. A one-off script
+compared every content file at commit `8eaaf14` with the working tree, with only
+option text and why of Unit 1 to 5 quiz and flaw items blanked, and found them
+identical. Structure cannot prove meaning: each changed item was read again by
+hand, and a Codex review of the new wording led to further fixes (for example,
+restoring "equally honest and informed" in the fair-comparison question).
+
+**Rules for the rewrite.**
+- Right options are shorter (extra clauses and examples are dropped). Wrong options
+  are fuller, with the reason a hurried reader would give. The linking words vary;
+  not every wrong option says "because".
+- Per unit and kind, the right option is the longest, the middle and the shortest
+  about equally often. No two options of one item have the same length. In a
+  lesson with three or more items, the right option is not the longest in all of
+  them.
+- No new clue: the right and wrong options have a similar share of "more than one
+  sentence", example words, contrast words, reason words, absolute words, hedge
+  words, ", as", ", and", "without", "any / anything / whatever", "given that" and
+  "just". Each gap is at
+  most 10 points, and no larger than before the change where it was smaller
+  before. "No flaw: ..." is about as long when it is right as when it is wrong.
+  Wrong options use absolute words no more often than before.
+- Personal-attack diagnoses ("It attacks the people ..., not the idea") were a wrong
+  option in 12 flaw items and right in one, so learners could skip them. Seven were
+  replaced by other wrong diagnoses from the same units, so five remain.
+- Every option keeps a `why` of more than 20 characters. Wording is original, with
+  short sentences and common words.
+
+**Batch A (Units 1 and 2: 51 quiz and 34 flaw items). Right option longest / middle / shortest.**
+
+| Unit and kind | Items | Before | After |
+|---|---|---|---|
+| u1 quiz | 21 | 17 / 1 / 3 (0 ties) | 8 / 7 / 6 |
+| u2 quiz | 30 | 25 / 5 / 0 (1 tie) | 10 / 11 / 9 |
+| u1 flaw | 14 | 10 / 2 / 2 (2 ties) | 5 / 5 / 4 |
+| u2 flaw | 20 | 18 / 2 / 0 (1 tie) | 7 / 8 / 5 |
+
+Share of right options and of wrong options with each clue (before, then after):
+
+| Clue | Right | Wrong |
+|---|---|---|
+| more than one sentence | 18.8% / 0.0% | 0.6% / 5.3% |
+| example words | 11.8% / 0.0% | 0.0% / 0.0% |
+| contrast words | 9.4% / 5.9% | 7.6% / 4.7% |
+| reason words | 16.5% / 28.2% | 37.6% / 36.5% |
+| absolute words | 16.5% / 11.8% | 20.0% / 14.7% |
+| hedge words | 3.5% / 4.7% | 1.2% / 2.4% |
+| ", and" | 20.0% / 9.4% | 0.6% / 2.9% |
+| ", as" | 0.0% / 0.0% | 0.0% / 0.0% |
+| "without" | 1.2% / 0.0% | 0.6% / 0.6% |
+| "any", "anything", "whatever" | 1.2% / 0.0% | 2.4% / 0.6% |
+| "given that" | 0.0% / 0.0% | 0.0% / 0.0% |
+| "just" | 1.2% / 1.2% | 0.6% / 1.2% |
+
+"No flaw" length: right 86.0 and wrong 56.5 characters before (gap 29.5); right
+66.9 and wrong 61.2 after (gap 5.8).
+
+**Tests.** `src/content/content.test.ts`, "option wording in the reworded units",
+checks for the finished units: the rank counts per unit and kind (each between
+floor(n/3) − 1 and ceil(n/3) + 1, longest at most 40% and shortest at least 25%),
+no equal lengths in one item, no lesson where the right option is longest in every
+item, a `why` of more than 20 characters, absolute words in wrong options no more
+common than before (20%), every clue gap at most 10 points and no larger than the
+gap measured before the change, and the "No flaw" length gap (at most 15
+characters). The tests do not check meaning, originality or English. Batch B adds
+its units, and the "before" numbers it needs, by adding one entry to the list
+`reworded` in that test.
+
+**Known limits.** The owner's clarity read of the new wording is pending for every
+lesson of Units 1 and 2 (check 4 in `docs/reviews/`, waiting list, blocks push:
+no).
+
+**Batch B.** Not done yet (Units 3, 4 and 5: 52 quiz and 34 flaw items).

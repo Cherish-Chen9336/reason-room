@@ -6,14 +6,14 @@ quiz:
     prompt: You hear a claim from someone who only repeated what a neighbor told them. Which question does this raise?
     options:
       - id: u1-06-q1-a
-        text: Is it close to the source?
+        text: Is the claim close enough to its source?
         correct: true
         why: The claim passed through at least two people. Each one can change a detail, so it is far from the source.
       - id: u1-06-q1-b
-        text: Is it relevant?
+        text: Is it relevant to the question?
         why: Relevance asks if the evidence answers your question. Here the worry is how many people it passed through.
       - id: u1-06-q1-c
-        text: Is it typical enough?
+        text: Is it typical enough of the group?
         why: Typical is about whether a few cases fit a whole group. The issue here is the chain of people.
   - id: u1-06-q2
     version: 1
@@ -25,10 +25,10 @@ quiz:
         correct: true
         why: Two people got sick after trying it, but that does not show the brand caused it. A rule about a group needs many cases that fairly represent it.
       - id: u1-06-q2-b
-        text: Shop owners should not share what customers tell them.
+        text: Shop owners should not repeat what customers tell them about a brand.
         why: Sharing what you hear is fine. The weakness is the jump from two cases to a rule.
       - id: u1-06-q2-c
-        text: The customers must be lying.
+        text: The customers must have been lying to the owner.
         why: Nothing suggests lying. The two cases may be true and still not show a rule.
   - id: u1-06-q3
     version: 1
@@ -36,14 +36,14 @@ quiz:
     prompt: Three sources agree on a claim. Later you learn all three copied the same website. What should you do with your level of trust?
     options:
       - id: u1-06-q3-a
-        text: Lower it, because the sources were not independent.
+        text: Lower it, since the three were not independent.
         correct: true
         why: Copies of one source count as one source. Agreement only helps when the sources checked separately.
       - id: u1-06-q3-b
-        text: Keep it, because three is more than one.
+        text: Keep it. Three sources are still more than one source.
         why: Three copies of one source are still one source. The count was misleading.
       - id: u1-06-q3-c
-        text: Raise it, because three sources never disagree.
+        text: Raise it, since three sources agree with each other.
         why: Agreement among copies shows nothing about whether the claim is true.
 writing:
   - id: u1-06-w1

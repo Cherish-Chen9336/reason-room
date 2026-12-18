@@ -8,14 +8,14 @@
     and in my opinion it's fast enough. Everyone has their own view."
   options:
     - id: f-u1-001-a
-      text: It treats a judgment as if it were only taste.
+      text: It treats a judgment as only a personal preference.
       correct: true
       why: Whether a library is "fast enough" can be measured. Calling it a personal view avoids the check.
     - id: f-u1-001-b
-      text: "No flaw: years of experience settle the question."
+      text: "No flaw: years of experience with the library settle the question."
       why: Experience is a reason worth hearing, but it doesn't replace results that are already available.
     - id: f-u1-001-c
-      text: It attacks the person instead of the idea.
+      text: It attacks the people who disagree instead of the idea.
       why: Nobody is attacked here. The problem is refusing to check a claim that can be checked.
 - id: f-u1-002
   version: 1
@@ -27,14 +27,14 @@
     if you like it more."
   options:
     - id: f-u1-002-a
-      text: "No flaw: this is a matter of taste, and nobody claims more than that."
+      text: "No flaw: it is a matter of taste, and no more is claimed."
       correct: true
       why: The speaker only states a preference and lets the other person choose. Nothing needs proof.
     - id: f-u1-002-b
       text: It treats a judgment as if it were only taste.
       why: There is no hidden judgment here, such as "window seats are safer." It is a simple preference.
     - id: f-u1-002-c
-      text: It jumps to a conclusion without evidence.
+      text: It jumps to a conclusion about seats with no evidence for it.
       why: No conclusion about the world is drawn, so no evidence is needed.
 - id: f-u1-003
   version: 1
@@ -46,15 +46,15 @@
     and everyone says it's the best day. I've heard it a hundred times."
   options:
     - id: f-u1-003-a
-      text: It treats something heard often as if it had been checked.
+      text: It treats something heard often as if it had already been checked.
       correct: true
       why: Hearing a claim many times makes it feel true, but no reason is given for why Friday is best.
     - id: f-u1-003-b
       text: "No flaw: the team has a lot of experience with launches."
       why: Experience could be a reason, but the speaker doesn't use it. Only habit and repetition are given.
     - id: f-u1-003-c
-      text: It attacks the person instead of the idea.
-      why: Nobody is attacked. The problem is that repetition replaces reasons.
+      text: It judges the whole launch plan from one example.
+      why: "No example is used. The speaker leans on repetition: what is heard often is treated as checked."
 - id: f-u1-004
   version: 1
   lesson: u1-01
@@ -67,14 +67,14 @@
     people here usually share disagreement."
   options:
     - id: f-u1-004-a
-      text: "No flaw: the speaker notices a learned habit and checks before acting."
+      text: "No flaw: the speaker sees a learned habit and checks before acting."
       correct: true
       why: The speaker sees that their own style was learned, treats the general claim about Japan as something that may not fit this team, and checks how this team works.
     - id: f-u1-004-b
-      text: It treats something heard often as if it had been checked.
+      text: It treats something the speaker has read as if it were already checked.
       why: The speaker doesn't act on what they have read. They check how this team actually works first.
     - id: f-u1-004-c
-      text: It judges a whole culture from one example.
+      text: It judges a whole culture from one example, without asking anyone.
       why: The speaker says "many teams", not "all", and then checks what this one team does.
 - id: f-u1-005
   version: 1
@@ -87,14 +87,14 @@
     usually right."
   options:
     - id: f-u1-005-a
-      text: It treats a strong feeling as if it were a reason.
+      text: It treats a strong gut feeling as if it were a reason.
       correct: true
       why: No reason is given, only the feeling. "Usually right" may also come from remembering the hits and forgetting the misses.
     - id: f-u1-005-b
-      text: "No flaw: an experienced person's instinct is enough."
+      text: "No flaw: an experienced person's instinct is enough to decide."
       why: Experience may sit behind a feeling, but the speaker names none, and no check is offered.
     - id: f-u1-005-c
-      text: It attacks the other candidates instead of the idea.
+      text: It attacks the other candidates, not the idea.
       why: Nobody is attacked. The problem is that a feeling stands in for reasons.
 - id: f-u1-006
   version: 1
@@ -108,14 +108,14 @@
     record for the last year."
   options:
     - id: f-u1-006-a
-      text: "No flaw: the speaker finds reasons behind the feeling and plans a check."
+      text: "No flaw: the speaker finds reasons for the feeling and plans a check."
       correct: true
       why: The feeling is used as a starting point. The speaker names facts that can be checked and asks for more evidence before deciding.
     - id: f-u1-006-b
-      text: It treats a strong feeling as if it were a reason.
+      text: It treats a strong feeling as if it were enough to decide.
       why: The speaker doesn't stop at the feeling. They give two facts and propose to check them.
     - id: f-u1-006-c
-      text: It judges the whole supplier from one example.
+      text: It judges the whole supplier from one or two examples.
       why: The speaker cites two late parts and reviews, then asks for a full year of records before signing.
 - id: f-u1-007
   version: 1
@@ -128,15 +128,15 @@
     let's tell the customer it's ready."
   options:
     - id: f-u1-007-a
-      text: It treats a claim about the world as if it were only a personal view.
+      text: It treats a checkable claim as only a personal view.
       correct: true
       why: Whether a release went fine can be checked with logs and tickets. Calling it "my truth" avoids the check, and the speaker only saw the first few minutes.
     - id: f-u1-007-b
-      text: "No flaw: the speaker was there and saw it."
+      text: "No flaw: the speaker was there and saw how the release went."
       why: The speaker saw only the first few minutes. The rest of the claim is added, and nobody has checked it.
     - id: f-u1-007-c
-      text: It attacks the person instead of the idea.
-      why: Nobody is attacked. The problem is that a checkable claim is protected as a personal view.
+      text: It judges the whole release team from a single bad example.
+      why: No team is judged. The problem is that a checkable claim is protected as a personal view.
 - id: f-u1-008
   version: 1
   lesson: u1-03
@@ -149,14 +149,14 @@
     the door slammed."
   options:
     - id: f-u1-008-a
-      text: "No flaw: the speaker separates what was seen from what was guessed and plans a check."
+      text: "No flaw: the speaker separates what was seen from what was guessed."
       correct: true
       why: The speaker gives a reason to doubt one account, names what they saw (the clock), and suggests a record that anyone could check.
     - id: f-u1-008-b
-      text: It treats a claim about the world as if it were only a personal view.
+      text: It treats a claim about the world as if it were only a personal opinion.
       why: The speaker treats the time as checkable. They suggest a camera record.
     - id: f-u1-008-c
-      text: It trusts a memory because it feels sure.
+      text: It trusts a memory just because it feels sure.
       why: The speaker doesn't rely on feeling. They point to a clock reading and plan to check a record.
 - id: f-u1-009
   version: 1
@@ -169,15 +169,15 @@
     But three is three. Let's sign the contract today."
   options:
     - id: f-u1-009-a
-      text: It counts one source several times.
+      text: It counts one source several times as if each were separate.
       correct: true
       why: All three people got the claim from one review. Their agreement shows the review was passed around. It does not show that anyone tested the vendor's support.
     - id: f-u1-009-b
-      text: "No flaw: three people agreeing is strong support."
+      text: "No flaw: three people agreeing is strong support for it."
       why: The speaker's own check shows the three share one origin. Three people repeating one review is one source.
     - id: f-u1-009-c
-      text: It attacks the person instead of the idea.
-      why: Nobody is attacked. The problem is that repeating one source is treated as many.
+      text: It treats a claim about the world as a personal view.
+      why: The speaker does not call it a personal view. The problem is that three people repeating one review are counted as three sources.
 - id: f-u1-010
   version: 1
   lesson: u1-04
@@ -190,14 +190,14 @@
     like to see one more source before I put the number in a plan."
   options:
     - id: f-u1-010-a
-      text: "No flaw: the speaker names where the claim came from, and plans one more check before acting."
+      text: "No flaw: the speaker names the source and plans one more check."
       correct: true
       why: The speaker gives a source that says how it measured, and asks for a second one because a decision depends on the number. That is a sensible amount of checking.
     - id: f-u1-010-b
-      text: It counts one source several times.
+      text: It counts one trade report several times and treats it as many sources.
       why: The speaker names a single source and asks for a second. Nothing is counted twice.
     - id: f-u1-010-c
-      text: It trusts a claim because it feels sure.
+      text: It trusts a claim just because it feels sure and does not trace it.
       why: The speaker does not rely on a feeling. They trace the claim to a report that describes its method and plan to check again.
 - id: f-u1-011
   version: 1
@@ -209,15 +209,15 @@
     works for everyone. You should try it too."
   options:
     - id: f-u1-011-a
-      text: It treats one story as a rule about a whole group.
+      text: It treats one story as a rule for everyone.
       correct: true
       why: One person's result may be unusual. A rule about everyone needs many cases that fairly represent people.
     - id: f-u1-011-b
       text: "No flaw: a real result from a real person is strong proof."
       why: The result may be real. But one case cannot show what will happen to everyone.
     - id: f-u1-011-c
-      text: It attacks the person instead of the idea.
-      why: Nobody is attacked. The problem is going from one case to a claim about everyone.
+      text: It counts one story several times as if it were many.
+      why: Nothing is counted twice. The problem is going from one case to a claim about everyone.
 - id: f-u1-012
   version: 1
   lesson: u1-06
@@ -232,7 +232,7 @@
       correct: true
       why: The survey measures liking for packaging. The claim is that sales will rise. Liking a box is only weak support for buying more, and it cannot make the speaker sure.
     - id: f-u1-012-b
-      text: "No flaw: 2,000 customers is a large, strong sample."
+      text: "No flaw: 2,000 customers is a large and strong sample."
       why: The sample is large, but size is not the problem. What people like is not the same as what they will buy.
     - id: f-u1-012-c
       text: It counts one source several times.
@@ -247,15 +247,15 @@
     the new project software."
   options:
     - id: f-u1-013-a
-      text: The reason may be true, but it has nothing to do with the claim.
+      text: The reason may be true, but it does not link to the claim.
       correct: true
       why: The age of a coffee machine says nothing about project software. A true reason must also support the claim.
     - id: f-u1-013-b
       text: "No flaw: the reason is true, so the claim is sound."
       why: A true reason is only one check. The claim must also follow from it, and here it does not.
     - id: f-u1-013-c
-      text: It attacks the person instead of the idea.
-      why: Nobody is attacked. The problem is that the reason does not connect to the claim.
+      text: It treats something heard often as if it had already been checked.
+      why: Nothing is repeated or heard often. The problem is that the reason does not connect to the claim.
 - id: f-u1-014
   version: 1
   lesson: u1-07
@@ -268,12 +268,12 @@
     double ours too."
   options:
     - id: f-u1-014-a
-      text: It depends on an unsaid reason, that our customers will react as theirs did. That reason is false.
+      text: It assumes our customers will react like theirs, despite what our survey shows.
       correct: true
       why: The speaker never says it, but the claim needs it. Our own survey says our customers would leave, so the unsaid reason is false and the claim loses its support.
     - id: f-u1-014-b
-      text: "No flaw: the competitor's result proves it will work for us."
+      text: "No flaw: the competitor's result is true, so it will work for us too."
       why: The competitor's result is true, but it only helps if our customers react as theirs did. Our own survey says they would not.
     - id: f-u1-014-c
-      text: It uses one story as a rule about a whole group.
-      why: There is no story used as a rule. The weakness is the unsaid idea that both sets of customers will react the same way.
+      text: It counts one survey several times as if it were new evidence.
+      why: Nothing is counted twice. The survey is used once. The weakness is the unsaid idea that our customers will react as theirs did, and our own survey says they would not.

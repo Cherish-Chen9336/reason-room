@@ -21,14 +21,14 @@ quiz:
     prompt: 'A speaker says: "My plan is the best because it is better than all others. Anyone who disagrees has never run a business." What is the best reading?'
     options:
       - id: u2-10-q2-a
-        text: The reason is circular, and the second sentence attacks people instead of answering them. Two errors are present.
+        text: It is circular, and the second sentence attacks people.
         correct: true
         why: '"Best" and "better than all others" are the same claim. The second sentence attacks people who disagree. It gives no reply to their point.'
       - id: u2-10-q2-b
-        text: There is only one error, because the first one covers the second.
+        text: There is a single error, because the first one already covers the second.
         why: Both sentences have a separate weakness. One does not cancel the other.
       - id: u2-10-q2-c
-        text: There is no error, because the speaker sounds sure.
+        text: There is no error, because the speaker sounds sure of the plan.
         why: Sounding sure is not a reason.
   - id: u2-10-q3
     version: 1
@@ -36,14 +36,14 @@ quiz:
     prompt: 'A reader finds one loud error in an argument: a famous singer is cited on health. What should the reader do next?'
     options:
       - id: u2-10-q3-a
-        text: Keep checking the claim, reasons, wording, and other side, because a loud error can hide a quieter one.
+        text: Keep checking the claim, reasons, wording and other side.
         correct: true
         why: The singer may be the most obvious flaw, not the only one. The checklist helps find the rest. It does not prove the claim is false.
       - id: u2-10-q3-b
-        text: Stop, because one error is enough to reject the argument.
+        text: Stop, because one error is enough to reject it.
         why: One error shows only that part is weak. It does not show that nothing else is wrong.
       - id: u2-10-q3-c
-        text: Ignore the singer and accept the rest.
+        text: Ignore the singer and accept the rest of the argument.
         why: The rest has not been checked.
 writing:
   - id: u2-10-w1

@@ -6,7 +6,7 @@ quiz:
     prompt: Which of these is a matter of taste?
     options:
       - id: u1-05-q1-a
-        text: I enjoy working with music on.
+        text: I enjoy having music on while I work at my desk.
         correct: true
         why: It only reports what you like. Nobody can show that you don't enjoy it.
       - id: u1-05-q1-b
@@ -21,14 +21,14 @@ quiz:
     prompt: A colleague says, "Everyone is entitled to their opinion, so my estimate is as good as yours." What is the problem?
     options:
       - id: u1-05-q2-a
-        text: Having the right to an opinion does not make it as well supported as another one.
+        text: Being allowed an opinion does not make it equally well supported.
         correct: true
         why: An estimate is a judgment. Its quality depends on its reasons, not on the right to hold it.
       - id: u1-05-q2-b
-        text: Colleagues should not share opinions at work.
+        text: Colleagues should not share opinions at work, because it causes arguments.
         why: Sharing opinions is normal and useful. The problem is the claim that all opinions are equally good.
       - id: u1-05-q2-c
-        text: Estimates are matters of taste, so there is nothing to discuss.
+        text: Estimates are matters of taste, so there is nothing more to discuss.
         why: Estimates are judgments about the future. They can be compared by their reasons and past results.
   - id: u1-05-q3
     version: 1
@@ -36,14 +36,14 @@ quiz:
     prompt: Your manager says, "This plan is better." What is the most useful first question to ask?
     options:
       - id: u1-05-q3-a
-        text: Better for what, such as cost, speed, or risk?
+        text: "Better in what way: cost, speed, or risk?"
         correct: true
         why: It finds the standard behind the opinion, which turns it into something you can discuss.
       - id: u1-05-q3-b
-        text: Why do you always disagree with me?
+        text: Why do you keep pushing your own plans?
         why: This attacks the person and gives no way to check the claim.
       - id: u1-05-q3-c
-        text: Is that just your taste?
+        text: Is that only your own taste, then?
         why: This sounds dismissive, and it doesn't help find the reasons.
 writing:
   - id: u1-05-w1

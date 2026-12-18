@@ -6,14 +6,14 @@ quiz:
     prompt: Four friends tell you, "The town's bike use doubled this year." It feels true because you keep hearing it. You ask each friend where they heard it. All four say they saw the same post from one account. How many sources do you have?
     options:
       - id: u1-04-q1-a
-        text: One source, repeated four times. Next, look for where that post got its number.
+        text: One source that four people repeated, so look for where its number came from.
         correct: true
         why: All four paths lead to the same post. Hearing it four times shows the post was shared a lot. It does not show the number was checked.
       - id: u1-04-q1-b
-        text: Four sources, because four people said it.
+        text: Four sources, because four people told you the same thing.
         why: The people are four, but the source is one. Counting people who passed on one post makes the claim look stronger than it is.
       - id: u1-04-q1-c
-        text: No sources, so the claim is false.
+        text: No source at all, which means the claim must be false.
         why: The trail is thin, but a thin trail does not make a claim false. The right step is to follow it further and check.
   - id: u1-04-q2
     version: 1
@@ -21,29 +21,29 @@ quiz:
     prompt: A manager says in a meeting, "Customers who use our mobile app spend more. I've known that for years." You ask where it came from. She thinks for a moment and says she is not sure, but it has always been said here. What is the best way to describe the claim?
     options:
       - id: u1-04-q2-a
-        text: It feels familiar, but its trail is empty so far. Ask someone to pull the real numbers before using it.
+        text: It is unchecked so far, so ask for the real numbers.
         correct: true
         why: Years of hearing it explain the strong feeling. They do not show that anyone checked it. The claim may still be true, so the right move is to check.
       - id: u1-04-q2-b
-        text: She knows it, because she has believed it for years.
+        text: She knows it, because she has believed it for many years.
         why: Knowing needs a true claim and evidence strong enough for it. Years of believing it are not evidence, and her trail is empty.
       - id: u1-04-q2-c
-        text: It is false, because she could not name a source.
-        why: Not being able to name a source means the claim is unchecked, not wrong. Calling it false is as hasty as calling it true.
+        text: It is probably false, because she could not name where it came from.
+        why: Not being able to name a source makes the claim unchecked. It is no reason to think it is false.
   - id: u1-04-q3
     version: 1
     difficulty: 3
     prompt: "You trace a claim: \"Emails sent on Monday get fewer replies.\" You read it in a team newsletter. The writer says she took it from a slide in a training session. You ask the trainer, who says the slide came from an older deck and he has no data for it. Which sentence best fits what you can honestly say?"
     options:
       - id: u1-04-q3-a
-        text: "A training slide says so, but the trail ends there. I have not seen any data."
+        text: A training slide says so, and I have seen no data beyond that.
         correct: true
         why: This says where the claim came from and where the trail stops. The listener can decide how much to trust it.
       - id: u1-04-q3-b
-        text: "It is proven, because it was in a newsletter and a training."
+        text: It is proven. A newsletter and a training session both repeated it.
         why: The newsletter and the training are two steps on the same trail. Neither one reaches anyone who checked it, and the trainer has no data. Passing a claim along does not prove it.
       - id: u1-04-q3-c
-        text: "It is wrong, because the slide has no data behind it."
+        text: It is wrong, because the slide has no data.
         why: A missing source does not show the claim is false. It only shows that nobody here has checked it.
 writing:
   - id: u1-04-w1

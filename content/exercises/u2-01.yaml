@@ -6,14 +6,14 @@ quiz:
     prompt: A friend shows you a review that says your favorite phone brand has a weak camera. You feel angry and want to reject it before reading it. What is this feeling?
     options:
       - id: u2-01-q1-a
-        text: A mark of favoring your own side before checking.
+        text: A sign of favoring your own side.
         correct: true
         why: A strong urge to attack a claim at once, without looking at it, is a mark of the habit. It tells you to slow down and read the review fairly.
       - id: u2-01-q1-b
-        text: Proof that the review is wrong.
+        text: Proof that the review is wrong, given how false it feels.
         why: A feeling is not proof. The review may be right or wrong, and you can only tell by checking it.
       - id: u2-01-q1-c
-        text: A good reason to ignore the review.
+        text: A good reason to ignore the review and move on.
         why: Being angry about a claim gives no reason about the claim. It only shows that you care about the answer.
   - id: u2-01-q2
     version: 1
@@ -36,14 +36,14 @@ quiz:
     prompt: After a fair check, you find that your own study method really does work better than your friend's. What does this lesson say about that?
     options:
       - id: u2-01-q3-a
-        text: That is fine, because the lesson is about checking first, not about always doubting your side.
+        text: That is fine, because the lesson is about checking before you decide.
         correct: true
         why: Your side can be the better one. The error is deciding before you check, not ending up with your own view.
       - id: u2-01-q3-b
-        text: You must have made a mistake, because your own view cannot be best.
+        text: You made a mistake, because your own view cannot be best.
         why: Nothing says your view is never best. The lesson only asks you to check before deciding.
       - id: u2-01-q3-c
-        text: You should change your mind anyway, to be fair.
+        text: You should change your mind anyway, to be fair to your friend.
         why: Fairness means following the evidence. If the evidence supports your view, you may keep it.
 writing:
   - id: u2-01-w1

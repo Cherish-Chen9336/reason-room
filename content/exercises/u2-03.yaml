@@ -6,14 +6,14 @@ quiz:
     prompt: 'A coach says, "Either you train every day, or you quit the team." What should you ask first?'
     options:
       - id: u2-03-q1-a
-        text: Are there other options, such as training three days a week?
+        text: Are there other options between training daily and quitting?
         correct: true
         why: The coach gives only two choices. Looking for options in between or beside them is the way to test a false dilemma.
       - id: u2-03-q1-b
         text: Which of the two choices does the coach prefer?
         why: What the coach prefers does not show that only two choices exist.
       - id: u2-03-q1-c
-        text: Why is the coach so dramatic?
+        text: Why is the coach being so dramatic about this?
         why: This is about the person, not the claim. The issue is whether other options exist.
   - id: u2-03-q2
     version: 1
@@ -21,14 +21,14 @@ quiz:
     prompt: 'A neighbor says, "Everybody on our street bought this brand of paint, so it must be the best paint." What is the main weakness?'
     options:
       - id: u2-03-q2-a
-        text: Many people buying it does not show it is the best.
+        text: Many people buying it does not make it the best.
         correct: true
         why: A crowd can choose for many reasons, such as price, habit, or copying one another. The claim needs reasons about the paint.
       - id: u2-03-q2-b
-        text: The neighbor should not talk about paint.
+        text: The neighbor should not talk about paint unless they work as a painter.
         why: Talking about paint is fine. The weakness is in the reason given.
       - id: u2-03-q2-c
-        text: Nobody on the street can know anything about paint.
+        text: Nobody on the street knows enough about paint to choose well.
         why: Nothing says that. They may know a lot. But the reason given is only that many people chose it.
   - id: u2-03-q3
     version: 1
@@ -36,11 +36,11 @@ quiz:
     prompt: Which case is a sensible use of what many people do?
     options:
       - id: u2-03-q3-a
-        text: A fire alarm rings, everyone leaves the room, and you leave too.
+        text: A fire alarm rings, everyone leaves the room, so you leave too.
         correct: true
         why: The crowd has a clear reason, and following them is safe. Following others is fine when the reason is good.
       - id: u2-03-q3-b
-        text: You buy a brand only because all your friends did.
+        text: You buy a brand because all your friends did, with no thought of why.
         why: The only reason given is that others did it. You do not know their reasons or whether they checked.
       - id: u2-03-q3-c
         text: You skip reading a contract because most people skip it.

@@ -6,7 +6,7 @@ quiz:
     prompt: 'A shop sign says: "No refunds for any reason." A customer opens a box and finds it empty. Which reply shows all-or-nothing thinking?'
     options:
       - id: u2-04-q1-a
-        text: '"The sign says no refunds, so an empty box is not our problem."'
+        text: '"The sign says no refunds, so we owe nothing."'
         correct: true
         why: This reply uses the rule without asking what it is for. A no-refund sign is meant for people who change their minds, not for a box that arrived empty.
       - id: u2-04-q1-b
@@ -21,14 +21,14 @@ quiz:
     prompt: 'Someone says: "People disagree about what is fair, so nothing is really unfair." Which test fits best?'
     options:
       - id: u2-04-q2-a
-        text: Ask if the person could live by this view, for example if they would accept being treated unfairly.
+        text: Ask whether the person could live by this view in daily life.
         correct: true
         why: A good test is whether a view can be used consistently in daily life. Most people would call it unfair if they were cheated, which clashes with the view.
       - id: u2-04-q2-b
-        text: Count how many people agree with the person.
+        text: Count how many other people agree with this view.
         why: Counting agreement does not show if the view works. Many people can hold a view they cannot live by.
       - id: u2-04-q2-c
-        text: Ask how strongly the person feels about it.
+        text: Ask how strongly the person feels about the matter.
         why: Strong feeling does not show that a view is sound. The test is whether the view can be used without clashing with the person's own life.
   - id: u2-04-q3
     version: 1
@@ -36,14 +36,14 @@ quiz:
     prompt: 'A coach says: "Never skip the warm-up. If something unusual happens, I will hear the facts first." Is this all-or-nothing thinking?'
     options:
       - id: u2-04-q3-a
-        text: No. The rule is firm, but the coach is willing to look at unusual cases.
+        text: No, because the coach still hears the facts of unusual cases.
         correct: true
         why: A firm rule is not the error. The error is refusing to look at the facts of a case. This coach does look.
       - id: u2-04-q3-b
-        text: Yes, because any firm rule is all-or-nothing.
+        text: Yes. Firm rules are all-or-nothing by nature.
         why: A firm rule can be a good rule. All-or-nothing thinking means refusing every exception, even when the reason for the rule is not served.
       - id: u2-04-q3-c
-        text: Yes, because the word "never" always shows the error.
+        text: Yes, because a rule that says "never" is all-or-nothing by its words.
         why: A strong word does not decide it. What matters is whether the person will still look at the case.
 writing:
   - id: u2-04-w1
