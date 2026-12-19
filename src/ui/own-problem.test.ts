@@ -52,8 +52,12 @@ describe('own mode keeps nothing', () => {
     expect(OWN_NOTE).toMatch(/sends both boxes to Claude/)
   })
 
+  it('uses the task label as the copy heading', () => {
+    expect(ownCopyText('c', 'a', 'Your issue, what you noted, and your sources')).toBe('Your issue, what you noted, and your sources:\nc\n\nMy answer:\na')
+  })
+
   it('copies both boxes', () => {
-    expect(ownCopyText('facts here', 'my answer')).toBe('Reader, question and facts:\nfacts here\n\nMy answer:\nmy answer')
+    expect(ownCopyText('facts here', 'my answer')).toBe('Your reader, their question, and your facts:\nfacts here\n\nMy answer:\nmy answer')
   })
 
   it('has no way to save: the own-problem code never touches save, stores, storage or export', () => {
@@ -224,6 +228,16 @@ describe('own-problem controller: Copy', () => {
     await flush()
     expect(written).toEqual([ownCopyText('facts', 'answer')])
     expect(ctl.getState().copy).toBe('done')
+  })
+
+  it('uses the task label in the copied heading', async () => {
+    const written: string[] = []
+    const { ctl } = setup({ contextLabel: 'Your issue, what you noted, and your sources', writeText: (t) => (written.push(t), Promise.resolve()) })
+    ctl.setContext('facts')
+    ctl.setAnswer('answer')
+    ctl.copyText()
+    await flush()
+    expect(written[0]).toMatch(/^Your issue, what you noted, and your sources:\nfacts/)
   })
 
   it('shows the failure message when the clipboard rejects, throws, or is missing', async () => {

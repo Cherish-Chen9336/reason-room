@@ -3,7 +3,7 @@
 
 import Markdown from 'react-markdown'
 import type { WritingTask } from '../content/types.ts'
-import { askedKey, OWN_ANSWER_MAX, OWN_CONTEXT_MAX, OWN_NOTE, type OwnState } from './own-problem-state.ts'
+import { askedKey, DEFAULT_CONTEXT_LABEL, OWN_ANSWER_MAX, OWN_CONTEXT_MAX, OWN_NOTE, type OwnState } from './own-problem-state.ts'
 
 /** The "The given case" / "My own problem" switch. */
 export function OwnSwitch({ own }: { own: OwnState }) {
@@ -23,6 +23,7 @@ export function OwnProblemView({ task, own }: { task: Pick<WritingTask, 'own_pro
   const block = task.own_problem
   if (!block) return null
   const hints = block.hints ?? []
+  const contextLabel = block.context_label ?? DEFAULT_CONTEXT_LABEL
   const waiting = own.feedback.state === 'waiting'
   return (
     <div className="own-problem">
@@ -42,8 +43,8 @@ export function OwnProblemView({ task, own }: { task: Pick<WritingTask, 'own_pro
         </button>
       )}
       <label>
-        Your reader, their question, and your facts
-        <textarea value={own.context} onChange={(e) => own.setContext(e.target.value)} rows={4} maxLength={OWN_CONTEXT_MAX} aria-label="Your reader, their question, and your facts" />
+        {contextLabel}
+        <textarea value={own.context} onChange={(e) => own.setContext(e.target.value)} rows={4} maxLength={OWN_CONTEXT_MAX} aria-label={contextLabel} />
       </label>
       <textarea value={own.answer} onChange={(e) => own.setAnswer(e.target.value)} rows={6} maxLength={OWN_ANSWER_MAX} aria-label="Your answer" />
       <h4>Check your answer</h4>

@@ -152,6 +152,7 @@ writing:
       - 'The log covers a year and your dog count covers one morning. Can you compare them as if they matched? Say what you would need to compare them fairly.'
       - 'If the evidence is thin, "not enough yet" is a good level. Then say what you would look for next.'
     own_problem:
+      context_label: Your issue, what you noted, and your sources
       checklist:
         - Does the first part give one small question that evidence could answer, and not the wide issue?
         - Does the second part keep what you saw apart from what you only guessed?

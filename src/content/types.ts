@@ -61,7 +61,7 @@ export interface WritingTask {
    * Optional, private page only: lets the learner write about her own problem.
    * A general checklist (no names or facts from the given case) and optional hints.
    */
-  own_problem?: { checklist: string[]; hints?: string[] }
+  own_problem?: { checklist: string[]; hints?: string[]; context_label?: string }
   retired?: boolean
 }
 

@@ -51,8 +51,6 @@ export function App({ bundle, store, extras = {} }: { bundle: ContentBundle; sto
   const [status, setStatus] = useState<Status>({ kind: 'loading' })
   const [saveProblem, setSaveProblem] = useState<string | null>(null)
   const [unreadable, setUnreadable] = useState(0)
-  const [place, setPlace] = useState(readPlace)
-  const [scrollTo, setScrollTo] = useState<{ id: string } | null>(null)
   // "Today" for the daily review. Refreshed when the page is shown again, so a tab left open overnight is right.
   const [now, setNow] = useState(() => new Date())
   const items = useMemo(() => indexItems(bundle), [bundle])
@@ -61,6 +59,20 @@ export function App({ bundle, store, extras = {} }: { bundle: ContentBundle; sto
     [bundle],
   )
   const sectionsOf = useMemo(() => new Map(lessons.map((l) => [l.id, lessonSections(l, bundle.flaws)])), [lessons, bundle])
+  // Where to open: a link's #id (a lesson, or a part of one) first, then the place last remembered. An id that
+  // is not on this page is ignored, so an old or mistyped link opens the first lesson and nothing breaks.
+  const extra = usableExtra(extras.extraScreen, lessons, sectionsOf)
+  // One resolver for the first opening and for live links, built from the screens actually drawn here.
+  const pageOfId = (id: string): string | undefined =>
+    id === REVIEW_ID || id === extra?.id
+      ? id
+      : (lessons.find((l) => l.id === id)?.id ?? lessons.find((l) => sectionsOf.get(l.id)?.some((s) => s.id === id))?.id)
+  const [opening] = useState(() => {
+    const id = readHash()
+    return id !== undefined && pageOfId(id) !== undefined ? id : undefined
+  })
+  const [place, setPlace] = useState<string | null>(() => (opening === undefined ? readPlace() : (pageOfId(opening) ?? null)))
+  const [scrollTo, setScrollTo] = useState<{ id: string } | null>(opening === undefined ? null : { id: opening })
   /** The lesson each live question or flaw item belongs to. */
   const lessonOfItem = useMemo(() => {
     const m = new Map<string, string>()
@@ -109,7 +121,30 @@ export function App({ bundle, store, extras = {} }: { bundle: ContentBundle; sto
     if (!target) return
     target.scrollIntoView({ block: 'start' })
     target.focus({ preventScroll: true })
-  }, [scrollTo])
+  }, [scrollTo, status.kind])
+
+  useEffect(() => {
+    // Remember where the link led before taking it off the address. If it cannot be remembered, keep it for reload.
+    if (opening === undefined) return
+    const page = pageOfId(opening)
+    if (page !== undefined && rememberPlace(page)) clearHash()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [opening])
+
+  // The address changes by hand (a link pasted into the open page): follow it if it names a screen here.
+  useEffect(() => {
+    const follow = () => {
+      const id = readHash()
+      if (id === undefined) return
+      const page = pageOfId(id)
+      if (page === undefined) return
+      setPlace(page)
+      if (rememberPlace(page)) clearHash() // a reload then returns to the remembered place, not the pasted one
+      setScrollTo({ id })
+    }
+    window.addEventListener('hashchange', follow)
+    return () => window.removeEventListener('hashchange', follow)
+  })
 
   /** Shows new records at once, and resolves only when the store confirms they are saved. */
   const add = (records: NewRecords): Promise<void> => {
@@ -163,7 +198,6 @@ export function App({ bundle, store, extras = {} }: { bundle: ContentBundle; sto
 
   const latest = latestCurrent(progress, items)
   const review: Page = { id: REVIEW_ID, label: due.length > 0 ? `Daily review (${due.length} ready)` : 'Daily review' }
-  const extra = usableExtra(extras.extraScreen, lessons, sectionsOf)
   const screens = pages(lessons, extra, review)
   const index = Math.max(0, screens.findIndex((p) => p.id === place))
   const current: Page | undefined = screens[index]
@@ -176,7 +210,7 @@ export function App({ bundle, store, extras = {} }: { bundle: ContentBundle; sto
   /** Shows a screen, then brings it (or one of its sections) into view. */
   const go = (pageId: string, sectionId?: string) => {
     setPlace(pageId)
-    rememberPlace(pageId)
+    if (rememberPlace(pageId)) clearHash() // a kept link must not override this newer move on reload
     setScrollTo({ id: sectionId ?? pageId })
   }
 
@@ -258,11 +292,32 @@ function readPlace(): string | null {
   }
 }
 
-function rememberPlace(id: string) {
+/** The id after the "#" in the address, if there is one. Works under any folder name (GitHub Pages uses /reason-room/). */
+function readHash(): string | undefined {
+  try {
+    const raw = window.location.hash.slice(1)
+    return raw === '' ? undefined : decodeURIComponent(raw)
+  } catch {
+    return undefined
+  }
+}
+
+/** Takes the "#id" off the address once the page has opened there, so a later reload goes back to the remembered place. */
+function clearHash() {
+  try {
+    if (window.location.hash === '') return // nothing to take off
+    window.history.replaceState(null, '', window.location.pathname + window.location.search)
+  } catch {
+    // The address stays as it is; the page still works.
+  }
+}
+
+function rememberPlace(id: string): boolean {
   try {
     localStorage.setItem(PLACE_KEY, id)
+    return true
   } catch {
-    // Not remembered; the page still works.
+    return false // Not remembered; the page still works.
   }
 }
 
@@ -524,8 +579,8 @@ export function Writing({ task, saved, earlier, onSave, release, aiFeedback, aiF
           {feedback.state === 'done' && (
             <div className="feedback">
               {feedback.answer !== text && <p className="note">This feedback is for an earlier version of your answer. Ask again to check the new one.</p>}
-              {/* No images: an AI reply must not be able to load anything from another website. */}
-              <Markdown skipHtml disallowedElements={['img']}>{feedback.text}</Markdown>
+              {/* No images or links: an AI reply must not be able to send the answer to another website. */}
+              <Markdown skipHtml disallowedElements={['img', 'a']} unwrapDisallowed>{feedback.text}</Markdown>
             </div>
           )}
           {feedback.state === 'error' && <p className="problem">AI feedback failed: {feedback.text}</p>}

@@ -228,7 +228,7 @@ async function openReview(user: ReturnType<typeof userEvent.setup>) {
 
 async function useOwnProblemInReview(user: ReturnType<typeof userEvent.setup>, w: World) {
   await user.click(button(task2(), 'My own problem'))
-  const context = await task2().findByRole('textbox', { name: 'Your reader, their question, and your facts' })
+  const context = await task2().findByRole('textbox', { name: 'Your issue, what you noted, and your sources' })
   await user.type(context, CONTEXT)
   await user.type(task2().getByRole('textbox', { name: 'Your answer' }), OWN_ANSWER)
   await user.click(task2().getAllByRole('checkbox')[0]!)
@@ -306,7 +306,7 @@ describe('the real private page: the final review, clicked through', { timeout: 
     await waitFor(() => expect((given as HTMLTextAreaElement).value).toBe(GIVEN_REVIEW_ANSWER))
 
     await user.click(button(task2(), 'My own problem'))
-    const context = await task2().findByRole('textbox', { name: 'Your reader, their question, and your facts' })
+    const context = await task2().findByRole('textbox', { name: 'Your issue, what you noted, and your sources' })
     expect((context as HTMLTextAreaElement).value).toBe('')
     expect((task2().getByRole('textbox', { name: 'Your answer' }) as HTMLTextAreaElement).value).toBe('')
     expect(document.body.textContent).not.toContain(MARK)

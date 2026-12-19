@@ -10,6 +10,9 @@ import type { WritingTask } from '../content/types.ts'
 export const OWN_CONTEXT_MAX = 2000
 export const OWN_ANSWER_MAX = 4000
 
+/** The name of the first box, unless the task gives its own (`own_problem.context_label`). */
+export const DEFAULT_CONTEXT_LABEL = 'Your reader, their question, and your facts'
+
 export const OWN_NOTE =
   'Not saved. Copy your text if you want to keep it. “Get AI feedback” sends both boxes to Claude.'
 
@@ -22,8 +25,8 @@ export function showOwnSwitch(task: Pick<WritingTask, 'own_problem'>, aiFeedback
 }
 
 /** The text copied by the Copy button. */
-export function ownCopyText(context: string, answer: string): string {
-  return `Reader, question and facts:\n${context}\n\nMy answer:\n${answer}`
+export function ownCopyText(context: string, answer: string, label: string = DEFAULT_CONTEXT_LABEL): string {
+  return `${label}:\n${context}\n\nMy answer:\n${answer}`
 }
 
 export type Feedback = { state: 'idle' | 'waiting' | 'done' | 'error'; text?: string; key?: string }
@@ -42,6 +45,8 @@ export interface OwnSnapshot {
 /** What the controller needs from outside. Read fresh each time, so a changed task or page is seen. */
 export interface OwnDeps {
   checklist?: string[]
+  /** The name of the first box (`own_problem.context_label`); the copy heading uses it. */
+  contextLabel?: string
   ask?: AskOwn
   /** Writes text to the clipboard. May be missing, may throw, may reject. */
   writeText?: (text: string) => Promise<void>
@@ -66,7 +71,7 @@ export function createOwnController(initialDeps: () => OwnDeps) {
     state = { ...state, ...patch }
     listeners.forEach((l) => l())
   }
-  const currentCopyText = () => ownCopyText(state.context, state.answer)
+  const currentCopyText = () => ownCopyText(state.context, state.answer, getDeps().contextLabel)
 
   const ctl = {
     /** The page gives the controller its newest ask function, checklist and clipboard after each render. */
@@ -160,8 +165,9 @@ export function useOwnProblem(task: Pick<WritingTask, 'own_problem'>, ask?: AskO
   const [c] = useState(() => createOwnController(() => ({})))
   const writeText = typeof navigator !== 'undefined' && navigator.clipboard ? browserWriteText : undefined
   const checklist = task.own_problem?.checklist
+  const contextLabel = task.own_problem?.context_label
   useEffect(() => {
-    c.setDeps({ ask, checklist, writeText })
+    c.setDeps({ ask, checklist, contextLabel, writeText })
   })
   useEffect(() => () => c.unmount(), [c])
   const s = useSyncExternalStore(c.subscribe, c.getState, c.getState)

@@ -180,6 +180,7 @@ writing:
       - Ask yourself: what could be measured here?
       - 'Try this start: "Since …, ___ has gone from ___ to ___."'
     own_problem:             # optional; private page only (see below)
+      context_label: …       # optional; name of the first box (default: "Your reader, their question, and your facts")
       checklist:
         - Does it answer your reader's question with a clear recommendation?
       hints:                 # optional
@@ -188,7 +189,7 @@ writing:
 
 **`own_problem` (optional).** It lets the learner use her own problem instead
 of the given case, on the private page only. It holds a general `checklist`
-(non-empty, plain text) and optional `hints`. Rules: no names, numbers, or
+(non-empty, plain text), optional `hints`, and an optional `context_label`. Rules: no names, numbers, or
 facts from the given case, because the AI checks her own case against it. The
 text she writes is never saved, never put in progress, and never exported.
 The block does not change the task's `version`. The public site shows no

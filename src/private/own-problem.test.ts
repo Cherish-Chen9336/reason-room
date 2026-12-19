@@ -12,7 +12,7 @@ describe('ownProblemPrompt', () => {
   it('has the checklist and both texts as JSON strings', () => {
     expect(p).toContain('1. Does it answer the reader?')
     expect(p).toContain('2. Does it face the awkward fact?')
-    expect(p).toContain(`LEARNER_CONTEXT_JSON (her reader, their question, her facts): ${JSON.stringify(context)}`)
+    expect(p).toContain(`LEARNER_CONTEXT_JSON (the background she supplied): ${JSON.stringify(context)}`)
     expect(p).toContain(`LEARNER_ANSWER_JSON: ${JSON.stringify(answer)}`)
   })
 

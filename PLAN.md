@@ -1,8 +1,8 @@
 # Plan: Reason Room
 
-Status: revision 2, 2026-11-14, after the Codex plan review (thread
-`01a1d8db-94d8-7fd0-b982-3d35c73ea08e`, verdict "needs revision"; changes
-listed in `DECISIONS.md`).
+Status: revision 3, 2026-12-19. All build steps are done; the course is in its
+close-out (step 7 below). Revision 2 (2026-11-14) followed an outside review of
+the plan; the changes are listed in `DECISIONS.md`.
 
 ## Who and why
 
@@ -33,7 +33,7 @@ The course is based on the ideas in two books:
 |---|---|---|
 | Tell facts, opinions, and judgments apart; weigh evidence | Units 1, 3 | Quizzes, flaw items |
 | Notice errors in her own and others' reasoning | Unit 2 | Flaw items incl. sound arguments |
-| Work a real issue through to a careful judgment | Unit 3 | Case worksheet |
+| Work a real issue through to a careful judgment | Unit 3 | Final review task; "my own problem" (private page, not saved) |
 | Turn a vague topic into a clear question | Unit 4 | Writing tasks |
 | Build an argument and answer objections | Unit 4 | Writing tasks with checklists |
 | Persuade honestly at work and in interviews | Unit 5 | Writing tasks; AI partner (private) |
@@ -69,8 +69,8 @@ which chapters the ideas come from.
   answer; on the private page, the AI also gives feedback.
 - **Review**: earlier questions come back after 1, 3, 7, and 21 days
   (*spaced review*, which helps memory), mixed across lessons.
-- **Case worksheet**: walks a real issue through the Unit 3 steps. On the
-  public site it is saved only in the browser.
+- **Final review task**: walks an invented issue through the Unit 3 steps.
+  (A saved case worksheet was dropped, for privacy: see `DECISIONS.md`.)
 - **AI partner** (private page only): argues back like a skeptical manager or
   interviewer. Feedback on **logic** and **English wording** is kept separate,
   and judged against a written rubric.
@@ -79,8 +79,8 @@ which chapters the ideas come from.
 
 1. ✅ **1a. Plan**: `PLAN.md`, `DECISIONS.md`, `CLAUDE.md`,
    `docs/content-format.md`.
-2. ✅ **1b. Content contract** (done 2026-11-14; Codex verdict "ready" after
-   three rounds, thread `01a1d98d-954b-73b0-b1b2-63d81bbd7466`): project setup
+2. ✅ **1b. Content contract** (done 2026-11-14; ready after three rounds of
+   outside review): project setup
    (React + TS + Vite + Vitest), the validator, the converter that makes the
    content bundle, and **one sample lesson** with a quiz, a writing task, and
    two flaw items. Proven in a bare-bones public page **and** a tiny private
@@ -88,32 +88,39 @@ which chapters the ideas come from.
    saves answers, survives a reload, exports a readable report, keeps saved
    data after a content update. The owner signed off on clarity on
    2026-11-16.
-3. **Unit 1 content**: lessons and exercises, each through the human review in
-   `docs/content-format.md`.
-4. **Public site, Unit 1**: design preview first, then lessons, quizzes, flaw
-   items, writing tasks, spaced review, the case worksheet, and progress saved
-   in the browser. Deployed to GitHub Pages.
-5. **Private page, Unit 1**: built from the same bundle. The build makes a
-   self-contained page with the lessons inside it. Adds the AI partner, real
-   cases, Import (reads an exported report back), and "answered an earlier
-   version" labels. (Saved writing answers shown again after a reload was
-   moved forward; done 2026-11-16.) Updating lessons republishes the page; saved practice
-   stays in its private storage.
-6. **Units 2–5 and the final review**, one unit at a time, in both apps.
+3. ✅ **Unit 1 content**: lessons and exercises, each through the human review
+   in `docs/content-format.md`.
+4. ✅ **Public site, Unit 1**: lessons, quizzes, flaw items, writing tasks,
+   and progress saved in the browser. Deployed to GitHub Pages. (The case
+   worksheet was dropped: see `DECISIONS.md`, 2026-12-17.)
+5. ✅ **Private page, Unit 1**: built from the same lessons. The build makes a
+   self-contained page with the lessons inside it. It adds the AI feedback,
+   "my own problem" (never saved), the practice partner, Import (reads an
+   exported report back), and "answered an earlier version" labels. Updating
+   lessons republishes the page; saved practice stays in its private storage.
+6. ✅ **Units 2–5, spaced review, the practice partner and the final review**,
+   one unit at a time, in both apps.
+7. **Close-out** (2026-12-19, current): license files and README, and checks
+   of blocked and full storage, links that open on a lesson, keyboard use and
+   phone width. Done when the owner has read the lessons for clarity (the
+   last open review check in `docs/reviews/`) and the last release is
+   published.
 
-A Codex review comes after each step.
+An outside review comes after each step (see `docs/workflow.md`).
 
 ## Done means
 
 - Every lesson passed the five human review checks and the validator.
 - The public site works on a phone and a laptop, with keyboard only, and with
-  deep links on GitHub Pages. Nothing breaks if browser storage is blocked or
-  full.
+  links that open on a lesson (`#lesson-id` after the address, also under
+  `/reason-room/` on GitHub Pages; an unknown id opens the remembered lesson, or the first lesson if none is available).
+  Nothing breaks if browser storage is blocked or full: the page still works
+  and says the answer was not saved. (Checked in the close-out: see
+  `DECISIONS.md`, 2026-12-19.)
 - Saved progress survives content updates in both apps.
 - No private data (real cases, practice answers) ever enters the repo.
 
 ## Open questions
 
-- **License** for code and lesson text. Poker Tutor uses MIT + CC BY 4.0.
-  Decide before the first public release.
-- **Look and feel**: decided with a design preview in step 4.
+- None. Decided: **License** MIT for the code (`LICENSE`) and CC BY 4.0 for the
+  lessons (`content/LICENSE`), 2026-12-17. **Look and feel** was decided in step 4.

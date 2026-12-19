@@ -225,7 +225,7 @@ The owner's clarity sign-off for u1-05 is recorded; step 1b is fully done.
 ## 2026-11-16: Codex mini audit of the saved-writing change
 
 Codex mini audit (thread `01a1e3e4-0e07-71c2-b296-1c489ced46fb`), verdict
-"needs attention", 6 findings, listed in `.cc-suite/audits/audit-20261116-findings.md`.
+"needs attention", 6 findings (kept in local working notes, not in this repository).
 
 **Fixed**
 - The "Your saved answer from …" note only shows for the answer loaded from
@@ -291,8 +291,8 @@ fixed: focus now moves to the lesson or section you open, a new screen scrolls
 to the lesson (not the page top, which on phones showed only the contents),
 "## " inside code blocks no longer splits a lesson, section ids are always
 unique, an empty course shows "No lessons yet.", unused fields are removed, and
-sections are worked out once. Details in
-`.cc-suite/audits/audit-20261116-nav-findings.md`.
+sections are worked out once. The details are in local working notes, not in
+this repository.
 
 ## 2026-12-07: Page pointers instead of book quotes
 
@@ -321,9 +321,8 @@ are listed in `docs/content-format.md`, in the `read_in_book` section. Human
 review checks quotes in every lesson, so the check is a helper, not the only
 guard.
 
-Codex reviews of this work (local files, not committed):
-`.cc-suite/audits/review-a15c47c.md`, `.cc-suite/audits/review-1b56c75.md`,
-`.cc-suite/audits/review-745af29.md`, `.cc-suite/audits/review-a231734.md`.
+Four outside reviews covered this work (commits a15c47c, 1b56c75, 745af29 and
+a231734). Their notes are local working files and are not in this repository.
 
 ## 2026-12-07: Spot the flaw moves into each lesson
 
@@ -344,9 +343,9 @@ Each task now includes a Codex review, and the steps are written in
 Why: reviews were done by habit and not written down, so a step could be
 skipped. The audit files are working notes, and the repo is public.
 
-Decision: audits are saved under `.cc-suite/audits/` and kept out of git by
-`.gitignore`. Each task passes Pullo's checks, the Codex review, Vorenus
-verification, and the Posca ledger check before commit.
+Decision: the audit notes are kept in a local folder that `.gitignore` keeps
+out of git. Each task passes the builder's own checks, the Codex review, an
+independent verification, and a records check before commit.
 
 ## 2026-12-11: The Craft of Research pointers use chapter and section numbers
 
@@ -362,14 +361,14 @@ there is no code change. Pages for Beyond Feelings stay as they are.
 An outside web copy of a book was used in a review. That copy may not match
 the edition we own, so its results cannot be trusted.
 
-Decision: only the private copy (the book file we own, unpacked in
-`/home/web-ella/.claude/scratch-rr/`) may be used to check the book. Reviewers
+Decision: only the private copy (the book file we own, kept outside this repository)
+may be used to check the book. Reviewers
 and agents must never use web copies, search results, or any other copy.
 
 ## 2026-12-16: The rest of Unit 4 is five lessons in draft-and-repair order
 
 The owner approved the plan for the rest of Unit 4, with all four
-recommendations (plan: `.cc-suite/audits/plan-T31.md`, local file).
+recommendations (the plan is a local working note).
 
 Decision:
 - **Five lessons, u4-04 to u4-08**, in the order a writer works on a draft:
@@ -390,7 +389,7 @@ Before B2 is released, one Codex review covers the whole of Unit 4.
 ## 2026-12-16: "My own problem" mode on the private page, not saved, u4-08 only
 
 The owner asked for a "use my own problem" option for the u4-08 capstone, and
-approved the recommendations (plan: `.cc-suite/audits/plan-T34.md`, local file).
+approved the recommendations (the plan is a local working note).
 
 Decision:
 - **Private page only.** The option shows only when the page can ask the AI.
@@ -962,3 +961,71 @@ batches (at most 60%), and the common-word guess and "so" also for Units 1 to 5
 together. The "old text plus an added ending" count was measured once, by
 hand, against the earlier commits; it is not a test, because a test would have
 to keep the old option texts.
+
+## 2026-12-19: Close-out (step 5 of the course plan)
+
+The owner approved this step ("Yes to all", 2026-12-17). It adds the license
+files and a README, brings PLAN.md up to date, and checks the cases that were
+promised in "Done means".
+
+**Licenses.** `LICENSE` (MIT) covers the code. `content/LICENSE` holds the full
+CC BY 4.0 text and covers the lessons and exercises. The copyright line says
+"Reason Room authors", so no personal name is in the repo. The README says the
+book files are not in the repository.
+
+**Links that open on a lesson.** The site is one page, and GitHub Pages cannot
+serve a path like `/reason-room/u1-03` (it would show "404"). So a link names a
+lesson, or a part of one, after a `#`: `/reason-room/#u1-03`. Before this step
+the page ignored the address and always opened the remembered place. Now the
+`#id` wins on opening. An id that is not on the page is ignored, so an old or
+mistyped link opens the remembered place, or the first lesson if none is
+available. The page first remembers where the link led, and only then takes the
+`#id` off the address, so a later reload stays on that lesson. If the place
+cannot be remembered (blocked storage), the `#id` stays in the address so a
+reload still opens it. A `#id` pasted into the open page is followed the same
+way, and one rule decides which ids count, built from the screens actually
+drawn (an extra screen whose id clashes with a section id is left out, for
+links too). This is on both apps. The only thing saved because of it is the lesson id as the remembered place, and the
+saved-progress formats are unchanged.
+
+**What was checked, and how.** New tests in `src/ui/robust-page.test.ts` (jsdom,
+a simulated browser) cover: blocked browser storage (every read and write
+refused, and no storage at all) and full browser storage on the public app, and
+full claude.ai storage on the private page's store. In each case the lessons
+still show, an answer can be given, the page says "Not saved: ..." in a
+warning, and a later save works once there is room. They also cover links on
+the `/reason-room/` path, an unknown id, a broken `%` escape, and keyboard use
+(Tab order starts in the contents, Enter on a contents entry moves focus into
+the lesson, Space chooses an answer option, Enter and Space work on Previous
+and Next). A check of the style sheet makes sure no keyboard focus ring is
+hidden, and that boxes are full-width with border-box sizing.
+
+Phone width was checked in a real browser (Google Chrome, headless), with the
+built public site served under `/reason-room/` and the built private page,
+inside frames 360 and 320 pixels wide. Page width equalled the frame width, so
+there was no sideways scroll, with every lesson opened in turn and the three
+links `#u6-01`, `#u4-08` and `#u9-99` (an unknown id). That check does not
+cover answered questions with open explanations, the practice partner screen
+(it needs the AI), or other browsers.
+
+jsdom has no real layout or real keyboard focus rules (it does not draw a
+focus ring), so "focus is visible" rests on the style sheet check. Radio
+options are chosen with Space; Enter does not choose a radio option. Arrow keys
+move to the next radio option and choose it, as in every browser; a test sends
+them to a fresh question.
+
+**Close-out review fixes (Codex, 2026-12-19).** AI feedback on a given writing
+task now drops links too (as the own-problem and partner views already did), so
+a reply cannot carry the learner's answer to another site. The "Copy" heading
+of "my own problem" now uses the task's own label for the first box, and the
+AI prompt calls that box neutral "background she supplied". A separate
+finding about progress saving in `src/progress/store.ts` is on the waiting
+list, not fixed here.
+
+**Small fixes.** The first box of `u6-01-w2` "my own problem" was labelled
+"Your reader, their question, and your facts", which did not fit an issue with
+no reader. A task can now set `own_problem.context_label`; `u6-01-w2` uses
+"Your issue, what you noted, and your sources". Other tasks keep the old label.
+The review notes of u6-01 now record the finished
+book check, and older entries in this file no longer name local working files
+or team members.

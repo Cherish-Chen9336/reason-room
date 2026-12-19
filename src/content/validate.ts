@@ -220,7 +220,8 @@ export function validate(bundle: ContentBundle, opts: ValidateOptions = {}): str
         const o = t.own_problem as unknown
         if (typeof o !== 'object' || o === null || Array.isArray(o)) errors.push(`${w}: own_problem must be a block with a checklist`)
         else {
-          const { checklist, hints } = o as { checklist?: unknown; hints?: unknown }
+          const { checklist, hints, context_label } = o as { checklist?: unknown; hints?: unknown; context_label?: unknown }
+          if (context_label !== undefined) checkText(context_label, `${w} own_problem context_label`)
           if (!Array.isArray(checklist) || checklist.length === 0) errors.push(`${w}: own_problem checklist is empty`)
           else checklist.forEach((c, i) => checkText(c, `${w} own_problem checklist ${i + 1}`))
           if (hints !== undefined && (!Array.isArray(hints) || hints.length === 0)) errors.push(`${w}: own_problem hints must be a non-empty list, or left out`)
