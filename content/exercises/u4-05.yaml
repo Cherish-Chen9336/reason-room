@@ -6,11 +6,11 @@ quiz:
     prompt: 'A manager says: "Our new schedule works." Her evidence: in a survey, 40 of 50 staff said they like it. Which sentence says what this evidence does NOT show?'
     options:
       - id: u4-05-q1-a
-        text: It does not show that the schedule saves time or improves work, because staff were asked only whether they like it.
+        text: It does not show that the schedule improves work.
         correct: true
         why: It names something the claim needs, "works", that the survey did not measure. This is a limit of the evidence.
       - id: u4-05-q1-b
-        text: It shows that most staff like the schedule.
+        text: It shows that most of the 50 staff like the new schedule.
         why: This is what the evidence shows. A limit says what the evidence cannot show.
       - id: u4-05-q1-c
         text: The survey is good evidence.
@@ -21,14 +21,14 @@ quiz:
     prompt: 'A cafe owner says: "Our new loyalty card works." Her evidence: 120 cards were handed out in the first month. What does this show for her claim?'
     options:
       - id: u4-05-q2-a
-        text: It shows that customers accepted the card, but not that the card made them buy more often.
+        text: It shows customers took the card, not that it made them buy more.
         correct: true
         why: Cards taken is a start, not a result. To support "works" she needs evidence of changed buying, such as visits per customer before and after.
       - id: u4-05-q2-b
-        text: It shows the card works, because 120 is a large number.
+        text: It shows the card works, because 120 cards in one month is a large number.
         why: The number says how many cards were taken. A large number does not turn that into buying more.
       - id: u4-05-q2-c
-        text: It shows nothing, because handing out cards is not evidence.
+        text: Nothing follows from the count, because giving out cards proves nothing.
         why: It is evidence of uptake, and it is true. It is only not enough for the claim "works".
   - id: u4-05-q3
     version: 1
@@ -36,11 +36,11 @@ quiz:
     prompt: 'You say in an interview that you "led a successful project". Your evidence: you were the named lead, and it finished on time. You have no quality figures and no time to get them. What is the best way to answer?'
     options:
       - id: u4-05-q3-a
-        text: Say what you did and that it finished on time, and say plainly that you do not have quality figures.
+        text: Say you were the lead, it finished on time and you have no quality figures.
         correct: true
         why: This gives the evidence you have, states the limit, and does not claim "successful". The listener knows what is supported and what is not.
       - id: u4-05-q3-b
-        text: Say it was a success, since the interviewer cannot check.
+        text: Say it was a success and hope the interviewer cannot check it.
         why: The evidence supports "on time", not "successful". Claiming more than you can show is dishonest, even if nobody can check.
       - id: u4-05-q3-c
         text: Leave this project out, since the evidence is incomplete.

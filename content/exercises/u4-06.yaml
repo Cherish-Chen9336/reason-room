@@ -13,7 +13,7 @@ quiz:
         text: The two bakeries on our street open at 6 a.m. and sell more.
         why: This is the reason, the fact the owner offers. The link is the idea that makes that fact support the claim.
       - id: u4-06-q1-c
-        text: The sales figures of the other bakeries are correct.
+        text: The other bakeries' sales figures are correct.
         why: This is an assumption about the facts. It is not the step from the facts to the claim, so it is not the link.
   - id: u4-06-q2
     version: 1
@@ -21,14 +21,14 @@ quiz:
     prompt: 'A manager writes: "We should give Priya the night task, because she has used the old billing system longer than anyone." The link is: "The person with the most experience will do the task best." Which fact most clearly puts in doubt that the link applies to this case?'
     options:
       - id: u4-06-q2-a
-        text: The night task uses the new billing system, which works very differently from the old one.
+        text: The night task uses a new billing system that works differently.
         correct: true
         why: The link talks about experience with the task. Priya's experience is with a different system, so it may not count as experience with this task. The rule is fine, but this case may not fit it.
       - id: u4-06-q2-b
-        text: Priya says she likes working in the daytime.
+        text: Priya has said she would rather do the same work on a day shift, not at night.
         why: This is a fact about what Priya prefers. It is not about whether her experience fits the task, so it does not touch the link.
       - id: u4-06-q2-c
-        text: Her colleagues have used the old system for less time than Priya.
+        text: Her colleagues have used the old system for less time than Priya has.
         why: This fits the link and the claim. It does not put in doubt that her experience counts for this task.
   - id: u4-06-q3
     version: 1
@@ -36,14 +36,14 @@ quiz:
     prompt: 'A team lead writes: "We should switch all our invoices to the cheapest billing software. It costs half as much as our current one." The link is: "Choose the cheaper software when it does the same job." She then finds that the cheaper software cannot send reminders to late payers, and sending those reminders is a large part of the team''s work. Which repair is best?'
     options:
       - id: u4-06-q3-a
-        text: Change the claim, for example to "We should pick the cheapest software that can also send reminders", and compare the packages that can.
+        text: Change the claim so that it names the cheapest software that can send reminders.
         correct: true
         why: The link holds only when the software does the same job. The new claim keeps the idea of saving money and stays within what the link can support.
       - id: u4-06-q3-b
-        text: Keep the claim and add that cost matters more than anything else.
+        text: Keep the claim and add that cost matters more than the other needs of the team.
         why: This does not touch the gap. The link was about doing the same job, and that has not changed. It only declares the gap unimportant.
       - id: u4-06-q3-c
-        text: Remove the link from the text, so that nobody asks about reminders.
+        text: Remove the link from the text so no one asks about reminders.
         why: Whether the reader needs the link said is a separate decision. Removing it does not repair anything, and the reader may find the gap later.
 writing:
   - id: u4-06-w1

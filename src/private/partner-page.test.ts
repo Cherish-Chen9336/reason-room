@@ -153,7 +153,7 @@ async function doRealSaves(user: Person, w: World) {
   await user.type(await lesson.findByRole('textbox', { name: 'Your answer' }), GIVEN_ANSWER)
   await user.click(button(lesson, 'Save my answer'))
   await lesson.findByRole('button', { name: /Saved/ })
-  await user.click(lesson.getByRole('radio', { name: /Most of those hires joined one supportive/ }))
+  await user.click(lesson.getByRole('radio', { name: /Most buddy hires joined one supportive team/ }))
   await lesson.findByText(/Correct\./)
   // Another lesson, then back to the partner screen.
   const links = [...document.querySelectorAll<HTMLElement>('nav.toc > ol > li > button.toc-link')]

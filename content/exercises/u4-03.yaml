@@ -6,14 +6,14 @@ quiz:
     prompt: 'In this course, what is a research problem?'
     options:
       - id: u4-03-q1-a
-        text: Something your reader cares about that is not yet settled or understood.
+        text: Something a reader cares about that is unsettled or not well understood.
         correct: true
         why: A research problem is a gap in knowledge that matters to a reader and that your work can help to settle.
       - id: u4-03-q1-b
-        text: Anything that makes your project hard to finish.
+        text: A difficulty that makes your project hard to finish on time.
         why: This is a practical difficulty, not a research problem. A research problem is a gap in what people know.
       - id: u4-03-q1-c
-        text: A topic that you find interesting.
+        text: A subject that you find very interesting.
         why: A topic names an area. It does not say what is missing or who needs it.
   - id: u4-03-q4
     version: 1
@@ -21,14 +21,14 @@ quiz:
     prompt: 'A bakery owner is deciding whether to open on Sundays. Which statement names a gap and the cost of not knowing it?'
     options:
       - id: u4-03-q4-a
-        text: The owner does not know how many customers would come on Sundays. Without that number, she cannot tell whether sales would cover extra staff costs.
+        text: She lacks a Sunday customer estimate, so she cannot tell whether sales would cover extra staffing.
         correct: true
         why: This names the missing fact (how many people would come) and what the owner cannot decide without it.
       - id: u4-03-q4-b
-        text: Sunday opening is a popular topic for small shops.
+        text: Sunday opening is a popular topic that many small shops write about, and owners often ask readers about it.
         why: This names a topic. It says nothing about what is missing or who is hurt by not knowing.
       - id: u4-03-q4-c
-        text: The bakery has too few workers.
+        text: The oven in the bakery is too small for a busy Sunday.
         why: This is trouble in the world. It is not a gap in what anyone knows.
   - id: u4-03-q3
     version: 1
@@ -36,14 +36,14 @@ quiz:
     prompt: 'A writer says: "I will study why riders prefer one bus stop. Readers will find it good to know." What is the main weakness?'
     options:
       - id: u4-03-q3-a
-        text: The writer has not shown who needs the answer or what it would help them decide or understand, so the consequence is empty.
+        text: The writer names no reader who would use the answer.
         correct: true
         why: A real consequence shows a reader who would decide something or understand something new, such as a transit office that places stops. Here the writer names no such reader and no such use.
       - id: u4-03-q3-b
-        text: A research problem should never name a reader.
+        text: Naming a reader makes the research unfair; a problem should never do it.
         why: A good problem needs a reader who is named. The weakness here is that no one is named.
       - id: u4-03-q3-c
-        text: The writer should pick a bigger claim, such as world peace.
+        text: The writer needs a much bigger topic, such as world peace.
         why: A bigger claim does not give the answer anyone to act on. The consequence needs a real person or group.
 writing:
   - id: u4-03-w1

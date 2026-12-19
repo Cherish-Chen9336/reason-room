@@ -25,7 +25,7 @@ quiz:
         correct: true
         why: An estimate is a judgment. Its quality depends on its reasons, not on the right to hold it.
       - id: u1-05-q2-b
-        text: Colleagues should not share opinions at work, because it causes arguments.
+        text: Opinions cause arguments at work, so colleagues should keep them to themselves.
         why: Sharing opinions is normal and useful. The problem is the claim that all opinions are equally good.
       - id: u1-05-q2-c
         text: Estimates are matters of taste, so there is nothing more to discuss.

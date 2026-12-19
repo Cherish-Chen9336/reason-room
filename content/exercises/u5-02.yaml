@@ -9,14 +9,14 @@ quiz:
       blaming, and keeps the facts?
     options:
       - id: u5-02-q1-a
-        text: You are lazy and never clean up.
+        text: Lazy people like you never clean up; the sink is always full.
         why: This is a label. "Lazy" and "never" go beyond what was observed. What was observed is dishes in the sink on 5 of 7 mornings.
       - id: u5-02-q1-b
-        text: On 5 of 7 mornings last week there were dishes in the sink. Can we agree on a time each evening to clear it?
+        text: Dishes were in the sink on 5 of 7 mornings, so can we agree a time to clear them?
         correct: true
         why: It says what happened, with the real count, and asks for a plan. It does not call anyone a name.
       - id: u5-02-q1-c
-        text: Some people in this house do not care about others.
+        text: Some people in this house do not care about anyone but themselves.
         why: This is blame in vague words. It gives no fact and no request, and it will feel like an attack.
   - id: u5-02-q2
     version: 1
@@ -29,11 +29,11 @@ quiz:
       honest side of the line?
     options:
       - id: u5-02-q2-a
-        text: Lead with the 5 minutes saved per job, which you measured and she cares about. State the real price, $900. Leave out the ink hope or say that it is not shown.
+        text: Lead with the five minutes saved per job, give the $900 price and describe ink savings as a hope.
         correct: true
         why: It changes the order to suit her, and every fact stays true. The ink idea is a hope without figures, so it is not used as a reason.
       - id: u5-02-q2-b
-        text: Lead with ink savings of about $150 a year, because managers like cost cuts.
+        text: Open with ink savings of about $150 a year, since managers like cost cuts and big numbers in a request.
         why: You have no figures for ink. Presenting an unmeasured $150 saving as if it were established invents evidence. A hope may be called a hope, but not given a figure.
       - id: u5-02-q2-c
         text: Say the printer costs "under $700", because that sounds easier to approve.
@@ -48,7 +48,7 @@ quiz:
       B cares most about price. Which plan uses the lesson best?
     options:
       - id: u5-02-q3-a
-        text: Tell Parent A about the progress notes first and Parent B about the price first. Give both the full facts, including the rise from $20 to $25.
+        text: Lead with progress notes for Parent A and the price for Parent B, giving both every fact.
         correct: true
         why: Each message leads with what that parent cares about, and both parents get every fact that could change their decision. Only the order and the emphasis change.
       - id: u5-02-q3-b

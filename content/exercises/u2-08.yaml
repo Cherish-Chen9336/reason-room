@@ -28,7 +28,7 @@ quiz:
         text: Agree, because the actor is famous and many people already trust the actor.
         why: Fame is not expertise in this topic.
       - id: u2-08-q2-c
-        text: Reject the diet, because the actor is not a doctor and has no training.
+        text: Reject the diet at once, since an actor has no medical training or degree.
         why: The claim could still be true. The missing expertise means the claim needs support, not that it is false.
   - id: u2-08-q3
     version: 1

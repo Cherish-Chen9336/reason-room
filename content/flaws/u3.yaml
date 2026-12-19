@@ -9,15 +9,15 @@
     habits are other people's problem."
   options:
     - id: f-u3-001-a
-      text: It trusts a flattering label about oneself and skips the unpleasant answers.
+      text: It trusts a flattering self-label, so it skips the unpleasant answers.
       correct: true
       why: The speaker ignores what others say and does not test the label. A habit that is not looked at still affects the meeting.
     - id: f-u3-001-b
-      text: "No flaw: the speaker knows themselves best, so no check is needed."
+      text: "No flaw: the speaker is open-minded, and open-minded people have no unpleasant habits."
       why: Knowing yourself takes honest questions, including unpleasant ones. A pleasant belief is not a check.
     - id: f-u3-001-c
-      text: It rejects the plan only because of who proposed it.
-      why: No plan or proposer is mentioned. The error is relying on a flattering label instead of an honest self-check.
+      text: It relies on a check done at an earlier meeting.
+      why: The speaker reports no earlier check. The error is relying on a flattering label instead of an honest self-check now.
 - id: f-u3-002
   version: 1
   lesson: u3-01
@@ -29,14 +29,14 @@
     shopping trip. I will sleep on it and read the details tomorrow."
   options:
     - id: f-u3-002-a
-      text: "No flaw: the speaker faces an unpleasant habit, predicts the situation, and makes a plan."
+      text: "No flaw: the speaker plans ahead against a habit in one situation."
       correct: true
       why: The speaker names the habit, the situation where it appears, and one step to prevent the error.
     - id: f-u3-002-b
-      text: It rejects a good offer only because of a feeling.
+      text: It rejects a good offer on a feeling about the salesperson, not on its terms.
       why: The speaker does not reject the offer. The plan is to delay and read the details.
     - id: f-u3-002-c
-      text: It overgeneralizes from one purchase to all purchases.
+      text: It assumes that what happened on one shopping trip happens on every trip.
       why: The speaker names a clear pattern, being friendly and tired, not a single event.
 - id: f-u3-003
   version: 1
@@ -48,14 +48,14 @@
     plan and wants me to fail. I will not ask him anything. It is clear."
   options:
     - id: f-u3-003-a
-      text: It treats a guess about what a reaction means as a fact, and skips the check.
+      text: It treats a guess about what a reaction means as a fact, so it skips the check.
       correct: true
       why: Tapping a pen and not smiling can mean many things, such as being tired or thinking hard. The speaker names one meaning and refuses to check.
     - id: f-u3-003-b
-      text: "No flaw: tone and body language show what people feel."
+      text: "No flaw: the tone and body language clearly show what people feel."
       why: These are clues, not proof. The same behavior can have different causes.
     - id: f-u3-003-c
-      text: It ignores what the person said and only looks at what they did.
+      text: It ignores what Omar said and looks only at what he did.
       why: The scene does not say Omar said anything. The problem is jumping to one meaning, not choosing the wrong kind of clue.
 - id: f-u3-004
   version: 1
@@ -69,14 +69,14 @@
     either fits, or whether something else is happening."
   options:
     - id: f-u3-004-a
-      text: "No flaw: the speaker states what was seen, gives more than one meaning, and plans to check."
+      text: "No flaw: Mia's short message has more than one plausible explanation."
       correct: true
       why: The speaker notes the words and what was left out, offers two possible meanings, and plans to ask.
     - id: f-u3-004-b
-      text: It decides what Mia feels without enough evidence.
+      text: It decides that Mia is worried about the cost from one short message, and acts on it.
       why: The speaker does not decide. Two reasons are offered, and the plan is to ask.
     - id: f-u3-004-c
-      text: It ignores what Mia left out of her message.
+      text: It ignores what Mia left out and relies on the words she sent.
       why: The speaker notices that the joke and the trip were missing, and uses them as clues.
 - id: f-u3-005
   version: 1
@@ -89,14 +89,14 @@
     cover everything, nobody can say I left something out."
   options:
     - id: f-u3-005-a
-      text: It takes on too many aspects for the time, so every point will be shallow.
+      text: Five minutes leaves too little time to support six points with evidence.
       correct: true
       why: Six aspects in five minutes leaves no room for evidence. A reader who knows the issue will see the gaps.
     - id: f-u3-005-b
-      text: "No flaw: covering every aspect is the most complete way to treat an issue."
+      text: "No flaw: covering each aspect is the most complete and fair way to treat an issue in a talk."
       why: Completeness in a short time means shallow treatment. Choosing one or two aspects gives depth.
     - id: f-u3-005-c
-      text: It states a conclusion before any evidence.
+      text: It states a conclusion before looking at evidence.
       why: The speaker states no conclusion. The problem is how much the talk tries to cover.
 - id: f-u3-006
   version: 1
@@ -110,14 +110,14 @@
     hours on school nights? I will mention the other aspects as left out."
   options:
     - id: f-u3-006-a
-      text: "No flaw: the speaker lists aspects, picks one that fits the time, and writes an open question."
+      text: "No flaw: the sleep question is narrow enough to study in one week."
       correct: true
       why: The speaker follows the steps and is honest about what is left out. The question can be answered with evidence.
     - id: f-u3-006-b
-      text: It leaves out important aspects, so its answer cannot be trusted.
+      text: Important aspects are left out, so the school cannot trust the answer it gets.
       why: Leaving out aspects is part of the method. The speaker says which ones are left out, and the question is clear.
     - id: f-u3-006-c
-      text: It writes a loaded question that already contains the answer.
+      text: "Its question is loaded: it already has the answer to the issue built into it."
       why: The question asks how much students sleep. It does not assume the school start is the cause.
 - id: f-u3-007
   version: 1
@@ -130,15 +130,15 @@
     desks cut back pain. So the answer is clear: they work."
   options:
     - id: f-u3-007-a
-      text: It relies on sources that sell the product, without checking their purpose or looking for other kinds of source.
+      text: It trusts sellers and never checks the basis of their claim.
       correct: true
       why: Sellers gain if you believe the claim. All three sources share that interest. The speaker needs sources with nothing to sell, and the evidence behind the claim.
     - id: f-u3-007-b
-      text: "No flaw: three sources that agree make the answer certain."
+      text: "No flaw: the speaker checked three sellers' reports, enough to settle the question."
       why: The three sellers share the same interest, and nothing shows that they checked the claim separately. They may be repeating one sales message.
     - id: f-u3-007-c
-      text: It rejects the sources only because the companies are paid.
-      why: The speaker accepts the sources. The problem is that the purpose was never checked.
+      text: It dismisses all three reports because the companies sell desks.
+      why: The speaker accepts the sources. The problem is that their purpose was never checked, not that they were rejected.
 - id: f-u3-008
   version: 1
   lesson: u3-04
@@ -152,11 +152,11 @@
     in summer, and that we cannot say yet about winter."
   options:
     - id: f-u3-008-a
-      text: "No flaw: the speaker used different kinds of source, stopped when sources repeated, and said what is unknown."
+      text: "No flaw: the speaker used several sources, stopped at repeated findings and stated the limit."
       correct: true
       why: The speaker used records, people, and an informed view. New sources added nothing, and the limit is stated.
     - id: f-u3-008-b
-      text: It stops too early, because a good inquiry must read every article on the subject.
+      text: The speaker stopped too soon and should read every article, even those that repeat earlier findings.
       why: Nobody can read everything. Stopping when sources only repeat is reasonable, and the speaker also covered several kinds of source.
     - id: f-u3-008-c
       text: It hides the missing winter data so the claim sounds stronger.
@@ -173,15 +173,15 @@
     team in our pilot. I am sure."
   options:
     - id: f-u3-009-a
-      text: It makes fun of the other side's view, then claims far more than one pilot team can support, with total sureness.
+      text: It mocks the other side's view, then claims far more than one pilot can support.
       correct: true
       why: The other side is not stated fairly, and "every team and every company" goes beyond the evidence. One team does not support a claim about all.
     - id: f-u3-009-b
-      text: "No flaw: a pilot that worked proves the change works everywhere."
+      text: "No flaw: it shows that a good pilot proves the change works everywhere."
       why: One team is a small sample that may not be typical. It cannot support a claim about every team.
     - id: f-u3-009-c
-      text: It judges the idea by who holds it instead of by its reasons.
-      why: The speaker does not reject the idea because of who holds it. The problems are the unfair summary and the exaggerated claim.
+      text: It gives no reason for the speaker's view on the change.
+      why: The speaker does give a reason, the pilot result. The problems are the unfair summary and the exaggerated claim.
 - id: f-u3-010
   version: 1
   lesson: u3-05
@@ -196,12 +196,12 @@
     use. I would test it for another month."
   options:
     - id: f-u3-010-a
-      text: "No flaw: the speaker names the claim and reasons, tests each one, and states a limited view with a level of sureness."
+      text: "No flaw: after a trial week, this printer looks risky for heavy use."
       correct: true
       why: Each reason is tested. The view says what it covers, gives a level, and says what to do to learn more.
     - id: f-u3-010-b
-      text: It accepts Mara's claim only because she is a coworker.
+      text: It accepts Mara's claim because she is a coworker the speaker trusts.
       why: The speaker tests each reason and finds one weak. Mara's role does not decide anything.
     - id: f-u3-010-c
-      text: It claims certainty about all printers from one trial.
+      text: One trial week makes the speaker sure about every printer.
       why: The view is about "our heavy use" and "more likely than not". It does not claim certainty about all printers.

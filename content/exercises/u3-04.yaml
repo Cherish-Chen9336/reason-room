@@ -6,11 +6,11 @@ quiz:
     prompt: 'Ravi wants to know how many books were borrowed from his town library last year. Which source fits best?'
     options:
       - id: u3-04-q1-a
-        text: The library's own yearly count of loans.
+        text: The library's own yearly count of all loans.
         correct: true
         why: He needs a number. The group that keeps the count is the closest source to it.
       - id: u3-04-q1-b
-        text: A short overview of how libraries work.
+        text: A short overview of how public libraries work in general.
         why: An overview gives background. It will not give this town's number.
       - id: u3-04-q1-c
         text: What his neighbor says about how often people borrow books.
@@ -21,11 +21,11 @@ quiz:
     prompt: 'A page says "Our tea lowers stress in a week." The page is made by the company that sells the tea. What is the best next step?'
     options:
       - id: u3-04-q2-a
-        text: Ask what evidence the page shows, and look for a source with nothing to sell.
+        text: Ask what evidence it shows, then find a source with nothing to sell.
         correct: true
         why: The seller gains if you believe it. That is a reason to check harder, not a proof that it is false.
       - id: u3-04-q2-b
-        text: Reject it at once, because sellers always lie.
+        text: Reject it at once. Sellers always lie to make money from buyers.
         why: A source with a reason to persuade may still be right. It needs a check, not a rejection.
       - id: u3-04-q2-c
         text: Accept it, because the company knows its own tea.
@@ -36,14 +36,14 @@ quiz:
     prompt: 'Nia read eight sources about a new school schedule. Half say it helps and half say it hurts. The studies are small. What should she write?'
     options:
       - id: u3-04-q3-a
-        text: What she found, what is still unknown and why, and what would settle it.
+        text: What she found, what is unknown and why, plus what would settle it.
         correct: true
         why: This is honest. It tells the reader how much is known and what to look for next.
       - id: u3-04-q3-b
-        text: That the schedule works, because the more recent sources say so.
+        text: That the schedule works, going by the newer sources.
         why: Newer is not always better. The evidence is split, so a firm answer would be too strong.
       - id: u3-04-q3-c
-        text: Nothing, because without a clear answer the research failed.
+        text: Nothing. With no clear answer the research failed.
         why: An open result is still a result. Saying what is unknown is useful to the reader.
 writing:
   - id: u3-04-w1

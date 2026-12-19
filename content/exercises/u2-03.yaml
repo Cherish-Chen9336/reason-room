@@ -25,7 +25,7 @@ quiz:
         correct: true
         why: A crowd can choose for many reasons, such as price, habit, or copying one another. The claim needs reasons about the paint.
       - id: u2-03-q2-b
-        text: The neighbor should not talk about paint unless they work as a painter.
+        text: Only a professional painter should ever give an opinion on paint.
         why: Talking about paint is fine. The weakness is in the reason given.
       - id: u2-03-q2-c
         text: Nobody on the street knows enough about paint to choose well.

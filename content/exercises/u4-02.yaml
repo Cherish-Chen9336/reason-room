@@ -54,11 +54,11 @@ quiz:
     prompt: 'A town office is reviewing the opening hours of a pool. Hana wants her study to help. What should she do first?'
     options:
       - id: u4-02-q4-a
-        text: Find out what choice the office is stuck on and what it would need to know.
+        text: Find out what choice the office is stuck on and what it needs.
         correct: true
         why: The question should come from the reader's stuck choice. Then the study can help the office.
       - id: u4-02-q4-b
-        text: Collect every fact she can find about pools.
+        text: Collect each fact she can find about pools and their opening hours.
         why: Without a reader's need, she has no way to tell which facts matter.
       - id: u4-02-q4-c
         text: Pick the pool question she finds most interesting.
@@ -73,8 +73,8 @@ quiz:
         correct: true
         why: The answer bears on her choice, and counts of staff and arrivals can settle it.
       - id: u4-02-q5-b
-        text: What time does the clinic open?
-        why: She already knows this. One quick look gives the answer, and it does not help her choose.
+        text: What time does the clinic open on a Monday morning?
+        why: The opening time alone cannot tell her whether Monday needs more staff or why waits are long. It does not help her choose.
       - id: u4-02-q5-c
         text: Would people everywhere be healthier with more clinics?
         why: Too big. No study of one clinic could settle it, and it does not help her choice.
@@ -84,12 +84,12 @@ quiz:
     prompt: 'The school kitchen manager must choose next term''s lunch menu. Kofi wants to ask why fewer students buy lunch. What should he ask before he collects evidence?'
     options:
       - id: u4-02-q6-a
-        text: Which menu choices is she considering, and what would she need to know to compare them?
+        text: Which menu choices is she considering, and what would she need to compare them?
         correct: true
         why: This shows what is stuck for her. Kofi can then shape his question to fit it.
       - id: u4-02-q6-b
-        text: Whether she will approve his topic, so he can start collecting all lunch sales records.
-        why: Approval does not tell him what she needs. Collecting everything is not a plan.
+        text: Whether he can use the sales records and let those figures decide the menu.
+        why: The figures alone cannot tell him which choices the manager faces. Permission to use them is not a plan for her choice.
       - id: u4-02-q6-c
         text: Nothing. His own curiosity is a good enough guide.
         why: His curiosity is honest. But it does not tell him what the reader needs.
@@ -99,14 +99,14 @@ quiz:
     prompt: 'Hana lists three possible reasons few workers use the pool: the hours, the price, and another pool. She has three weeks. What should she do next?'
     options:
       - id: u4-02-q7-a
-        text: Keep the reasons she can test with evidence she can collect in three weeks, and narrow the question to them.
+        text: Keep the reasons she can test in three weeks and narrow the question to them.
         correct: true
         why: A smaller question that she can answer helps the office more than a large one she cannot finish.
       - id: u4-02-q7-b
-        text: Study all three in full, even if she cannot finish.
+        text: Study the three in full, even if she cannot finish before the office needs an answer.
         why: An unfinished study gives the office no answer to use.
       - id: u4-02-q7-c
-        text: Choose the reason she thinks is true and look only for facts that agree.
+        text: Pick the reason she likes best and collect only the facts that support that reason.
         why: This is a guess, not a test. She should also look for evidence that counts against it.
 writing:
   - id: u4-02-w1

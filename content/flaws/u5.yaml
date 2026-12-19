@@ -13,11 +13,11 @@
       text: It opens with praise that the speaker does not mean.
       why: There is no praise in the opening. The problem is a different one.
     - id: f-u5-001-b
-      text: It states a guess about her view as if it were known, and it opens from the disagreement, so she is likely to become defensive.
+      text: It presents a guess about the manager's view as a fact and opens by challenging her.
       correct: true
       why: The speaker has never discussed it with her, so "she thinks" is a guess. The opening also answers nothing she has said. A shared point, such as both wanting the work done well, would answer something she cares about.
     - id: f-u5-001-c
-      text: "No flaw: being direct about the disagreement is the honest way to open."
+      text: "No flaw: opening with the disagreement is the most honest and direct way to make a request."
       why: Honesty does not need an accusation. The speaker can state the request clearly and still start from something true that both hold.
 - id: f-u5-002
   version: 1
@@ -34,13 +34,13 @@
     not know what she will answer, so I will ask her."
   options:
     - id: f-u5-002-a
-      text: It flatters the owner in order to get a yes.
+      text: It flatters the owner by repeating her own words, only to get her to say yes to the request.
       why: It repeats something she said herself, and the speaker has the experience to match it. This is a shared point and not praise.
     - id: f-u5-002-b
-      text: It hides the request until the end.
-      why: The request, to spend part of the week on cake decorating, is stated clearly in the opening.
+      text: It assumes the owner has already agreed to the change.
+      why: The applicant explicitly leaves the decision to the owner. The request is stated clearly in the opening.
     - id: f-u5-002-c
-      text: "No flaw: it begins with a point the owner has stated and the speaker truly holds, then states the request clearly and treats her answer as unknown."
+      text: "No flaw: after naming a shared aim, the applicant asks for time to decorate cakes."
       correct: true
       why: The shared point is known from her website, it is true of the speaker's own record, and the request is in plain words. The speaker does not pretend to know how she will answer.
 - id: f-u5-003
@@ -61,11 +61,11 @@
       text: It gives the two leaders different first reasons, and that is not allowed.
       why: A different first reason for each listener is fair when each reason is true and believed. The fault is elsewhere.
     - id: f-u5-003-b
-      text: The first reasons are fair, but it tells one leader a fact that could change her decision and does not tell the other.
+      text: The opening reasons are fair. Hiding the possible delay from the project lead could change her decision.
       correct: true
       why: The 2-day delay is a must-tell fact for both leaders. The delay could affect the project lead's decision too, which is why the speaker expects an objection. Only the order and the emphasis may differ between listeners, not the facts each one gets.
     - id: f-u5-003-c
-      text: "No flaw: both first reasons are true, so the whole plan is adapting."
+      text: "No flaw: both opening reasons are true, so the speaker treats both leaders fairly."
       why: True first reasons are not enough. A plan that gives one listener fewer facts than the other has crossed the line, even when every sentence is true.
 - id: f-u5-004
   version: 1
@@ -82,13 +82,13 @@
     not believe."
   options:
     - id: f-u5-004-a
-      text: It softens the facts by calling the barking a small matter.
+      text: It plays the facts down by calling the barking a minor thing that most neighbors would find easy to ignore.
       why: It does not. It gives the hours, the number of mornings and the effect on the baby.
     - id: f-u5-004-b
-      text: It flatters the neighbor to get what the speaker wants.
-      why: It repeats a concern he stated himself. That is not praise, and the request is stated plainly.
+      text: It blames the neighbor for the barking, so he will take it as an attack.
+      why: The message does not blame him. It states what happened, with counts, and asks for a plan.
     - id: f-u5-004-c
-      text: "No flaw: it names the problem with counts and not blame, leads with something the neighbor cares about, and keeps the facts true."
+      text: "No flaw: it reports four mornings of barking and blames no one, and the facts stay true."
       correct: true
       why: The label is replaced by what happened, which is 4 mornings, 6 to 8 a.m., and the baby woke. It uses the neighbor's own stated concern accurately. No fact is changed and none that matters is hidden.
 - id: f-u5-005
@@ -104,14 +104,14 @@
     is a guess."
   options:
     - id: f-u5-005-a
-      text: It gives a number when the question needs a longer story.
+      text: It gives a figure when the interviewer needs the full story.
       why: A short answer with a number is fine. The problem is where the number comes from.
     - id: f-u5-005-b
-      text: It states a guess as if it were known, to avoid saying "I don't know".
+      text: It states a guess as a fact to avoid saying "I don't know".
       correct: true
       why: The speaker has no basis for the number. If it is wrong, the manager may stop trusting the rest. A plain "I don't know", with what is known and a day to find out, is the honest answer.
     - id: f-u5-005-c
-      text: "No flaw: a number is more useful in an interview than an admission that you do not know."
+      text: "No flaw: it gives a number, which is more useful than the admission that you do not know."
       why: A number helps only when there is evidence behind it, or when it is clearly marked as a guess. Here the number has no evidence behind it and is presented as known.
 - id: f-u5-006
   version: 1
@@ -128,13 +128,13 @@
     tell you on Thursday.'"
   options:
     - id: f-u5-006-a
-      text: It claims that the layout caused the faster picking.
+      text: It claims that the new layout caused the faster picking in those two weeks.
       why: It does not. The reply says plainly that the cause is not yet known.
     - id: f-u5-006-b
-      text: It does not answer the question, because it promises a later answer.
+      text: It puts off answering the question and gives the manager no real figures.
       why: It answers first, with the figures. The later comparison is only about the part that is still unknown.
     - id: f-u5-006-c
-      text: "No flaw: it answers first with the figures, says what it cannot yet say and why, and gives a next step with a day."
+      text: "No flaw: it gives the figures, says what is not known and names a day."
       correct: true
       why: Each statement is true of the log. The speaker does not claim a cause, does not guess, and gives the manager a day when more will be known.
 - id: f-u5-007
@@ -151,14 +151,14 @@
     her then."
   options:
     - id: f-u5-007-a
-      text: Every sentence is true, but it leaves out a fact that could change her decision, and it will be told only if she asks.
+      text: The speaker tells the truth but leaves out a fact that could change the sister's decision.
       correct: true
       why: The job ends in 3 months, so repayments from pay may stop before $500 is repaid. This could change her decision, so she should hear it from the speaker first.
     - id: f-u5-007-b
-      text: It starts from something the sister said, which is flattery.
-      why: It repeats a point she stated herself, and the speaker truly holds it. That is a shared point and not flattery.
+      text: It pushes her to decide at once, before she has time to think about it.
+      why: The opening does not push her. It repeats her own limit and offers a repayment plan, and she can answer in her own time.
     - id: f-u5-007-c
-      text: "No flaw: every statement is true, so nothing is hidden."
+      text: "No flaw: every statement the sister hears is true."
       why: True sentences can still hide a fact. A fact that could change the decision belongs in the opening.
 - id: f-u5-008
   version: 1
@@ -176,12 +176,12 @@
     all the facts and we have a date."
   options:
     - id: f-u5-008-a
-      text: "It fails, because the speaker did not get a yes."
+      text: "It fails: the speaker did not get a yes."
       why: A yes is not the only fair result. A smaller yes, "not yet", or a no after hearing the true facts is also fair. Here Mr. Rios decided with the true facts, and a day to talk again is agreed.
     - id: f-u5-008-b
-      text: It hides how little experience the speaker has with senior listeners.
+      text: The speaker conceals a lack of experience with senior listeners by stressing five team talks.
       why: It does not. The speaker says plainly that they have never presented to anyone senior.
     - id: f-u5-008-c
-      text: "No flaw: it starts from a point he stated, tells him the fact against the request, asks for a small first step, and accepts not yet with a date."
+      text: "No flaw: the speaker admits the experience gap, asks for ten minutes and agrees when to ask again."
       correct: true
       why: Each part of the speaker's honest persuasion is there, and the end is fair. The request was small enough for the facts to support.

@@ -6,14 +6,14 @@ quiz:
     prompt: 'Which is the best reason to look at the unpleasant answers in a self-check, too?'
     options:
       - id: u3-01-q1-a
-        text: A habit you do not look at still affects your thinking, and you cannot guard against it.
+        text: A habit you ignore still affects your thinking.
         correct: true
         why: A hidden habit keeps working. You can only plan against a habit that you have seen.
       - id: u3-01-q1-b
-        text: Unpleasant answers show that you are a bad thinker.
+        text: Bad answers prove you are a poor thinker, and the unpleasant ones matter most.
         why: A self-check is a map of how your mind tends to work. It does not rank you as good or bad.
       - id: u3-01-q1-c
-        text: Pleasant answers are always false.
+        text: Only unpleasant answers can be true; pleasant ones can be skipped.
         why: Pleasant answers can be true. The point is to be honest about all of them.
   - id: u3-01-q2
     version: 1
@@ -21,26 +21,26 @@ quiz:
     prompt: 'Sam knows he decides too fast when he is rushed. A big purchase is coming up and he has one hour. What is the best use of his self-knowledge?'
     options:
       - id: u3-01-q2-a
-        text: Make a small plan, such as writing down two reasons to wait before he agrees to anything.
+        text: Write down two reasons to wait, so he does not agree too fast.
         correct: true
         why: He has named a situation, a likely error, and one small step. That is a warning plan.
       - id: u3-01-q2-b
-        text: Decide quickly, because he already knows he is fast.
+        text: Decide quickly, because he already knows he is fast and the offer may end.
         why: Knowing a habit is only useful if you act on it. Here he would repeat the habit.
       - id: u3-01-q2-c
-        text: Worry about it, but change nothing.
-        why: Worry does not prevent the error. A concrete step does.
+        text: Feel bad about the habit, but buy the item as planned.
+        why: Feeling bad does not prevent the error. A concrete step does.
   - id: u3-01-q3
     version: 1
     difficulty: 2
     prompt: 'Nina says: "I checked my habits last year and I am open-minded. I do not need to check again." What is the weakness?'
     options:
       - id: u3-01-q3-a
-        text: It treats one pleasant answer as true in every situation and for all time.
+        text: It treats one pleasant answer as true in every situation and forever.
         correct: true
         why: Habits are stronger in some situations than in others, and they change. A single label does not predict where she will go wrong next.
       - id: u3-01-q3-b
-        text: Nobody can be open-minded.
+        text: No one can be open-minded, so checking habits is pointless.
         why: That claim is too strong. Some people are open-minded in many situations, but no label covers every situation.
       - id: u3-01-q3-c
         text: She should ask other people to make the list for her.

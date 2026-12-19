@@ -40,7 +40,7 @@ quiz:
         correct: true
         why: Many assumptions are harmless. Here, a late bus costs little. Save your testing for assumptions that matter and could easily be false.
       - id: u2-02-q3-b
-        text: Test it every morning by calling the bus company to confirm.
+        text: Call the bus company every morning to check that the bus will run.
         why: Testing every small assumption wastes time. Test the ones that carry a lot of weight.
       - id: u2-02-q3-c
         text: Drop it, because assumptions are errors that should be avoided.

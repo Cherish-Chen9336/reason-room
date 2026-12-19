@@ -76,7 +76,7 @@ async function doRealSaves(user: ReturnType<typeof userEvent.setup>, w: World) {
   await user.click(button(lesson(), 'Save my answer'))
   await lesson().findByRole('button', { name: /Saved/ })
 
-  await user.click(lesson().getByRole('radio', { name: /Most of those hires joined one supportive/ }))
+  await user.click(lesson().getByRole('radio', { name: /Most buddy hires joined one supportive team/ }))
   await lesson().findByText(/Correct\./)
 
   // Another lesson and back.

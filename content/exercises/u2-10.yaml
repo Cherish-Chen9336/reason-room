@@ -28,7 +28,7 @@ quiz:
         text: There is a single error, because the first one already covers the second.
         why: Both sentences have a separate weakness. One does not cancel the other.
       - id: u2-10-q2-c
-        text: There is no error, because the speaker sounds sure of the plan.
+        text: "There is no error: the speaker sounds very sure of the plan."
         why: Sounding sure is not a reason.
   - id: u2-10-q3
     version: 1

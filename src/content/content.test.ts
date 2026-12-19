@@ -476,10 +476,32 @@ describe('the final review: its two writing tasks', () => {
 })
 
 // ---------------------------------------------------------------------------
-// Option wording (step T45): in the older units the right option must not stand
-// out by length or by other wording. Batch A finished Units 1 and 2. Batch B
-// adds its units by adding one entry to `reworded` below, with the "before"
-// numbers measured on the starting commit of that batch.
+// Option wording: in the older units the right option must not stand
+// out by length or by other wording. The first batch covers Units 1 and 2, the
+// second Units 3, 4 and 5. A later batch adds its units by adding one entry to
+// `reworded` below, with the "before" numbers measured on the starting commit
+// of that batch.
+// Number of sentence ends in a text. "Ms.", "Mr.", "Mrs." and "Dr." never end a sentence. "a.m." and
+// "p.m." end a sentence only at the end of the text or before a capital letter.
+const sentenceEnds = (s: string) =>
+  (
+    s
+      .replace(/\b(Mr|Ms|Mrs|Dr)\./g, '$1')
+      .replace(/\b([apAP])\.([mM])\.(?=\s+[a-z0-9])/g, '$1$2')
+      .match(/[.!?](\s|$)/g) ?? []
+  ).length
+
+describe('sentence count for the option wording tests', () => {
+  it('does not count titles and time abbreviations inside a sentence', () => {
+    expect(sentenceEnds('Ms. Ward told you she wants the team at the call.')).toBe(1)
+    expect(sentenceEnds('They open at 6 a.m. and sell more.')).toBe(1)
+  })
+  it('counts a time abbreviation that ends a sentence', () => {
+    expect(sentenceEnds('We open at 6 a.m. Staff arrive earlier.')).toBe(2)
+    expect(sentenceEnds('Staff arrive early. We open at 6 a.m.')).toBe(2)
+  })
+})
+
 describe('option wording in the reworded units: no clue for the right answer', () => {
   type Opt = { text: string; why: string; correct?: boolean }
   type Item = { id: string; lesson: string; kind: 'quiz' | 'flaw'; options: Opt[] }
@@ -512,6 +534,26 @@ describe('option wording in the reworded units: no clue for the right answer', (
       },
       noFlawGapBefore: 29.5,
     },
+    {
+      units: [3, 4, 5],
+      // 41 of 172 wrong options before the change.
+      absoluteWrongBefore: 0.2384,
+      gapBefore: {
+        multi: 15.12,
+        example: 3.49,
+        contrast: 18.02,
+        reason: 15.12,
+        absolute: 16.86,
+        hedge: 5.23,
+        commaAs: 1.16,
+        commaAnd: 38.37,
+        without: 0,
+        anyWord: 1.16,
+        givenThat: 0,
+        just: 0.58,
+      },
+      noFlawGapBefore: 49.6,
+    },
   ]
   const unitOf = (lesson: string) => Number(lesson.slice(1, lesson.indexOf('-')))
   const itemsOf = (units: number[]): Item[] => [
@@ -527,7 +569,7 @@ describe('option wording in the reworded units: no clue for the right answer', (
     return r === Math.max(...len) ? 'longest' : r === Math.min(...len) ? 'shortest' : 'middle'
   }
   const features: Record<string, (s: string) => boolean> = {
-    multi: (s) => (s.match(/[.!?](\s|$)/g) ?? []).length > 1,
+    multi: (s) => sentenceEnds(s) > 1,
     example: (s) => /\b(for example|such as|e\.g\.)/i.test(s),
     contrast: (s) => /\b(but|rather|instead|although|yet)\b/i.test(s),
     reason: (s) => /\b(because|since|so)\b/i.test(s),
@@ -602,6 +644,36 @@ describe('option wording in the reworded units: no clue for the right answer', (
       }
     })
 
+    // A word or an opening is a clue when guessing from it is right far more often (or far less often) than a coin
+    // flip. `hits` counts the items where "has it" matches "is right"; the better of the guess and its opposite counts.
+    const noFlawOptions = () => all.filter((i) => i.kind === 'flaw').map((i) => i.options.find((o) => /^No flaw/.test(o.text))!)
+    const bestGuess = (opts: Opt[], has: (o: Opt) => boolean) => {
+      const hits = opts.filter((o) => has(o) === !!o.correct).length
+      return Math.max(hits, opts.length - hits) / opts.length
+    }
+
+    it(`${label}: the word "and" in a "No flaw" option does not predict whether it is right in more than 60% of the Spot the flaw items`, () => {
+      expect(bestGuess(noFlawOptions(), (o) => /\band\b/i.test(o.text))).toBeLessThanOrEqual(0.6)
+    })
+
+    it(`${label}: opening a "No flaw" option with "it" or "the speaker" does not predict whether it is right in more than 60% of the items`, () => {
+      expect(bestGuess(noFlawOptions(), (o) => /^No flaw: (it|the speaker)\b/i.test(o.text))).toBeLessThanOrEqual(0.6)
+    })
+
+    it(`${label}: no word that is common in "No flaw" options predicts whether it is right in more than 60% of the items`, () => {
+      const opts = noFlawOptions()
+      // "check", "checks", "checked" and "checking" count as one word.
+      const stem = (w: string) => (w.startsWith('check') ? 'check' : w.length > 4 ? w.replace(/(ing|ed|es|s)$/, '') : w)
+      const words = opts.map((o) => new Set((o.text.toLowerCase().replace(/^no flaw:/, '').match(/[a-z']+/g) ?? []).map(stem)))
+      const counts = new Map<string, number>()
+      for (const set of words) for (const w of set) counts.set(w, (counts.get(w) ?? 0) + 1)
+      for (const [w, n] of counts) {
+        if (n < 8) continue
+        const hits = opts.filter((o, k) => words[k].has(w) === !!o.correct).length
+        expect(Math.max(hits, opts.length - hits) / opts.length, `"${w}" in ${n} options, guess right in ${hits} of ${opts.length}`).toBeLessThanOrEqual(0.6)
+      }
+    })
+
     it(`${label}: "No flaw" is about as long when it is right as when it is wrong`, () => {
       const avg = (xs: number[]) => xs.reduce((a, b) => a + b, 0) / xs.length
       const noFlaw = all.filter((i) => i.kind === 'flaw').map((i) => i.options.find((o) => /^No flaw/.test(o.text))!)
@@ -611,4 +683,24 @@ describe('option wording in the reworded units: no clue for the right answer', (
       expect(Math.abs(gap)).toBeLessThan(batch.noFlawGapBefore)
     })
   }
+
+  // The clues are also checked over both batches together, because a learner meets Units 1 to 5 as one course.
+  it('units 1 to 5 together: no word that is common in "No flaw" options predicts whether it is right in more than 60% of the items', () => {
+    const opts = itemsOf([1, 2, 3, 4, 5])
+      .filter((i) => i.kind === 'flaw')
+      .map((i) => i.options.find((o) => /^No flaw/.test(o.text))!)
+    const stem = (w: string) => (w.startsWith('check') ? 'check' : w.length > 4 ? w.replace(/(ing|ed|es|s)$/, '') : w)
+    const words = opts.map((o) => new Set((o.text.toLowerCase().replace(/^no flaw:/, '').match(/[a-z']+/g) ?? []).map(stem)))
+    const counts = new Map<string, number>()
+    for (const set of words) for (const w of set) counts.set(w, (counts.get(w) ?? 0) + 1)
+    for (const [w, n] of counts) {
+      if (n < 8) continue
+      const hits = opts.filter((o, k) => words[k].has(w) === !!o.correct).length
+      expect(Math.max(hits, opts.length - hits) / opts.length, `"${w}" in ${n} options, guess right in ${hits} of ${opts.length}`).toBeLessThanOrEqual(0.6)
+    }
+    // "so" is counted even when it is in fewer than 8 options, because it was a lopsided word in an earlier version.
+    const hasSo = (o: { text: string }) => /\bso\b/i.test(o.text)
+    const soHits = opts.filter((o) => hasSo(o) === !!o.correct).length
+    expect(Math.max(soHits, opts.length - soHits) / opts.length, '"so" in "No flaw" options').toBeLessThanOrEqual(0.6)
+  })
 })

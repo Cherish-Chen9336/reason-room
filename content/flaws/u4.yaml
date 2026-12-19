@@ -9,14 +9,14 @@
     reading cannot hurt."
   options:
     - id: f-u4-001-a
-      text: "No flaw: a wide topic guarantees there is enough to read."
+      text: "No flaw: a wide topic gives the reader plenty of material, and that helps."
       why: Plenty to read is not the same as a focus. A wide topic leads to a heap of facts that do not fit together.
     - id: f-u4-001-b
-      text: It treats a huge subject as a topic and reads before narrowing, so it will collect facts with no direction.
+      text: It treats a huge subject as a topic and reads before narrowing.
       correct: true
       why: '"Music around the world" is a subject. A narrower topic should come first, and it then tells the reader what to look for.'
     - id: f-u4-001-c
-      text: It narrows the topic so far that no facts can be found.
+      text: The topic is now so narrow that there is nothing left to find out.
       why: The topic is far too wide, not too narrow. The speaker has not narrowed it at all.
 - id: f-u4-002
   version: 1
@@ -30,13 +30,13 @@
     evenings, and ask a few of them short questions."
   options:
     - id: f-u4-002-a
-      text: It narrows too far, because a topic about one town centre cannot be researched.
+      text: It narrows the topic too far, so facts about one town centre cannot be found at all.
       why: The speaker lists three ways to find facts. The topic is small but it can be studied.
     - id: f-u4-002-b
-      text: It leaves the topic as a broad subject.
+      text: The topic stays as wide as the whole subject of street music.
       why: The topic has a place, a group, and a change. It is not a broad subject.
     - id: f-u4-002-c
-      text: "No flaw: the topic has a place, a group, and a change, and the speaker checks that facts can be found."
+      text: "No flaw: the topic is narrow, and the speaker shows where to find evidence."
       correct: true
       why: The speaker narrows with limits, then tests that the topic is not too narrow by naming where facts can be found.
 - id: f-u4-003
@@ -96,14 +96,14 @@
     many facts about it. It is an interesting question, and that is enough."
   options:
     - id: f-u4-007-a
-      text: The question does not help the reader with the choice she is stuck on.
+      text: The question does not help the cafe owner with the choice she is stuck on.
       correct: true
       why: The cafe owner needs to know about her late shift. A question about jazz history comes from the writer's interest, not from her need.
     - id: f-u4-007-b
-      text: The question is a quick lookup.
+      text: A short look at one book would answer it.
       why: Jazz history takes real work to study. The flaw is that it does not serve the reader.
     - id: f-u4-007-c
-      text: "No flaw: an interesting question is always a good research question."
+      text: "No flaw: the writer's interest makes the question useful to the owner."
       why: Interest is real but private. A reader needs the question to help with her own choice.
 - id: f-u4-008
   version: 1
@@ -119,13 +119,13 @@
     will study these two reasons."
   options:
     - id: f-u4-008-a
-      text: It starts from the writer's interest, not from a reader.
+      text: It begins with what the writer finds interesting and ignores the reader.
       why: The speaker begins with the manager and the choice she cannot make.
     - id: f-u4-008-b
-      text: It names reasons that no evidence could test.
+      text: The reasons it names are too vague for anyone to test them.
       why: Staff counts and arrival times can be collected. Evidence can test both reasons.
     - id: f-u4-008-c
-      text: "No flaw: the speaker starts from a stuck reader, asks a question evidence can settle, and fits the study to the time."
+      text: "No flaw: the speaker starts with the manager's decision and asks what can be tested in three weeks."
       correct: true
       why: The reader, the question, the evidence, and the time limit all fit together.
 - id: f-u4-005
@@ -139,13 +139,13 @@
     will see why it matters."
   options:
     - id: f-u4-005-a
-      text: "No flaw: a topic that everyone cares about is already a research problem."
+      text: "No flaw: the topic is one that everyone cares about, which already makes it a problem."
       why: Caring about a topic does not make it a problem. A problem names what is not known.
     - id: f-u4-005-b
       text: It names a cost to the reader that is too far from the work.
       why: The speaker names no cost at all. The error is that no gap and no consequence are stated.
     - id: f-u4-005-c
-      text: It calls a topic a problem, and states neither what is not known nor what the reader would lose.
+      text: It calls a topic a problem, so it names no gap and no cost to a reader.
       correct: true
       why: '"Tourism in our town" has no gap and no consequence. A research problem needs both.'
 - id: f-u4-006
@@ -160,14 +160,14 @@
     lacks evidence for a fix that fits the cause. That is my research problem."
   options:
     - id: f-u4-006-a
-      text: It confuses a topic with a problem.
+      text: "It mistakes a topic for a problem: food waste is a subject and nothing more."
       why: The speaker names a gap (why more waste on Fridays) and what the school loses without the answer.
     - id: f-u4-006-b
-      text: "No flaw: the speaker states a gap and a consequence for a reader, the school."
+      text: "No flaw: a gap is stated, with a consequence for the school."
       correct: true
       why: The gap is clear. The consequence is that the school lacks evidence for a fix that fits the cause. The reader is named.
     - id: f-u4-006-c
-      text: It stretches the goal far beyond what the answer could help with.
+      text: It stretches the goal far beyond what the answer to one question could help with.
       why: The goal is small and fits the question. Knowing the cause of Friday waste helps pick a fix.
 - id: f-u4-009
   version: 1
@@ -182,14 +182,14 @@
     an exception."
   options:
     - id: f-u4-009-a
-      text: It defends the first answer against a fact that does not fit it, instead of revising it.
+      text: It defends its first answer against a fact that does not fit and refuses to revise it.
       correct: true
       why: The logs make the writing-step answer much less likely, and point to another cause. A working answer should change when a fact does not fit it. Calling the fact an exception protects the draft, not the reader.
     - id: f-u4-009-b
-      text: It gives the director an answer before it has every fact.
+      text: It gives the director an answer before it has the full set of facts.
       why: A first answer before all the facts is the right thing to do. The flaw is what happens after the new facts come in.
     - id: f-u4-009-c
-      text: "No flaw: it is important to stay with an answer once you have given it."
+      text: "No flaw: it is important to stay with the answer once you have given it."
       why: Staying with an answer that the facts do not fit leaves the reader with a wrong picture.
 - id: f-u4-010
   version: 1
@@ -205,10 +205,10 @@
     time the bus enters and leaves that section for a week."
   options:
     - id: f-u4-010-a
-      text: It drops its first answer too fast.
-      why: The speaker said in advance what fact would make them reconsider the answer, and then that fact appeared. It goes against the answer, so dropping the answer then was correct.
+      text: It treats the depot log as proof that traffic on the bridge caused the delay.
+      why: The log tests departure time. The speaker proposes a separate bridge check, so the log is not treated as proof of the bridge cause.
     - id: f-u4-010-b
-      text: "No flaw: it gives a challengeable answer, says what would make the speaker reconsider, revises when that fact appears, and names the next check."
+      text: "No flaw: the speaker tests the first explanation, changes it when the log contradicts it and plans another check."
       correct: true
       why: Each step is there. The new answer is also challengeable and has its own test.
     - id: f-u4-010-c
@@ -225,15 +225,15 @@
     not need to say more than that."
   options:
     - id: f-u4-011-a
-      text: "No flaw: sending a new template to everyone shows the reports got better."
+      text: "No flaw: a new template was sent to everyone, and that shows the reports got better."
       why: Sending a template shows only that it was sent. It says nothing yet about the reports.
     - id: f-u4-011-b
-      text: It treats a start, a form sent out, as a result, and does not say what the evidence leaves unshown.
+      text: It treats sending a template as a result and names no limit.
       correct: true
       why: The evidence shows that a new template was made and sent. It does not show that anyone used it or that reports improved. The speaker should name that limit and say what would show it.
     - id: f-u4-011-c
-      text: It uses too few examples to show anything.
-      why: The problem is not the number of examples. The one piece of evidence is about a different thing than the claim.
+      text: It judges the new reports by what one reader said about them.
+      why: No reader's opinion is offered in the passage. The one piece of evidence is that a new template was sent.
 - id: f-u4-012
   version: 1
   lesson: u4-05
@@ -247,13 +247,13 @@
     crossing is very busy."
   options:
     - id: f-u4-012-a
-      text: It claims too much from one count.
+      text: It claims that crossing is dangerous from one count of people.
       why: The speaker claims only that the crossing is busy, which the count supports.
     - id: f-u4-012-b
-      text: It gives up its claim because the count is not enough.
+      text: It gives up its claim altogether and treats the count as worthless.
       why: The speaker narrows the claim to what the count shows and names the evidence still needed. That is different from giving up.
     - id: f-u4-012-c
-      text: "No flaw: it says what the count shows, what it does not show, what is still needed, and limits the claim until then."
+      text: "No flaw: the count establishes how busy the crossing is. Accident records could help assess danger."
       correct: true
       why: Each part of the evidence note is present, and the claim is made as small as the evidence allows.
 - id: f-u4-013
@@ -267,14 +267,14 @@
     obviously know how to plan routes for a whole fleet."
   options:
     - id: f-u4-013-a
-      text: Its facts are probably false.
+      text: The record of six years with no late delivery is probably invented, so it proves nothing.
       why: Nothing suggests the facts are false. The six years and the record may be true. The trouble is the step from the facts to the claim.
     - id: f-u4-013-b
-      text: The facts may be true, but the link from driving well to planning for a whole fleet is not shown to apply, and the speaker does not check it.
+      text: Six years of on-time delivery shows driving skill, not skill at planning fleet routes.
       correct: true
       why: Driving one van on time shows skill at driving and at keeping to windows. It does not show skill at planning many drivers' routes. The speaker should check the link or narrow the claim, for example to what they have planned themselves.
     - id: f-u4-013-c
-      text: "No flaw: six years without a missed window supports the claim."
+      text: "No flaw: six years with no missed window supports the claim."
       why: The record supports a claim about driving. The claim is about planning for a fleet, which needs a different skill.
 - id: f-u4-014
   version: 2
@@ -289,13 +289,13 @@
     shop B is the better choice."
   options:
     - id: f-u4-014-a
-      text: It ignores that shop A may have better service.
+      text: It overlooks the possibility that shop A offers better service.
       why: Service is a separate reason that the speaker has not claimed to weigh. The argument is about price, the warranty, and arriving in time, and it deals with all three.
     - id: f-u4-014-b
-      text: It never checks the cheaper shop against the condition that matters.
+      text: It does not check the cheaper shop against the one condition that matters.
       why: It does check it. The link says to choose the cheaper shop if the laptop comes before Friday, and the speaker shows that shop B promises Wednesday.
     - id: f-u4-014-c
-      text: "No flaw: it states the link, shows that its condition is met in this case, and then draws the claim."
+      text: "No flaw: it states a link and shows that its condition is met."
       correct: true
       why: The prices are complete and the warranty is the same, so shop B is $30 cheaper. The link has a condition, arriving before Friday. Wednesday meets it. The argument is about price and time only, which is what it claims.
 - id: f-u4-015
@@ -312,11 +312,11 @@
       text: It gives up the plan too easily after one objection.
       why: The plan stays unchanged. The speaker does not give anything up.
     - id: f-u4-015-b
-      text: It keeps the plan with a reply that has no support of its own, and it does not check how true or how large the objection is.
+      text: It keeps the plan because its reply rests on the speaker's own email habits.
       correct: true
-      why: The line "People adapt" is a belief, and the speaker's own email habits say nothing about older customers. The speaker could look at how many callers are older, or how older customers used a past change, before keeping, narrowing or replacing the plan.
+      why: The line "People adapt" is a belief, and the speaker's own email habits say little about older customers. The speaker could look at how many callers are older, or how older customers used a past change, before keeping, narrowing or replacing the plan.
     - id: f-u4-015-c
-      text: "No flaw: the speaker has thought about the objection and decided."
+      text: "No flaw: the speaker thought about the objection and decided."
       why: Thinking about it is not enough. A decision to keep the plan needs a reply with its own evidence.
 - id: f-u4-016
   version: 1
@@ -332,14 +332,14 @@
     reconsider if I use the weights less than twice a week for a month."
   options:
     - id: f-u4-016-a
-      text: It dismisses the objection without looking at it.
+      text: It dismisses the objection and does not look at the speaker's own record or the trial.
       why: The speaker looked at the objection and checked their own record before deciding.
     - id: f-u4-016-b
-      text: "No flaw: it keeps the plan with a reply that has its own evidence, states the limit, and says what would change the decision."
+      text: "No flaw: the reply admits the short trial and says what would change the plan."
       correct: true
       why: The reply uses the speaker's own record and a past trial. It says the trial was short and not the same as owning, and it gives a clear point at which the plan would be rethought.
     - id: f-u4-016-c
-      text: It should have dropped the plan because a partner objected.
+      text: It should have dropped the plan the moment a partner objected to it.
       why: An objection is a reason to check, not to drop the plan. The speaker checked, and the facts support keeping the plan.
 - id: f-u4-017
   version: 1
@@ -357,11 +357,11 @@
       text: Its evidence about dashboards is not relevant.
       why: Three years of dashboards for fifteen colleagues is relevant to the job. The problem is what the speaker plans to leave out.
     - id: f-u4-017-b
-      text: It plans to hide a fact it knows is relevant, so the claim "strong fit" is made as if nothing counts against it.
+      text: It plans to hide a gap, because the speaker knows it is relevant to the job.
       correct: true
       why: The reader's question includes the skills the job needs, and SQL is one of them. Facing the fact, for example by saying what the speaker would do to learn it, would make the claim honest and more believable.
     - id: f-u4-017-c
-      text: "No flaw: choosing which strengths to mention is normal."
+      text: "No flaw: choosing which strengths to mention is normal, and so is skipping the gap."
       why: Choosing strengths is normal. Hiding a known gap in what the reader asked about is not the same thing.
 - id: f-u4-018
   version: 1
@@ -376,12 +376,12 @@
     reconsider this if she needs help she cannot get by phone."
   options:
     - id: f-u4-018-a
-      text: It hides the fact that there is no shop near her.
+      text: It hides the fact that there is no shop near the mother's home.
       why: The speaker states that fact openly and then says why it matters little.
     - id: f-u4-018-b
-      text: "No flaw: it supports the claim with evidence, states the fact that goes against it and replies with evidence, and says what would change the decision."
+      text: "No flaw: it faces the fact against the claim and says what would change the decision."
       correct: true
       why: Cost and data use support the claim. The missing shop is faced, and the reply uses her own record of three years without a visit. The reconsider line is clear.
     - id: f-u4-018-c
-      text: It claims plan B is better in every way.
+      text: It says plan B is better in every respect, including access to a shop near the mother's home.
       why: The speaker claims only that plan B meets her needs at a lower cost. The text does not say it is better in every way.

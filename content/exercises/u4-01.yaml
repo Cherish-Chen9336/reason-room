@@ -6,22 +6,22 @@ quiz:
     prompt: 'Which one is a topic, not just a subject?'
     options:
       - id: u4-01-q1-a
-        text: How a new bus lane changed the morning travel times of workers in one town.
+        text: How a bus lane changed workers' travel times in one town.
         correct: true
         why: It has a place, a group, and a change. You could study it closely.
       - id: u4-01-q1-b
-        text: Public transport.
+        text: A history of public transport in the big cities of the world.
         why: This is a large area of knowledge. It is a subject. You could not finish researching it.
       - id: u4-01-q1-c
-        text: Buses.
-        why: This is still a subject. It is one word and has no place, group, or change.
+        text: The different kinds of buses that people use around the world today.
+        why: This is still a subject. It names no place, group, or change.
   - id: u4-01-q2
     version: 1
     difficulty: 2
     prompt: 'Rosa wants to narrow the broad topic "Recycling". Which change helps most?'
     options:
       - id: u4-01-q2-a
-        text: Add limits, such as how a new bin system changed what one apartment building throws away.
+        text: "Add limits: study how new bins changed what one building throws away."
         correct: true
         why: Adding a place, a group, or a change gives her a clear direction.
       - id: u4-01-q2-b
@@ -36,14 +36,14 @@ quiz:
     prompt: 'A student narrows a topic to "The color of the pen used by the secretary at one club meeting last Tuesday". What is the main problem?'
     options:
       - id: u4-01-q3-a
-        text: It is too narrow. There is almost nothing to find out, and little to say about it.
+        text: It is too narrow, so there is almost nothing to find out about it.
         correct: true
         why: A topic can be narrowed too far. The student should go back one step and widen the place or the group.
       - id: u4-01-q3-b
-        text: It is too broad, because it names a club.
+        text: It is too broad, because a whole club has many members and many meetings.
         why: The topic names one meeting and one pen. That is far too small, not too big.
       - id: u4-01-q3-c
-        text: There is no problem. Narrower is always better.
+        text: There is no problem, because a narrower topic is always better.
         why: Narrower is only better until you can no longer find information.
 writing:
   - id: u4-01-w1

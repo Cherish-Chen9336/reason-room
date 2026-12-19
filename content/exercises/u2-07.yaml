@@ -43,8 +43,8 @@ quiz:
         text: Nothing is wrong, because the pen came before the grade rose.
         why: Time order alone cannot show a cause. Many events come before others without causing them.
       - id: u2-07-q3-c
-        text: Nothing is wrong, because the grade went up afterward.
-        why: A rise in the grade does not show what caused it.
+        text: A pen cannot change an exam result.
+        why: Timing shows neither that the pen helped nor that it had no effect. Without more evidence, both are open.
 writing:
   - id: u2-07-w1
     version: 1

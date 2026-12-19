@@ -12,7 +12,7 @@
       correct: true
       why: The speaker feels glad, says "I knew it all along", and skips the tests. These are signs of favoring your own side.
     - id: f-u2-001-b
-      text: "No flaw: the site gives a clear result, so the claim is proven."
+      text: "No flaw: the site gives a clear result, and that result proves the claim."
       why: One site is not proof. The speaker has not read the tests, so the claim is unchecked.
     - id: f-u2-001-c
       text: It makes a broad claim about phone brands from a handful of cases.
@@ -52,7 +52,7 @@
       correct: true
       why: The claim needs that idea, and nobody said it. Speed, battery, and repair costs may differ and outweigh the saving, so the idea must be tested before ordering twenty.
     - id: f-u2-003-b
-      text: "No flaw: a lower price is a clear sign it is the better buy."
+      text: "No flaw: the lower price makes this laptop the better buy."
       why: Price is one point. The claim only follows if other differences do not outweigh the saving, and no one has checked.
     - id: f-u2-003-c
       text: It attacks the people who picked the other laptop instead of the idea itself.
@@ -69,7 +69,7 @@
     layout."
   options:
     - id: f-u2-004-a
-      text: "No flaw: the speaker lists other causes and plans checks."
+      text: "No flaw: several possible causes will be tested."
       correct: true
       why: The speaker names three possible causes and plans a comparison. That is a wide view, not a narrow one.
     - id: f-u2-004-b
@@ -172,7 +172,7 @@
       correct: true
       why: The speaker has not read what the app does. Being new does not show that it fixes a problem or that the cost is fair.
     - id: f-u2-009-b
-      text: "No flaw: new tools are better, so supporting the change is sensible."
+      text: "No flaw: new tools are better, which makes supporting the change sensible."
       why: A tool is not better only because it is new. The change has to be judged by its details.
     - id: f-u2-009-c
       text: It offers two choices when other options exist.
@@ -189,7 +189,7 @@
     work until five."
   options:
     - id: f-u2-010-a
-      text: "No flaw: the speaker notices the first reaction and then checks."
+      text: "No flaw: the first reaction is noticed, and the results are weighed."
       correct: true
       why: The speaker names the first dislike, looks at what the change fixes and costs, and uses trial results. The speaker also keeps a fair concern for those who lose.
     - id: f-u2-010-b
@@ -213,7 +213,7 @@
       correct: true
       why: The same delay is called a need for time for one designer and carelessness for the other. This is a double standard.
     - id: f-u2-011-b
-      text: "No flaw: the speaker knows her own designer better, so judges her kindly."
+      text: "No flaw: the speaker knows her own designer better, so a kinder judgment is fair."
       why: Knowing someone is a fair reason to know more about them. It is not a reason to use a different test for the same fault.
     - id: f-u2-011-c
       text: It copies what other firms do instead of using reasons.
@@ -230,7 +230,7 @@
     check my numbers, and I will not decide until both sets are in."
   options:
     - id: f-u2-012-a
-      text: "No flaw: the speaker sets tests in advance and uses them for both sides."
+      text: "No flaw: the same tests were chosen in advance and apply to both schedules."
       correct: true
       why: The speaker picked the tests first, will use them for both schedules, invites a check from someone who disagrees, and delays the decision.
     - id: f-u2-012-b
@@ -253,7 +253,7 @@
       correct: true
       why: The music changed first and members quit afterward. Order alone does not show a cause. Prices, moves, or the season could be the reason.
     - id: f-u2-013-b
-      text: "No flaw: the music changed, then members left, so it is the cause."
+      text: "No flaw: the music change must have caused the members to leave because it happened first."
       why: Time order is only a clue. Without more evidence, the quitting may have another cause.
     - id: f-u2-013-c
       text: It treats a rule as having no exceptions, even for good reasons.
@@ -269,7 +269,7 @@
     and see them on different days, before I said most of them are."
   options:
     - id: f-u2-014-a
-      text: "No flaw: the speaker keeps the claim small and says what else to check."
+      text: "No flaw: the speaker keeps the claim small and says what else is needed."
       correct: true
       why: Three slow shops out of twelve supports "some". The speaker does not claim most or all and names what would be needed to say more.
     - id: f-u2-014-b
@@ -310,7 +310,7 @@
     before we buy."
   options:
     - id: f-u2-016-a
-      text: "No flaw: the expert gave evidence, and the speaker asks for the report."
+      text: "No flaw: the expert gave evidence, and the speaker wants the report."
       correct: true
       why: The safety lead is an expert in this exact topic and gives a test as support. The speaker also wants the report, which is a fair check.
     - id: f-u2-016-b

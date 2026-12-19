@@ -6,14 +6,14 @@ quiz:
     prompt: 'A cafe owner asks: "Why has the lunch queue grown since January?" Which is the best working answer?'
     options:
       - id: u4-04-q1-a
-        text: The queue grew because the two new menu items need the grill, and orders for them block the other lunch orders.
+        text: The queue grew because the two new menu items need the grill.
         correct: true
         why: It answers the owner's question in one sentence, and facts could count against it, for example a queue that stays long on days when nobody orders the new items.
       - id: u4-04-q1-b
-        text: Lunch queues can have many causes.
-        why: This is true but nothing could show it false, and it does not tell the owner why. It gives no direction for what to check.
+        text: Lunch queues can have many causes; naming one would be a waste of time.
+        why: Several causes are possible. That still leaves the owner needing a specific explanation to test. Without one, there is nothing to check.
       - id: u4-04-q1-c
-        text: The queue will get shorter in spring.
+        text: In spring, people will eat outside and the queue will be shorter.
         why: This does not answer "why". It is also a guess about the future that no fact available now could test.
   - id: u4-04-q2
     version: 1
@@ -21,14 +21,14 @@ quiz:
     prompt: 'A team lead says: "Customer complaints about slow replies rose 40% this year. So we should buy chat software." What do the complaint numbers show?'
     options:
       - id: u4-04-q2-a
-        text: They show that slow replies are a real problem, but not yet that chat software would make replies faster.
+        text: They show a real problem, but not that chat software would fix it.
         correct: true
         why: Evidence that a problem is real is not evidence that a given fix works. The fix needs its own support, such as results from a team that already uses the software.
       - id: u4-04-q2-b
-        text: They show that chat software would solve the problem, because the rise is large.
+        text: They show that chat software would solve the problem, given how large the rise is.
         why: The size of the rise says how big the problem is. It says nothing about whether this software would reduce it.
       - id: u4-04-q2-c
-        text: They show nothing, because complaints are only opinions.
+        text: They show nothing, since complaints are merely opinions.
         why: Counted complaints are evidence that customers are unhappy with reply times. They are not enough for the fix, but they are not worthless.
   - id: u4-04-q3
     version: 1
@@ -36,14 +36,14 @@ quiz:
     prompt: 'A shop owner wrote: "Friday sales are low because we close early on Fridays." Then she learns that in three weeks when the shop stayed open late, Friday sales were just as low. What is the best next step?'
     options:
       - id: u4-04-q3-a
-        text: Replace the answer with a new one that fits both facts, such as "Friday sales are low because our regular customers shop at the Friday street market instead", and name what to check next.
+        text: Replace the answer with one that fits both facts, and name what to check next.
         correct: true
         why: The new fact weakens the first answer. Late opening changed nothing, so closing time looks less likely to be the cause. It does not rule the answer out, because customers might not have known the hours changed. It is good reason to test another answer that fits both facts. A next check, such as asking customers where they shop on Fridays, keeps the work moving.
       - id: u4-04-q3-b
         text: Keep the answer, because it was a reasonable first guess.
         why: A guess can be reasonable and still be weakened by later facts. Keeping it unchanged, when a fact does not fit it, means the answer was never open to change.
       - id: u4-04-q3-c
-        text: Change it to "Friday sales are sometimes low, perhaps because of many things."
+        text: 'Change it to "Friday sales are sometimes low, perhaps for many reasons."'
         why: This protects the answer by making it too vague to be challenged. A revised answer should still be challengeable.
 writing:
   - id: u4-04-w1

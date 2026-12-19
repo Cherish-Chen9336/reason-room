@@ -10,10 +10,10 @@ quiz:
         correct: true
         why: A fair summary is one that the other side would accept. It makes your answer a real test.
       - id: u3-05-q1-b
-        text: State its weakest reason so it is easy to answer.
+        text: State its weakest reason, so that your own reply sounds very convincing.
         why: This is unfair. Beating a weak version tells you nothing about the real view.
       - id: u3-05-q1-c
-        text: Skip the summary and give your own view.
+        text: Go straight to your own view. A summary only wastes space.
         why: Without the summary, the reader cannot see what you are answering.
   - id: u3-05-q2
     version: 1
@@ -21,7 +21,7 @@ quiz:
     prompt: 'A writer says: "Our town should close the old bridge. Three people were hurt there, and it looks unsafe." What is the best first step in testing this argument?'
     options:
       - id: u3-05-q2-a
-        text: Name the claim and each reason, then ask whether the reasons lead to it.
+        text: Name the claim and the reasons, then ask whether they lead to it.
         correct: true
         why: The claim is "close the bridge". The reasons are three injuries and the look of the bridge. Now each can be tested on its own.
       - id: u3-05-q2-b
@@ -36,15 +36,15 @@ quiz:
     prompt: 'Which judgment is best stated?'
     options:
       - id: u3-05-q3-a
-        text: In the two schools I studied, most students who joined the club said they felt more confident. I cannot say yet if this holds for other schools.
+        text: In the two schools I studied, most club members said they felt more confident. I do not know about other schools.
         correct: true
         why: It says who it covers, uses "most", and says what is not known. It stays within the evidence.
       - id: u3-05-q3-b
-        text: Clubs always make every student more confident.
+        text: Clubs always give every student more confidence, in all schools.
         why: 'The words "always" and "every" go far past any evidence. This exaggerates.'
       - id: u3-05-q3-c
-        text: Nobody can say anything about clubs and confidence.
-        why: This is too weak if some evidence exists. The task is to say which way the evidence leans.
+        text: Even these two schools tell us nothing about how their club members felt.
+        why: What the students reported is real evidence about those two schools. A good judgment says which way the evidence leans and where it stops.
 writing:
   - id: u3-05-w1
     version: 1

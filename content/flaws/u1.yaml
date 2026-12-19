@@ -12,7 +12,7 @@
       correct: true
       why: Whether a library is "fast enough" can be measured. Calling it a personal view avoids the check.
     - id: f-u1-001-b
-      text: "No flaw: years of experience with the library settle the question."
+      text: "No flaw: years of using the library establish how fast it runs."
       why: Experience is a reason worth hearing, but it doesn't replace results that are already available.
     - id: f-u1-001-c
       text: It attacks the people who disagree instead of the idea.
@@ -27,7 +27,7 @@
     if you like it more."
   options:
     - id: f-u1-002-a
-      text: "No flaw: it is a matter of taste, and no more is claimed."
+      text: "No flaw: this seat choice is a matter of taste."
       correct: true
       why: The speaker only states a preference and lets the other person choose. Nothing needs proof.
     - id: f-u1-002-b
@@ -50,7 +50,7 @@
       correct: true
       why: Hearing a claim many times makes it feel true, but no reason is given for why Friday is best.
     - id: f-u1-003-b
-      text: "No flaw: the team has a lot of experience with launches."
+      text: "No flaw: the speaker cites years of experience and many launches."
       why: Experience could be a reason, but the speaker doesn't use it. Only habit and repetition are given.
     - id: f-u1-003-c
       text: It judges the whole launch plan from one example.
@@ -67,7 +67,7 @@
     people here usually share disagreement."
   options:
     - id: f-u1-004-a
-      text: "No flaw: the speaker sees a learned habit and checks before acting."
+      text: "No flaw: before relying on habit, ask how this team raises concerns."
       correct: true
       why: The speaker sees that their own style was learned, treats the general claim about Japan as something that may not fit this team, and checks how this team works.
     - id: f-u1-004-b
@@ -91,7 +91,7 @@
       correct: true
       why: No reason is given, only the feeling. "Usually right" may also come from remembering the hits and forgetting the misses.
     - id: f-u1-005-b
-      text: "No flaw: an experienced person's instinct is enough to decide."
+      text: "No flaw: an experienced person's instinct shows what the best choice is."
       why: Experience may sit behind a feeling, but the speaker names none, and no check is offered.
     - id: f-u1-005-c
       text: It attacks the other candidates, not the idea.
@@ -108,7 +108,7 @@
     record for the last year."
   options:
     - id: f-u1-006-a
-      text: "No flaw: the speaker finds reasons for the feeling and plans a check."
+      text: "No flaw: the feeling is turned into reasons that can be tested."
       correct: true
       why: The feeling is used as a starting point. The speaker names facts that can be checked and asks for more evidence before deciding.
     - id: f-u1-006-b
@@ -173,7 +173,7 @@
       correct: true
       why: All three people got the claim from one review. Their agreement shows the review was passed around. It does not show that anyone tested the vendor's support.
     - id: f-u1-009-b
-      text: "No flaw: three people agreeing is strong support for it."
+      text: "No flaw: the speaker counts three people as strong proof."
       why: The speaker's own check shows the three share one origin. Three people repeating one review is one source.
     - id: f-u1-009-c
       text: It treats a claim about the world as a personal view.
@@ -213,7 +213,7 @@
       correct: true
       why: One person's result may be unusual. A rule about everyone needs many cases that fairly represent people.
     - id: f-u1-011-b
-      text: "No flaw: a real result from a real person is strong proof."
+      text: "No flaw: it is a real result from a real person, so it is strong proof."
       why: The result may be real. But one case cannot show what will happen to everyone.
     - id: f-u1-011-c
       text: It counts one story several times as if it were many.
@@ -232,7 +232,7 @@
       correct: true
       why: The survey measures liking for packaging. The claim is that sales will rise. Liking a box is only weak support for buying more, and it cannot make the speaker sure.
     - id: f-u1-012-b
-      text: "No flaw: 2,000 customers is a large and strong sample."
+      text: "No flaw: it has 2,000 customers, a large and strong sample."
       why: The sample is large, but size is not the problem. What people like is not the same as what they will buy.
     - id: f-u1-012-c
       text: It counts one source several times.
@@ -251,7 +251,7 @@
       correct: true
       why: The age of a coffee machine says nothing about project software. A true reason must also support the claim.
     - id: f-u1-013-b
-      text: "No flaw: the reason is true, so the claim is sound."
+      text: "No flaw: since the reason is true, the claim is sound."
       why: A true reason is only one check. The claim must also follow from it, and here it does not.
     - id: f-u1-013-c
       text: It treats something heard often as if it had already been checked.
@@ -272,7 +272,7 @@
       correct: true
       why: The speaker never says it, but the claim needs it. Our own survey says our customers would leave, so the unsaid reason is false and the claim loses its support.
     - id: f-u1-014-b
-      text: "No flaw: the competitor's result is true, so it will work for us too."
+      text: "No flaw: since the competitor's result is true, it will work for us too."
       why: The competitor's result is true, but it only helps if our customers react as theirs did. Our own survey says they would not.
     - id: f-u1-014-c
       text: It counts one survey several times as if it were new evidence.

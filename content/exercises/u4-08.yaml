@@ -6,14 +6,14 @@ quiz:
     prompt: 'A writer proposes a buddy session for each new hire in the first week. Her pack shows that the 30 hires who had a buddy last year were 20% less likely to leave within six months. Inconvenient fact: most of them joined one team, run by a manager known for being supportive. Which sentence faces that fact honestly?'
     options:
       - id: u4-08-q1-a
-        text: Most of those hires joined one supportive manager's team, so part of the effect may come from that team. I propose a trial on two other teams.
+        text: Most buddy hires joined one supportive team. That team may explain why fewer left. I would try buddy sessions on two other teams.
         correct: true
         why: It states the fact, says how it could affect the result, and proposes a way to find out. The reader is told what the evidence does not yet show.
       - id: u4-08-q1-b
-        text: The numbers are clear, so this detail does not matter.
+        text: The numbers are clear and this detail does not matter to the final result.
         why: The detail could change what the numbers mean. Calling it unimportant, without a reason, hides it.
       - id: u4-08-q1-c
-        text: I will leave out the 30 hires, since the results are mixed.
+        text: Leave the 30 hires out of the pack, since the results are mixed.
         why: The evidence is useful when its limit is stated. Dropping it removes the best support the writer has and does not face the fact.
   - id: u4-08-q2
     version: 1
@@ -21,11 +21,11 @@ quiz:
     prompt: 'A writer says: "Self-service checkouts cut queue times by 30% in our city store, so they will cut queues in our airport shop." The link is: "A machine that cut queues in one store will cut queues in another." The city queues were long because many shoppers bought ten items or more. At the airport shop most shoppers buy one or two items, and the queue forms at one age-check desk. What does this show about the link?'
     options:
       - id: u4-08-q2-a
-        text: The link may not hold here, because the cause of the queue is different. The writer should narrow the claim or add evidence for the airport.
+        text: The link may not hold here, because the cause of the queue is different.
         correct: true
         why: The link depends on the machines working on the cause of the queue. If the cause is different, the city result may not carry over. This is a reason to doubt, and the writer must repair the argument.
       - id: u4-08-q2-b
-        text: The link holds, because the machines worked in the city store.
+        text: "The link holds: the city store cut its queues by 30% with the machines there."
         why: That the machines worked in one store is the reason, not proof that the link holds in another store with a different cause.
       - id: u4-08-q2-c
         text: The writer's figure of 30% must be wrong.
@@ -36,14 +36,14 @@ quiz:
     prompt: 'A draft reads: "We should start a mentoring scheme. In a survey, 18 of 25 new staff said they felt lost in their first month. Some people say the scheme costs too much, but I think it is worth it." Which is the weakest part, using the five checks?'
     options:
       - id: u4-08-q3-a
-        text: The objection about cost is named but not answered with evidence or by narrowing the claim.
+        text: The cost objection is named and never answered with evidence or a narrower claim.
         correct: true
         why: The writer waves the objection away with an opinion. A reply needs its own support, or the claim should shrink to what the writer can show.
       - id: u4-08-q3-b
         text: The survey figure is not a fact, because it comes from people's feelings.
         why: The survey counts what people reported. It shows that many felt lost, even though it does not show that mentoring would fix it.
       - id: u4-08-q3-c
-        text: The draft is too short to have a claim.
+        text: The draft is too short to have a clear claim in it.
         why: The draft opens with a clear claim. Its length is not the main problem.
 writing:
   - id: u4-08-w1

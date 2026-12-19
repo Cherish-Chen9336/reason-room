@@ -10,10 +10,10 @@ quiz:
         correct: true
         why: A strong urge to attack a claim at once, without looking at it, is a mark of the habit. It tells you to slow down and read the review fairly.
       - id: u2-01-q1-b
-        text: Proof that the review is wrong, given how false it feels.
+        text: Proof that the review is wrong, because it feels so false.
         why: A feeling is not proof. The review may be right or wrong, and you can only tell by checking it.
       - id: u2-01-q1-c
-        text: A good reason to ignore the review and move on.
+        text: A good reason to skip the whole review.
         why: Being angry about a claim gives no reason about the claim. It only shows that you care about the answer.
   - id: u2-01-q2
     version: 1

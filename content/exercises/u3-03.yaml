@@ -6,11 +6,11 @@ quiz:
     prompt: 'Which choice is an aspect of the issue "Should our school start later in the morning?"'
     options:
       - id: u3-03-q1-a
-        text: How a later start would change bus schedules.
+        text: How a later start would change every bus schedule.
         correct: true
         why: This is one part of the issue that can be studied on its own, with its own evidence.
       - id: u3-03-q1-b
-        text: Everything people think about school.
+        text: All the ideas about school that anyone has ever had.
         why: This is far wider than the issue. It is a topic, not one part of it.
       - id: u3-03-q1-c
         text: Later starts are obviously good.
@@ -21,14 +21,14 @@ quiz:
     prompt: 'Tomás has one week to write about "Should our town ban cars downtown?" What is the best first move?'
     options:
       - id: u3-03-q2-a
-        text: List many aspects, choose one or two that fit his time, and write focused questions.
+        text: List possible aspects, choose one or two for this week and write focused questions.
         correct: true
         why: These are the three steps. They let him go deep in the time he has.
       - id: u3-03-q2-b
-        text: Cover every aspect briefly so that nobody can say he missed one.
+        text: Cover each aspect briefly, so that no one can say he missed one.
         why: A short treatment of every aspect is shallow. Readers who know the issue will see the gaps.
       - id: u3-03-q2-c
-        text: Pick the aspect with the easiest answer, even if it is not interesting to him.
+        text: Pick the aspect with the easiest answer, even if he finds it dull.
         why: Ease alone is a poor guide. He should also think about his interest and what his reader needs.
   - id: u3-03-q3
     version: 1
@@ -36,14 +36,14 @@ quiz:
     prompt: 'Which question is best focused for research?'
     options:
       - id: u3-03-q3-a
-        text: How many customers did three shops on Oak Street report after the street closed to cars for a month?
+        text: How did sales at three Oak Street shops change in the first month after the street closed?
         correct: true
         why: It names a place, a group, and a time. Someone could find evidence to answer it.
       - id: u3-03-q3-b
-        text: Is a street without cars better for everyone?
+        text: Would every person who lives, works, shops or visits there be better off on a car-free street?
         why: It is very broad. "Better" and "everyone" cover many different questions.
       - id: u3-03-q3-c
-        text: Why are car-free streets so harmful to shops?
+        text: Why do car-free streets cause so much harm to the shops that depend on passing traffic?
         why: It is narrow in one way but already assumes the answer. A focused question stays open.
 writing:
   - id: u3-03-w1

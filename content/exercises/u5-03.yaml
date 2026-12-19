@@ -12,11 +12,11 @@ quiz:
         text: Let me start with my first job at a shop. My manager there taught me a lot about money, and later I moved to a new team.
         why: The answer comes late, or never. The interviewer has to wait to learn what the answer is.
       - id: u5-03-q1-b
-        text: I have tracked spending, but I have never set a budget. For a year I recorded our team's supplies spending, about $300 a month.
+        text: I have tracked spending but never set a budget. I recorded about $300 a month in team supplies.
         correct: true
         why: It answers first and says exactly what is true, which is tracked spending and not a budget set. Then it gives one fact that supports the answer.
       - id: u5-03-q1-c
-        text: Yes, I manage budgets all the time.
+        text: Yes, I have managed team budgets for several years, and I am very comfortable with planning and money.
         why: Your facts show tracked spending, not a budget. Tracking spending is not the same as setting or managing a budget, so this goes further than your facts.
   - id: u5-03-q2
     version: 1
@@ -28,14 +28,14 @@ quiz:
       know how many customers complained. Which reply is best?
     options:
       - id: u5-03-q2-a
-        text: I don't know yet how many customers complained. I have 7 complaint emails from March, and some may be from the same customer. I will check the emails and the phone log, count each customer once, and tell you by noon tomorrow.
+        text: I don't know yet. I have seven emails. I will check the phone log, count each customer once and tell you by noon tomorrow.
         correct: true
         why: It says what you know (7 emails) and what you do not know (the number of customers, and the phone log). It also says how and when you will find out.
       - id: u5-03-q2-b
-        text: Seven.
+        text: "7 customers complained about the late deliveries in March."
         why: This sounds like 7 customers in total. It leaves out that some emails may be from the same customer and that the phone log was not checked.
       - id: u5-03-q2-c
-        text: About 20, I would guess, because phone complaints are usually more common than email ones.
+        text: About 20, I would guess, because phone complaints are usually more common.
         why: This invents a figure. Calling it a guess gives no evidence for the number or for the claim about phone complaints.
   - id: u5-03-q3
     version: 1
@@ -52,11 +52,11 @@ quiz:
         text: That was a different sheet, and this one will work.
         why: It dismisses the part that is true, because only 6 of 12 did use the last one. It also promises a result that nobody can know yet.
       - id: u5-03-q3-b
-        text: You are right that only 6 of the 12 used the last one, so the same could happen again. What is different now is that one named person checks the sheet each Friday. I cannot promise that is enough, so I suggest a four-week trial, and we count how many use it.
+        text: Only 6 of 12 used it. This time someone checks it each Friday. May we try four weeks and count users?
         correct: true
-        why: It says exactly which part is true, and what is different in the plan. It does not promise a result, and it offers a way to find out.
+        why: It says exactly which part is true, answers what is different this time, and offers a way to count. It does not promise a result.
       - id: u5-03-q3-c
-        text: You are right. A shared sheet will not work, so I will drop the idea.
+        text: "You are right, and I should have seen it: a shared sheet will fail again. I will keep the paper sign-in sheet."
         why: This gives up more than the fact shows. That 6 of 12 used the last sheet does not show that a sheet with a weekly check will fail.
 writing:
   - id: u5-03-w1

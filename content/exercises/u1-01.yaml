@@ -10,7 +10,7 @@ quiz:
         correct: true
         why: A strong feeling can come from your culture or habits. It is a reason to check, not proof.
       - id: u1-01-q1-b
-        text: That the view is probably correct. Most people who feel this way are right.
+        text: It shows the view is probably right. Strong feelings tend to track the truth.
         why: People from other places or times feel just as sure about opposite views. Being sure doesn't make a view true.
       - id: u1-01-q1-c
         text: That you have thought about it carefully and looked at other views.
@@ -25,7 +25,7 @@ quiz:
         correct: true
         why: A sentence heard many times can feel like a fact. Asking for a check shows whether it is one.
       - id: u1-01-q2-b
-        text: Accept it, because the whole team agrees and has worked with users for years.
+        text: Accept it. The whole team agrees, and many of them have worked with users for years.
         why: Many people repeating something is not the same as many people checking it.
       - id: u1-01-q2-c
         text: Reject it, because team sayings are always wrong.

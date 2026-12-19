@@ -9,13 +9,13 @@ quiz:
       You did not hide anything from her. How should you see this result?
     options:
       - id: u5-04-q1-a
-        text: As a failure, because only a yes counts.
+        text: As a failure, because the only good answer from a manager is a quick yes.
         why: A yes is not the only fair result. She decided with the true facts, and that was your aim.
       - id: u5-04-q1-b
-        text: As a reason to press her until she says yes today.
+        text: As a reason to press her again and again until she says yes today.
         why: Pressure is not persuasion. She has already named a time to talk again.
       - id: u5-04-q1-c
-        text: As a fair result. You can agree a day in March to talk again.
+        text: It is fair. Agree a day after the busy season to talk again.
         correct: true
         why: She knows the facts and has named a time. A next step with a date keeps the talk open.
   - id: u5-04-q2
@@ -28,10 +28,10 @@ quiz:
       "Four months is short. Why should we trust that?" Which reply is best?
     options:
       - id: u5-04-q2-a
-        text: Four months is plenty. I learn fast, and my record speaks for itself.
+        text: Four months is more than enough. I learn fast. My record speaks for itself, and a busy season will be easy for me.
         why: This does not say which part of her point is true. It also claims more than the facts show, because 4 months did not include a busy season.
       - id: u5-04-q2-b
-        text: You are right that it is short. Four months did not include a busy season. In that time my team of 3 met 11 of 11 deadlines, so I ask to be considered, with a review after my first busy season.
+        text: Four months is short, but my team met 11 of 11 deadlines. Consider me now, with a review after a busy season.
         correct: true
         why: It says exactly which part is true, gives one fact, and asks for no more than the facts support. The review gives a way to find out.
       - id: u5-04-q2-c
@@ -48,14 +48,14 @@ quiz:
       honest and fits what you know?
     options:
       - id: u5-04-q3-a
-        text: Dan, I know you dislike contracts, so I will skip the details. It is $10 cheaper for each of us.
+        text: Dan, I know you dislike contracts, so I will skip the details. It is $10 cheaper a month for each of us.
         why: It leaves out the 24-month contract and the $120 fee. Both could change his decision, because he plans to move out in 8 months.
       - id: u5-04-q3-b
-        text: Dan, you said you want lower bills, and I do too. This plan saves each of us $10 a month, but it runs for 24 months and costs $120 to leave early. You plan to move out in 8 months, so it may not suit you. Can we go through it together before we decide?
+        text: Dan, we both want lower bills. We would each save $10 a month. You plan to move in eight months, and the two-year contract has a $120 exit fee.
         correct: true
         why: It starts from a point he stated and you hold. It tells him the contract, the fee and the link to his move. It does not push for a yes today.
       - id: u5-04-q3-c
-        text: Dan, this saves $10 a month, so there is no good reason to say no.
+        text: Dan, we save $10 a month each, so you have no real reason to refuse.
         why: This pressures him and gives him no facts about the contract or the fee. His reason, the contract, is a real one.
 writing:
   - id: u5-04-w1

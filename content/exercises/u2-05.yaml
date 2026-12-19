@@ -28,7 +28,7 @@ quiz:
         text: A strong reason, because thirty years of use proves the route works well.
         why: Long use is not proof of quality. The route may have worked badly all that time.
       - id: u2-05-q2-c
-        text: A strong reason, because most people dislike change in their daily travel.
+        text: "A strong reason: most people dislike changes to their daily travel."
         why: Many people disliking change does not tell us about this change. It is also a crowd reason, not a check of the details.
   - id: u2-05-q3
     version: 1

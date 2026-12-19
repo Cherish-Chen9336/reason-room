@@ -761,7 +761,7 @@ This entry covers batch A (Units 1 and 2); batch B (Units 3, 4 and 5) adds its o
 numbers under "Batch B".
 
 **What changes, and what does not.** Only the `text` of options in live quiz and
-flaw items, and the `why` of 12 options whose text now needs a new explanation.
+flaw items, and the `why` of 13 options whose text now needs a new explanation.
 Prompts, arguments, option IDs, which option is right, versions, difficulty,
 settings, retired items, lessons, writing tasks, Unit 6 and the ID registry stay
 the same. The right answers and what each item teaches are unchanged, so versions stay the
@@ -809,13 +809,13 @@ Share of right options and of wrong options with each clue (before, then after):
 
 | Clue | Right | Wrong |
 |---|---|---|
-| more than one sentence | 18.8% / 0.0% | 0.6% / 5.3% |
+| more than one sentence | 18.8% / 0.0% | 0.6% / 5.9% |
 | example words | 11.8% / 0.0% | 0.0% / 0.0% |
 | contrast words | 9.4% / 5.9% | 7.6% / 4.7% |
-| reason words | 16.5% / 28.2% | 37.6% / 36.5% |
-| absolute words | 16.5% / 11.8% | 20.0% / 14.7% |
+| reason words | 16.5% / 28.2% | 37.6% / 34.1% |
+| absolute words | 16.5% / 11.8% | 20.0% / 15.3% |
 | hedge words | 3.5% / 4.7% | 1.2% / 2.4% |
-| ", and" | 20.0% / 9.4% | 0.6% / 2.9% |
+| ", and" | 20.0% / 9.4% | 0.6% / 4.1% |
 | ", as" | 0.0% / 0.0% | 0.0% / 0.0% |
 | "without" | 1.2% / 0.0% | 0.6% / 0.6% |
 | "any", "anything", "whatever" | 1.2% / 0.0% | 2.4% / 0.6% |
@@ -823,21 +823,142 @@ Share of right options and of wrong options with each clue (before, then after):
 | "just" | 1.2% / 1.2% | 0.6% / 1.2% |
 
 "No flaw" length: right 86.0 and wrong 56.5 characters before (gap 29.5); right
-66.9 and wrong 61.2 after (gap 5.8).
+65.7 and wrong 65.7 after (gap 0.0).
+
+**Later passes on batch A, 2026-12-19.** Three Codex reviews of batch B found clues that
+also showed in Units 1 and 2, so the option text of 32 options in 14 lessons was
+changed again (and the explanation of `u2-07-q3-c`, whose wrong answer now differs
+from `u2-07-q3-b`); the tables above show the numbers after
+these passes. (1) A correct "No flaw" option almost always had the word "and" and a
+wrong one rarely did. Guessing "right" when "and" is there and "wrong" when it is not
+gave the right answer in 29 of 34 Spot the flaw items at `8eaaf14` and 26 of 34 after the
+first pass; it is now 20 of 34 (59%). (2) Right "No flaw" options mostly opened
+"No flaw: it ..." or "No flaw: the speaker ..." and wrong ones asserted a
+conclusion. Guessing "right" from that opening was correct in 26 of 34 items at
+`8eaaf14` and 27 of 34 at `e50db8e`; some right options now describe the point
+without that opening and some wrong ones now describe the speaker's flawed
+reasoning, so the best guess from the opening is right in 17 of 34 (50%). (3) The
+words "check", "checks", "checked" and "checking" were in 8 right and 0 wrong "No
+flaw" options; they are now in 3 right and 0 wrong, and the ending "no check is
+needed" or "no test is needed", which one pass had put on five wrong options, is gone.
+(4) 38 of 133 changed wrong options were the old text plus an added ending; 12 were
+rewritten whole, so 26 of 137 remain (19%). (5) "So" in the "No flaw" options is in 0
+right and 3 wrong options (best guess 18 of 34), and a few unclear clauses were
+reworded. The sentence count in
+the tests no longer treats "Ms.", "Mr." and a mid-sentence "a.m." as sentence ends;
+the batch A "before" numbers were measured again at `8eaaf14` and did not change.
 
 **Tests.** `src/content/content.test.ts`, "option wording in the reworded units",
-checks for the finished units: the rank counts per unit and kind (each between
+checks for the finished units (the sentence-count helper has its own small test): the rank counts per unit and kind (each between
 floor(n/3) − 1 and ceil(n/3) + 1, longest at most 40% and shortest at least 25%),
 no equal lengths in one item, no lesson where the right option is longest in every
 item, a `why` of more than 20 characters, absolute words in wrong options no more
 common than before (20%), every clue gap at most 10 points and no larger than the
 gap measured before the change, and the "No flaw" length gap (at most 15
-characters). The tests do not check meaning, originality or English. Batch B adds
-its units, and the "before" numbers it needs, by adding one entry to the list
-`reworded` in that test.
+characters). For the "No flaw" options of the Spot the flaw items it also checks that
+the word "and", the opening "No flaw: it" or "No flaw: the speaker", and every other
+word that is in at least 8 of those options each predict right or wrong, in either
+direction, in at most 60% of the items. The tests do not check meaning, originality or English. Batch B added
+its units, and the "before" numbers it needs, as a second entry in the list
+`reworded` in that test. A later batch would add one more entry.
 
 **Known limits.** The owner's clarity read of the new wording is pending for every
 lesson of Units 1 and 2 (check 4 in `docs/reviews/`, waiting list, blocks push:
 no).
 
-**Batch B.** Not done yet (Units 3, 4 and 5: 52 quiz and 34 flaw items).
+**Batch B (Units 3, 4 and 5: 52 quiz and 34 flaw items), done 2026-12-19, then fixed after three Codex reviews.**
+Same goal, rules and tests as batch A, with its own "before" numbers measured on
+the commit after batch A (`e50db8e`). Of the 258 options, 220 got new text.
+Seventeen options got a new `why` (`u3-01-q2-c`, `u3-05-q3-c`, `u4-01-q1-c`,
+`u4-02-q5-b`, `u4-02-q6-b`, `u4-04-q1-b`, `u4-07-q2-b`, `u5-03-q3-b`, `f-u3-001-c`, `f-u3-007-c`,
+`f-u3-009-c`, `f-u4-010-a`, `f-u4-011-c`, `f-u4-015-b`, `f-u5-002-b`, `f-u5-004-b`,
+`f-u5-007-b`). Seven wrong options in flaw items got a different wrong diagnosis:
+`f-u3-001-c` (was "judges the plan by who proposed it", now "relies on a check
+from an earlier meeting"), `f-u3-009-c` (was "judges the idea by who holds it",
+now "gives no reason"), `f-u4-010-a` (was "drops its first answer too fast", now
+"treats the depot log as proof of the bridge cause"), `f-u4-011-c` (was "too few
+examples", now "judges the reports by what one reader said"), `f-u5-002-b` (was
+"hides the request until the end", now "assumes the owner already agreed"), and
+`f-u5-004-b` and `f-u5-007-b` (both were flattery diagnoses). `f-u3-007-c` has a new
+explanation but is the same diagnosis in new words (it dismisses the seller
+reports because of the sellers' interest). Diagnoses that judge a claim by who
+proposed or supported it were wrong in three Unit 3 to 5 items before and are
+wrong in one after (`f-u3-010-b`, misplaced trust in a coworker). Flattery stays
+as a wrong diagnosis in two Unit 5 items, and never a right one. Wrong quiz options
+keep the same mistake as before. Prompts, arguments, option IDs, which option is
+right, versions and everything outside option text and why stayed the same. A
+one-off script compared every content file with the starting commits, with only
+the option text and why of live quiz and flaw items blanked: Units 3 to 5 against
+`e50db8e`, and Units 1 and 2 against `8eaaf14` (the commit before batch A). Both
+comparisons found everything else identical. (Units 1 and 2 do differ from `e50db8e`
+in 32 option texts, because of the later passes on batch A.) Each changed item was
+read again by hand (a doubtful reader looking for a wrong option that could be
+defended and for a right option that lost a condition), and the new wording was
+reviewed by Codex three times before the final recheck. Their findings were fixed: restored conditions in right
+options (for example the sales-cover-cost link in `u4-03-q4-a`, "most buddy hires
+joined one supportive team" in `u4-08-q1-a`, the weekly check in `u5-03-q3-b`),
+wrong options that a careful reader could defend, unclear English, and the clues
+described below.
+
+Clues measured after the first pass and fixed. (1) 16 of 17 correct "No flaw"
+options had the word "and" and only 3 of 17 wrong ones had it, so "and" guessed
+the answer in 30 of 34 items (32 of 34 at `e50db8e`); it is now 19 of 34 (56%),
+and the test counts a guess in either direction. (2) Right "No flaw" options mostly
+opened "No flaw: it ..." or "No flaw: the speaker ..." and wrong ones asserted a
+conclusion: the opening predicted the answer in 30 of 34 items at `e50db8e` and 29
+of 34 after the first pass; it is now 20 of 34 (59%). Nine right options and six
+wrong ones now have that opening. The words "the", "is", "speaker", "to" and "it"
+were also lopsided; the worst word is now at 59%. (3) 55 of 133 changed wrong
+options were the old text plus an added ending and no right option was. Most of
+those were rewritten whole, so 6 of 139 remain. (4) "So" and "no check is needed"
+were checked again: "so" is in 0 right and 2 wrong "No flaw" options (best guess
+19 of 34), and over Units 1 to 5 together in 0 right and 5 wrong (37 of 68). In
+Spot the flaw options only, "because" went from 0 right and 10 wrong at `e50db8e`
+to 2 right and 2 wrong, and "then" from 4 right and 0 wrong to 1 right and 0 wrong.
+
+Right option longest / middle / shortest:
+
+| Unit and kind | Items | Before | After |
+|---|---|---|---|
+| u3 quiz | 15 | 13 / 1 / 1 (1 tie) | 6 / 5 / 4 |
+| u4 quiz | 25 | 23 / 1 / 1 (2 ties) | 9 / 8 / 8 |
+| u5 quiz | 12 | 12 / 0 / 0 (1 tie) | 4 / 5 / 3 |
+| u3 flaw | 10 | 10 / 0 / 0 (1 tie) | 2 / 5 / 3 |
+| u4 flaw | 16 | 16 / 0 / 0 (0 ties) | 6 / 6 / 4 |
+| u5 flaw | 8 | 7 / 1 / 0 (0 ties) | 3 / 3 / 2 |
+
+Before, the right option was the longest in 12 lessons in all five items. Now it is
+not the longest in all items of any lesson with three or more items.
+
+Share of right options and of wrong options with each clue (before, then after):
+
+| Clue | Right | Wrong |
+|---|---|---|
+| more than one sentence | 20.9% / 14.0% | 5.8% / 8.1% |
+| example words | 4.7% / 0.0% | 1.2% / 1.2% |
+| contrast words | 19.8% / 5.8% | 1.7% / 2.9% |
+| reason words | 18.6% / 17.4% | 33.7% / 24.4% |
+| absolute words | 7.0% / 9.3% | 23.8% / 15.7% |
+| hedge words | 8.1% / 7.0% | 2.9% / 2.9% |
+| ", and" | 43.0% / 5.8% | 4.7% / 9.9% |
+| ", as" | 1.2% / 0.0% | 0.0% / 0.0% |
+| "without" | 3.5% / 0.0% | 3.5% / 0.0% |
+| "any", "anything", "whatever" | 2.3% / 0.0% | 3.5% / 1.2% |
+| "given that" | 0.0% / 0.0% | 0.0% / 0.0% |
+| "just" | 0.0% / 0.0% | 0.6% / 0.0% |
+
+The sentence count ignores "Ms.", "Mr.", "Mrs." and "Dr.", and "a.m." and "p.m."
+inside a sentence (it still counts them at the end of a sentence), so the "more than
+one sentence" baseline for batch B (15.12 points) was measured again at `e50db8e`.
+
+"No flaw" length: right 115.6 and wrong 66.0 characters before (gap 49.6); right
+80.6 and wrong 76.5 after (gap 4.1).
+
+**Known limits (batch B).** The owner's clarity read of the new wording is pending for
+every lesson of Units 3, 4 and 5 (check 4 in `docs/reviews/`, waiting list,
+blocks push: no). Two private-page tests that click an option by its text now use
+the new text of `u4-08-q1-a`. The "and" guess, the opening guess and the common-word guess are tested for both
+batches (at most 60%), and the common-word guess and "so" also for Units 1 to 5
+together. The "old text plus an added ending" count was measured once, by
+hand, against the earlier commits; it is not a test, because a test would have
+to keep the old option texts.
